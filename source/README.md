@@ -1,4 +1,4 @@
-![FinalBurn Neo EX](source/images/logos/FinalBurn-Neo-EX-Logo.png)
+![FinalBurn Neo EX](images/logos/FinalBurn-Neo-EX-Logo.png)
 
 # FinalBurn Neo EX
 
