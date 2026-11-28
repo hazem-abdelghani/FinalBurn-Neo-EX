@@ -1,0 +1,1196 @@
+/****************************************************************************
+ *  FinalBurn Neo EX -- Win32 GUI frontend
+ *
+ *  fbnex.rc -- menu, accelerator table, dialogs, icon and version info.
+ ****************************************************************************/
+
+#include <windows.h>
+#include "resource.h"
+
+/****************************************************************************
+ * Icon and manifest
+ ****************************************************************************/
+
+IDI_APPICON ICON "fbnex.ico"
+
+1 RT_MANIFEST "fbnex.manifest"
+IDR_PADIMG_STANDARD RCDATA "pad_standard.bin"
+IDR_PADIMG_NEOGEO RCDATA "pad_neogeo.bin"
+IDR_PADIMG_CAPCOM RCDATA "pad_capcom.bin"
+IDR_PADIMG_SEGA RCDATA "pad_sega.bin"
+IDR_RING RCDATA "pac_png.png"
+IDR_RINGBLINK RCDATA "pac_gif.gif"
+IDR_LOGO RCDATA "logo_fbnex.png"
+IDR_GAMEDB RCDATA "games.bin"
+IDR_CRCDB RCDATA "crcs.bin"
+IDR_CONTROLLERDB RCDATA "controllerdb.bin"
+IDR_FLAG_USA RCDATA "images/flags/Flag_USA.png"
+IDR_FLAG_EUROPE RCDATA "images/flags/Flag_Europe.png"
+IDR_FLAG_JAPAN RCDATA "images/flags/Flag_Japan.png"
+IDR_FLAG_WORLD RCDATA "images/flags/Flag_World.png"
+IDR_FLAG_KOREA RCDATA "images/flags/Flag_Korea.png"
+IDR_FLAG_BRAZIL RCDATA "images/flags/Flag_Brazil.png"
+IDR_FLAG_UNKNOWN RCDATA "images/flags/Flag_Unknown.png"
+IDR_FLAG_AUSTRALIA RCDATA "images/flags/Flag_Australia.png"
+IDR_FLAG_CANADA RCDATA "images/flags/Flag_Canada.png"
+IDR_FLAG_CHINA RCDATA "images/flags/Flag_China.png"
+IDR_FLAG_HONGKONG RCDATA "images/flags/Flag_HongKong.png"
+IDR_FLAG_RUSSIA RCDATA "images/flags/Flag_Russia.png"
+IDR_FLAG_TAIWAN RCDATA "images/flags/Flag_Taiwan.png"
+IDR_FLAG_ASIA RCDATA "images/flags/Flag_Asia.png"
+
+/****************************************************************************
+ * Menu
+ ****************************************************************************/
+
+IDR_MAINMENU MENU
+BEGIN
+  POPUP "&File"
+  BEGIN
+    MENUITEM "&Open Game...\tCtrl+O",            IDM_FILE_OPEN
+    MENUITEM "&Game Folder...\tCtrl+R",        IDM_FILE_BROWSER
+    POPUP "&Recent Files"
+    BEGIN
+      MENUITEM "(Empty)",                       IDM_FILE_RECENT_BASE, GRAYED
+    END
+    MENUITEM "Game &Information...",             IDM_FILE_ROMINFO
+    MENUITEM SEPARATOR
+    MENUITEM "Open FinalBurn Neo EX &Folder", IDM_FILE_OPENDIR
+    MENUITEM SEPARATOR
+    MENUITEM "E&xit",                           IDM_FILE_EXIT
+  END
+
+  POPUP "&Emulation"
+  BEGIN
+    MENUITEM "&Pause\tF2 / Pause",              IDM_EMU_PAUSE
+    MENUITEM "S&top\tF3",                       IDM_EMU_STOP
+    MENUITEM "&Reset\tF4",                  IDM_EMU_RESET
+    MENUITEM SEPARATOR
+    POPUP "&Load State"
+    BEGIN
+      MENUITEM "Load State from &Selected Slot\tF8", IDM_FILE_LOADSTATE
+      POPUP "Load State from S&lot"
+      BEGIN
+        MENUITEM "Slot &0",                 IDM_FILE_LOADSLOT_BASE + 0
+        MENUITEM "Slot &1",                 IDM_FILE_LOADSLOT_BASE + 1
+        MENUITEM "Slot &2",                 IDM_FILE_LOADSLOT_BASE + 2
+        MENUITEM "Slot &3",                 IDM_FILE_LOADSLOT_BASE + 3
+        MENUITEM "Slot &4",                 IDM_FILE_LOADSLOT_BASE + 4
+        MENUITEM "Slot &5",                 IDM_FILE_LOADSLOT_BASE + 5
+        MENUITEM "Slot &6",                 IDM_FILE_LOADSLOT_BASE + 6
+        MENUITEM "Slot &7",                 IDM_FILE_LOADSLOT_BASE + 7
+        MENUITEM "Slot &8",                 IDM_FILE_LOADSLOT_BASE + 8
+        MENUITEM "Slot &9",                 IDM_FILE_LOADSLOT_BASE + 9
+      END
+      MENUITEM "Load State from &File...",   IDM_FILE_LOADSTATEFILE
+      POPUP "Load &Backup State"
+      BEGIN
+        MENUITEM "&Newest",                 IDM_FILE_LOADBACKUP_BASE + 0
+        MENUITEM "&Second Newest",          IDM_FILE_LOADBACKUP_BASE + 1
+        MENUITEM "&Third Newest",           IDM_FILE_LOADBACKUP_BASE + 2
+      END
+      MENUITEM "&Undo Load State\tCtrl+F8",           IDM_EMU_UNDOLOAD
+    END
+    POPUP "&Save State"
+    BEGIN
+      MENUITEM "Save State to &Selected Slot\tF5", IDM_FILE_SAVESTATE
+      POPUP "Save State to S&lot"
+      BEGIN
+        MENUITEM "Slot &0",                 IDM_FILE_SAVESLOT_BASE + 0
+        MENUITEM "Slot &1",                 IDM_FILE_SAVESLOT_BASE + 1
+        MENUITEM "Slot &2",                 IDM_FILE_SAVESLOT_BASE + 2
+        MENUITEM "Slot &3",                 IDM_FILE_SAVESLOT_BASE + 3
+        MENUITEM "Slot &4",                 IDM_FILE_SAVESLOT_BASE + 4
+        MENUITEM "Slot &5",                 IDM_FILE_SAVESLOT_BASE + 5
+        MENUITEM "Slot &6",                 IDM_FILE_SAVESLOT_BASE + 6
+        MENUITEM "Slot &7",                 IDM_FILE_SAVESLOT_BASE + 7
+        MENUITEM "Slot &8",                 IDM_FILE_SAVESLOT_BASE + 8
+        MENUITEM "Slot &9",                 IDM_FILE_SAVESLOT_BASE + 9
+      END
+      MENUITEM "Save State to &File...",     IDM_FILE_SAVESTATEFILE
+      MENUITEM "&Undo Save State\tCtrl+F5",               IDM_EMU_UNDOSAVE
+    END
+    POPUP "Select State Sl&ot"
+    BEGIN
+      MENUITEM "Slot &0",                 IDM_FILE_SLOT_BASE + 0
+      MENUITEM "Slot &1",                 IDM_FILE_SLOT_BASE + 1
+      MENUITEM "Slot &2",                 IDM_FILE_SLOT_BASE + 2
+      MENUITEM "Slot &3",                 IDM_FILE_SLOT_BASE + 3
+      MENUITEM "Slot &4",                 IDM_FILE_SLOT_BASE + 4
+      MENUITEM "Slot &5",                 IDM_FILE_SLOT_BASE + 5
+      MENUITEM "Slot &6",                 IDM_FILE_SLOT_BASE + 6
+      MENUITEM "Slot &7",                 IDM_FILE_SLOT_BASE + 7
+      MENUITEM "Slot &8",                 IDM_FILE_SLOT_BASE + 8
+      MENUITEM "Slot &9",                 IDM_FILE_SLOT_BASE + 9
+    END
+    MENUITEM "&Manage States...",                IDM_FILE_STATEMGR
+    MENUITEM SEPARATOR
+    MENUITEM "&Fast Forward\tTab",              IDM_EMU_FASTFWD
+    MENUITEM "Rewin&d\tBackspace",              IDM_EMU_REWINDNOW
+    POPUP "Game S&peed"
+    BEGIN
+      MENUITEM "&Slower\tCtrl+-",              IDM_EMU_SPEEDDOWN
+      MENUITEM "&Normal (100%)\tCtrl+0",       IDM_EMU_SPEEDRESET
+      MENUITEM "&Faster\tCtrl++",              IDM_EMU_SPEEDUP
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "A&uto Resume",                    IDM_EMU_AUTOSAVE
+    MENUITEM "Pause When &Inactive",            IDM_EMU_PAUSE_UNFOCUSED
+  END
+
+  POPUP "&View"
+  BEGIN
+    POPUP "&View Mode"
+    BEGIN
+      MENUITEM "&List View",                    IDM_VIEW_LIST
+      MENUITEM "&Grid View",                    IDM_VIEW_GRID
+      MENUITEM SEPARATOR
+      POPUP "Grid &Size"
+      BEGIN
+        MENUITEM "&Tiny",                       IDM_SET_COVERSIZE_BASE + 0
+        MENUITEM "E&xtra Small",                IDM_SET_COVERSIZE_BASE + 1
+        MENUITEM "&Small",                      IDM_SET_COVERSIZE_BASE + 2
+        MENUITEM "&Medium",                     IDM_SET_COVERSIZE_BASE + 3
+        MENUITEM "Me&dium Large",               IDM_SET_COVERSIZE_BASE + 4
+        MENUITEM "&Large",                      IDM_SET_COVERSIZE_BASE + 5
+        MENUITEM "Extra L&arge",                IDM_SET_COVERSIZE_BASE + 6
+      END
+    END
+    POPUP "St&yle"
+    BEGIN
+      MENUITEM "&Classic",                      IDM_SET_STYLE_BASE + 0
+      MENUITEM "&Modern",                       IDM_SET_STYLE_BASE + 1
+    END
+    POPUP "&Theme"
+    BEGIN
+      MENUITEM "&System",                       IDM_VIDEO_THEME_BASE + 0
+      MENUITEM SEPARATOR
+      MENUITEM "&Light",                        IDM_VIDEO_THEME_BASE + 1
+      MENUITEM "&Dark",                         IDM_VIDEO_THEME_BASE + 2
+      MENUITEM "Sapp&hire",                     IDM_VIDEO_THEME_BASE + 3
+      MENUITEM "&Ruby",                      IDM_VIDEO_THEME_BASE + 4
+      MENUITEM "&Emerald",                      IDM_VIDEO_THEME_BASE + 5
+      MENUITEM "Ameth&yst",                       IDM_VIDEO_THEME_BASE + 6
+      MENUITEM "&Amber",                        IDM_VIDEO_THEME_BASE + 7
+      MENUITEM "Aq&uamarine",                         IDM_VIDEO_THEME_BASE + 8
+      MENUITEM "Dia&mond",                       IDM_VIDEO_THEME_BASE + 9
+    END
+    MENUITEM SEPARATOR
+    POPUP "Tool&bars"
+    BEGIN
+      MENUITEM "&Hide All Bars",      IDM_VIEW_CLEANWINDOW
+      MENUITEM SEPARATOR
+      MENUITEM "Show To&olbar",                   IDM_VIEW_TOOLBAR
+      MENUITEM "Show Toolbar &Labels",            IDM_OPT_TBLABELS
+      POPUP "Toolbar Si&ze"
+      BEGIN
+        MENUITEM "&Small",                        IDM_SET_TBSIZE_BASE + 0
+        MENUITEM "&Normal",                       IDM_SET_TBSIZE_BASE + 1
+        MENUITEM "&Large",                        IDM_SET_TBSIZE_BASE + 2
+      END
+      MENUITEM "Toolbar in Full&screen",          IDM_VIEW_FSTOOLBAR
+      MENUITEM SEPARATOR
+      MENUITEM "Show S&earch Bar",                IDM_VIEW_SEARCHBAR
+      MENUITEM "Show F&ilter Bar",                IDM_VIEW_FILTERBAR
+      MENUITEM "Show Stat&us Bar",                IDM_VIEW_STATUSBAR
+    END
+    POPUP "Game &List"
+    BEGIN
+      POPUP "&List Spacing"
+      BEGIN
+        MENUITEM "&Compact",                      IDM_VIEW_DENSITY_BASE + 0
+        MENUITEM "&Normal",                       IDM_VIEW_DENSITY_BASE + 1
+        MENUITEM "&Expanded",                     IDM_VIEW_DENSITY_BASE + 2
+      END
+      POPUP "List &Columns"
+      BEGIN
+        MENUITEM "&Favorite",                     IDM_VIEW_COL_FAV
+        MENUITEM "&Name",                         IDM_VIEW_COL_BASE + 0
+        MENUITEM "&Hardware",                     IDM_VIEW_COL_BASE + 1
+        MENUITEM "&Manufacturer",                 IDM_VIEW_COL_EXTRA + 0
+        MENUITEM "&Genre",                        IDM_VIEW_COL_EXTRA + 5
+        MENUITEM "&Region",                       IDM_VIEW_COL_EXTRA + 1
+        MENUITEM "File &Size",                    IDM_VIEW_COL_EXTRA + 2
+        MENUITEM "File &Type",                    IDM_VIEW_COL_EXTRA + 3
+        MENUITEM "&Year",                         IDM_VIEW_COL_EXTRA + 4
+      END
+      MENUITEM SEPARATOR
+      MENUITEM "Show &Favorites Only",            IDM_VIEW_FAVONLY
+      MENUITEM "Show &Recently Played",           IDM_VIEW_SORT_RECENT
+      MENUITEM "Clean Game &Names",               IDM_VIEW_CLEANNAMES
+      MENUITEM "Hide &Incomplete Sets",           IDM_VIEW_HIDEINCOMPLETE
+      MENUITEM "Group Clones Under &Parent",      IDM_VIEW_GROUPCLONES
+      MENUITEM "Show &Grid Lines",                IDM_VIEW_GRIDLINES
+      MENUITEM "Group by Hardwar&e",               IDM_VIEW_GROUPCONSOLE
+      MENUITEM "Show &Letter Strip",                 IDM_VIEW_LETTERSTRIP
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "Always on &Top",                  IDM_VIDEO_ALWAYS_ON_TOP
+    MENUITEM "Reset &Window Size",              IDM_VIEW_RESETWINDOW
+  END
+
+  POPUP "&Video"
+  BEGIN
+    POPUP "Window &Size"
+    BEGIN
+      MENUITEM "1x",                            IDM_VIDEO_SCALE_BASE + 0
+      MENUITEM "2x",                            IDM_VIDEO_SCALE_BASE + 1
+      MENUITEM "3x",                            IDM_VIDEO_SCALE_BASE + 2
+      MENUITEM "4x",                            IDM_VIDEO_SCALE_BASE + 3
+      MENUITEM "5x",                            IDM_VIDEO_SCALE_BASE + 4
+      MENUITEM "6x",                            IDM_VIDEO_SCALE_BASE + 5
+      MENUITEM "7x",                            IDM_VIDEO_SCALE_BASE + 6
+      MENUITEM "8x",                            IDM_VIDEO_SCALE_BASE + 7
+      MENUITEM "9x",                            IDM_VIDEO_SCALE_BASE + 8
+      MENUITEM "10x",                           IDM_VIDEO_SCALE_BASE + 9
+    END
+    MENUITEM "&Fullscreen\tAlt+Enter",          IDM_VIDEO_FULLSCREEN
+    MENUITEM SEPARATOR
+    POPUP "Render Fi&lter"
+    BEGIN
+      MENUITEM "None",                          IDM_VIDEO_FILTER_NONE
+    END
+    POPUP "S&caling Filter"
+    BEGIN
+      MENUITEM "&Nearest",                    IDM_VIDEO_FILTER_MODE_BASE + 0
+      MENUITEM "Sharp Nea&rest",              IDM_VIDEO_FILTER_MODE_BASE + 1
+      MENUITEM "&Bilinear",                   IDM_VIDEO_FILTER_MODE_BASE + 2
+      MENUITEM "&Sharp Bilinear",             IDM_VIDEO_FILTER_MODE_BASE + 3
+      MENUITEM "Bi&cubic",                    IDM_VIDEO_FILTER_MODE_BASE + 4
+    END
+#ifdef _WIN64   /* librashader has no 32-bit build */
+    POPUP "Sha&ders"
+    BEGIN
+      MENUITEM "None",                          IDM_VIDEO_SHADER_NONE
+      MENUITEM "Preset...",                     IDM_VIDEO_SHADER_PRESET
+      MENUITEM "Preset &Browser...",            IDM_VIDEO_SHADERBROWSER
+      MENUITEM SEPARATOR
+      MENUITEM "Shader &Parameters...",         IDM_VIDEO_SHADERPARAMS
+      MENUITEM "&Skip Render Filter with Shaders", IDM_VIDEO_SHADERNOFILTER
+    END
+#endif
+    POPUP "Visual &Effects"
+    BEGIN
+      MENUITEM "&Dither Smoothing",             IDM_VIDEO_DITHER
+      MENUITEM "&Integer Scaling",              IDM_VIDEO_INTSCALE
+      MENUITEM "&Flicker Blending",             IDM_VIDEO_FLICKER
+      MENUITEM "&Brighten",                     IDM_VIDEO_BRIGHTEN
+      POPUP "&Color Correction"
+      BEGIN
+        MENUITEM "Off",                         IDM_VIDEO_LCDCOLOR_BASE + 0
+        MENUITEM "Light",                       IDM_VIDEO_LCDCOLOR_BASE + 1
+        MENUITEM "Full",                        IDM_VIDEO_LCDCOLOR_BASE + 2
+      END
+    END
+    MENUITEM "Picture Ad&justments...",         IDM_VIDEO_PICTUREADJ
+    POPUP "Sc&anlines"
+    BEGIN
+      MENUITEM "Off",                           IDM_VIDEO_SCANLINE_BASE + 0
+      MENUITEM "25%",                           IDM_VIDEO_SCANLINE_BASE + 1
+      MENUITEM "50%",                           IDM_VIDEO_SCANLINE_BASE + 2
+      MENUITEM "75%",                           IDM_VIDEO_SCANLINE_BASE + 3
+      MENUITEM "100%",                          IDM_VIDEO_SCANLINE_BASE + 4
+    END
+    POPUP "As&pect Ratio"
+    BEGIN
+      MENUITEM "Core Provided",             IDM_VIDEO_ASPECT_BASE + 0
+      MENUITEM "1:1 (Square Pixels)",            IDM_VIDEO_ASPECT_BASE + 1
+      MENUITEM "4:3 (Standard)",                  IDM_VIDEO_ASPECT_BASE + 2
+      MENUITEM "16:9 (Widescreen)",              IDM_VIDEO_ASPECT_BASE + 3
+    END
+    POPUP "Ro&tation"
+    BEGIN
+      MENUITEM "None",                          IDM_VIDEO_ROTATE_BASE + 0
+      MENUITEM "90 Degrees Clockwise",          IDM_VIDEO_ROTATE_BASE + 1
+      MENUITEM "180 Degrees",                   IDM_VIDEO_ROTATE_BASE + 2
+      MENUITEM "90 Degrees Counterclockwise",   IDM_VIDEO_ROTATE_BASE + 3
+    END
+    POPUP "Frames&kip"
+    BEGIN
+      MENUITEM "Off",                           IDM_VIDEO_FRAMESKIP_BASE + 0
+      MENUITEM "Auto (When the Frontend Advises)", IDM_VIDEO_FRAMESKIP_BASE + 1
+      POPUP "Manual (Audio Buffer Below)"
+      BEGIN
+        MENUITEM "15%",                         IDM_VIDEO_FRAMESKIP_BASE + 2
+        MENUITEM "24%",                         IDM_VIDEO_FRAMESKIP_BASE + 3
+        MENUITEM "33%",                         IDM_VIDEO_FRAMESKIP_BASE + 4
+        MENUITEM "42%",                         IDM_VIDEO_FRAMESKIP_BASE + 5
+        MENUITEM "51%",                         IDM_VIDEO_FRAMESKIP_BASE + 6
+        MENUITEM "60%",                         IDM_VIDEO_FRAMESKIP_BASE + 7
+      END
+      POPUP "Fixed"
+      BEGIN
+        MENUITEM "Skip 1 Frame out of 2",       IDM_VIDEO_FRAMESKIP_BASE + 8
+        MENUITEM "Skip 2 Frames out of 3",      IDM_VIDEO_FRAMESKIP_BASE + 9
+        MENUITEM "Skip 3 Frames out of 4",      IDM_VIDEO_FRAMESKIP_BASE + 10
+        MENUITEM "Skip 4 Frames out of 5",      IDM_VIDEO_FRAMESKIP_BASE + 11
+        MENUITEM "Skip 5 Frames out of 6",      IDM_VIDEO_FRAMESKIP_BASE + 12
+      END
+    END
+    MENUITEM SEPARATOR
+    POPUP "&Renderer"
+    BEGIN
+      MENUITEM "GDI (Software)",                  IDM_VIDEO_RENDERER_BASE + 0
+      MENUITEM "Direct3D 9",                      IDM_VIDEO_RENDERER_BASE + 1
+      MENUITEM "Direct3D 11",                     IDM_VIDEO_RENDERER_BASE + 2
+      MENUITEM "Direct3D 12",                     IDM_VIDEO_RENDERER_BASE + 3
+    END
+    MENUITEM "&VSync",                            IDM_VIDEO_VSYNC
+    MENUITEM "Variable Refresh &Rate",          IDM_VIDEO_VRR
+    MENUITEM "Start Game in F&ullscreen",        IDM_VIDEO_FULLSCREEN_START
+  END
+
+  POPUP "&Audio"
+  BEGIN
+    MENUITEM "&Mute",                           IDM_AUDIO_ENABLE
+    POPUP "Tone and &Effects"
+    BEGIN
+      MENUITEM "&LowPass Filter",               IDM_AUDIO_LOWPASS
+      MENUITEM SEPARATOR
+      MENUITEM "&Mono Output",                  IDM_AUDIO_MONO
+      POPUP "&Stereo Width"
+      BEGIN
+        MENUITEM "Narrow (50%)",                IDM_SET_STEREO_BASE + 0
+        MENUITEM "Normal (100%)",               IDM_SET_STEREO_BASE + 1
+        MENUITEM "Wide (150%)",                 IDM_SET_STEREO_BASE + 2
+        MENUITEM "Extra Wide (200%)",           IDM_SET_STEREO_BASE + 3
+      END
+      POPUP "&Bass Boost"
+      BEGIN
+        MENUITEM "Off",                         IDM_SET_BASS_BASE + 0
+        MENUITEM "Light",                       IDM_SET_BASS_BASE + 1
+        MENUITEM "Medium",                      IDM_SET_BASS_BASE + 2
+        MENUITEM "Strong",                      IDM_SET_BASS_BASE + 3
+      END
+      MENUITEM SEPARATOR
+      MENUITEM "&Overdrive",                    IDM_OPT_OVERDRIVE
+      MENUITEM "&Even Out Loudness",            IDM_OPT_NORMALIZE
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "&Volume and Latency...",          IDM_AUDIO_SETTINGS
+  END
+
+  POPUP "&Input"
+  BEGIN
+    MENUITEM "&Controls...",                    IDM_INPUT_P1
+    MENUITEM "&Hotkeys...",                     IDM_INPUT_HOTKEYS
+    MENUITEM "&Service Keys...",       IDM_INPUT_SVCKEYS
+    MENUITEM SEPARATOR
+    MENUITEM "&Per-Game Controls", IDM_INPUT_PERGAME
+    MENUITEM "Enable Bac&kground Input",         IDM_INPUT_BACKGROUND
+  END
+
+  POPUP "&Tools"
+  BEGIN
+    MENUITEM "&Cheats...\tCtrl+C",              IDM_EMU_CHEATS
+    MENUITEM "Chea&t Search...",                  IDM_TOOLS_RAMSEARCH
+    MENUITEM SEPARATOR
+    MENUITEM "&Game Options...",                IDM_TOOLS_GAMEOPT
+    MENUITEM "Game &Audit...",                   IDM_TOOLS_SCAN
+    MENUITEM SEPARATOR
+    MENUITEM "&Netplay...",               IDM_TOOLS_NETPLAY
+    MENUITEM "Sto&p Netplay",                   IDM_TOOLS_NETPLAY_STOP
+    MENUITEM SEPARATOR
+    POPUP "&Record"
+    BEGIN
+      MENUITEM "Record Animated &GIF\tCtrl+F12",    IDM_FILE_REC_GIF
+      MENUITEM "Record &Video + Audio\tShift+F11",  IDM_FILE_REC_VIDEO
+      MENUITEM "Record &Audio Only\tCtrl+F11",      IDM_FILE_REC_AUDIO
+      MENUITEM SEPARATOR
+      MENUITEM "&Stop Recording\tAlt+F11",           IDM_FILE_REC_STOP
+      MENUITEM SEPARATOR
+      MENUITEM "Record &Input...",                IDM_TOOLS_MOVIE_REC
+      MENUITEM "&Play Input Recording...",        IDM_TOOLS_MOVIE_PLAY
+      MENUITEM "Stop Input Recording / Playbac&k", IDM_TOOLS_MOVIE_STOP
+    END
+    MENUITEM "&Save Screenshot\tF12",           IDM_FILE_SCREENSHOT
+  END
+
+  POPUP "&Options"
+  BEGIN
+    MENUITEM "&Settings...",                    IDM_OPTIONS_SETTINGS
+    MENUITEM SEPARATOR
+    POPUP "&Language"
+    BEGIN
+      MENUITEM "English",                       IDM_OPT_LANGUAGE_BASE
+    END
+  END
+
+  POPUP "&Help"
+  BEGIN
+    MENUITEM "&Keyboard Shortcuts\tF1",         IDM_HELP_SHORTCUTS
+    MENUITEM "&User Guide",                       IDM_HELP_USERGUIDE
+    MENUITEM "&Check for Core Update...",         IDM_HELP_COREUPDATE
+    MENUITEM "&About FinalBurn Neo EX",          IDM_HELP_ABOUT
+  END
+END
+
+/****************************************************************************
+ * Dialogs
+ ****************************************************************************/
+
+IDD_ABOUT DIALOGEX 0, 0, 340, 206
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About FinalBurn Neo EX"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  ICON            IDI_APPICON, IDC_ABOUT_ICON, 12, 14, 20, 20
+  CONTROL         "", IDC_ABOUT_TEXT, "SysLink", 0, 48, 12, 280, 116
+  CONTROL         "", IDC_ABOUT_LINK1, "SysLink", WS_TABSTOP, 48, 134, 280, 10
+  DEFPUSHBUTTON   "Close", IDOK, 280, 182, 48, 16
+END
+
+IDD_STATEMGR DIALOGEX 0, 0, 548, 258
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Manage Save States"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 0, 8, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 0 (Empty)", IDC_STATEMGR_LABEL_BASE + 0, 8, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 1, 114, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 1 (Empty)", IDC_STATEMGR_LABEL_BASE + 1, 114, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 2, 220, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 2 (Empty)", IDC_STATEMGR_LABEL_BASE + 2, 220, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 3, 326, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 3 (Empty)", IDC_STATEMGR_LABEL_BASE + 3, 326, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 4, 432, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 4 (Empty)", IDC_STATEMGR_LABEL_BASE + 4, 432, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 5, 8, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 5 (Empty)", IDC_STATEMGR_LABEL_BASE + 5, 8, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 6, 114, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 6 (Empty)", IDC_STATEMGR_LABEL_BASE + 6, 114, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 7, 220, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 7 (Empty)", IDC_STATEMGR_LABEL_BASE + 7, 220, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 8, 326, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 8 (Empty)", IDC_STATEMGR_LABEL_BASE + 8, 326, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 9, 432, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 9 (Empty)", IDC_STATEMGR_LABEL_BASE + 9, 432, 187, 100, 28, SS_CENTER
+  LTEXT           "Left-click a slot to load it, double-click an empty one to save to it. Right-click for options.", IDC_STATIC, 8, 226, 470, 10
+  DEFPUSHBUTTON   "Close", IDCANCEL, 490, 238, 50, 16
+END
+
+IDD_NETPLAY DIALOGEX 0, 0, 300, 278
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Netplay"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  GROUPBOX        "Host a Game", IDC_STATIC, 8, 6, 284, 98
+  LTEXT           "Port:", IDC_STATIC, 18, 22, 22, 9
+  EDITTEXT        IDC_NP_HOST_PORT, 42, 20, 40, 12, ES_NUMBER | ES_AUTOHSCROLL
+  LTEXT           "Input Delay:", IDC_STATIC, 92, 22, 50, 9
+  COMBOBOX        IDC_NP_DELAY, 144, 20, 56, 60, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Session Code (Optional):", IDC_STATIC, 18, 40, 90, 9
+  EDITTEXT        IDC_NP_HOST_CODE, 110, 38, 88, 12, ES_AUTOHSCROLL
+  LTEXT           "PCs:", IDC_STATIC, 208, 41, 22, 9
+  COMBOBOX        IDC_NP_NODES, 232, 38, 50, 60, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  DEFPUSHBUTTON   "&Host", IDC_NP_HOST, 214, 20, 68, 16
+  LTEXT           "", IDC_NP_MYADDR, 18, 58, 268, 9
+  AUTOCHECKBOX    "Open the Port on My Router Automatically (UPnP)", IDC_NP_UPNP, 18, 70, 268, 10, WS_TABSTOP
+  LTEXT           "Two PCs: two players on each (the host Players 1 and 3, the guest 2 and 4). Three or four PCs: one player on each, with their own Player 1 keys.", IDC_STATIC, 18, 84, 268, 18
+
+  GROUPBOX        "Join a Game", IDC_STATIC, 8, 110, 284, 112
+  PUSHBUTTON      "&Find Hosts", IDC_NP_FIND, 214, 124, 68, 16
+  CONTROL         "", IDC_NP_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 18, 124, 188, 48
+  LTEXT           "Address:", IDC_STATIC, 18, 182, 34, 9
+  EDITTEXT        IDC_NP_ADDR, 54, 180, 88, 12, ES_AUTOHSCROLL
+  LTEXT           "Port:", IDC_STATIC, 150, 182, 20, 9
+  EDITTEXT        IDC_NP_PORT, 172, 180, 34, 12, ES_NUMBER | ES_AUTOHSCROLL
+  LTEXT           "Code:", IDC_STATIC, 18, 200, 34, 9
+  EDITTEXT        IDC_NP_JOIN_CODE, 54, 198, 88, 12, ES_AUTOHSCROLL
+  PUSHBUTTON      "&Join", IDC_NP_JOIN, 214, 180, 68, 16
+
+  LTEXT           "", IDC_NP_STATUS, 8, 226, 284, 32
+  PUSHBUTTON      "Close", IDCANCEL, 236, 260, 56, 16
+END
+
+
+IDD_INPUT DIALOGEX 0, 0, 320, 258
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Controls"
+FONT 8, "MS Shell Dlg"
+BEGIN
+END
+
+IDD_AUDIO DIALOGEX 0, 0, 260, 158
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Volume and Latency"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  GROUPBOX        "Volume", IDC_STATIC, 8, 4, 244, 40
+  LTEXT           "Master Volume", IDC_STATIC, 16, 21, 86, 9
+  CONTROL         "", IDC_AUDIO_VOLUME, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 104, 17, 96, 16
+  RTEXT           "", IDC_AUDIO_VOLUME_TEXT, 202, 21, 44, 9
+
+  LTEXT           "Buffered Frames", IDC_STATIC, 12, 60, 60, 9
+  CONTROL         "", IDC_AUDIO_LATENCY, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 76, 56, 126, 20
+  RTEXT           "", IDC_AUDIO_LATENCY_TEXT, 204, 60, 44, 9
+  LTEXT           "Live Level", IDC_STATIC, 12, 90, 60, 9
+  CONTROL         "", IDC_AUDIO_METER_L, "msctls_progress32", PBS_SMOOTH, 76, 88, 126, 6
+  CONTROL         "", IDC_AUDIO_METER_R, "msctls_progress32", PBS_SMOOTH, 76, 96, 126, 6
+  LTEXT           "The game's own sound is made by FinalBurn Neo; its levels are in the game's options (Tools > Game Options).", IDC_STATIC, 12, 112, 236, 18
+
+
+  PUSHBUTTON      "Restore Defaults", IDC_AUDIO_DEFAULTS, 12, 136, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 146, 136, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 200, 136, 48, 16
+END
+
+IDD_SHORTCUTS DIALOGEX 0, 0, 320, 236
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Keyboard Shortcuts"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_SHORTCUTS_TEXT, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 304, 176
+  LTEXT           "", IDC_SHORTCUTS_HINT, 8, 188, 250, 40
+  DEFPUSHBUTTON   "Close", IDOK, 264, 214, 48, 16
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 450, 300
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Settings"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_SETTINGS_TAB, "FBNSettingsTabs", WS_TABSTOP, 8, 8, 434, 16
+  DEFPUSHBUTTON   "OK", IDOK, 338, 278, 48, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 394, 278, 48, 16
+END
+
+IDD_SETTINGS_LARGE DIALOGEX 0, 0, 290, 215
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Settings"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_SETTINGS_TAB, "FBNSettingsTabs", WS_TABSTOP, 6, 6, 278, 13
+  DEFPUSHBUTTON   "OK", IDOK, 180, 194, 48, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 236, 194, 48, 16
+END
+
+IDD_USERGUIDE DIALOGEX 0, 0, 470, 300
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MAXIMIZEBOX
+CAPTION "User Guide"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LISTBOX         IDC_USERGUIDE_LIST, 8, 8, 120, 266, LBS_NOTIFY | LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_USERGUIDE_TEXT, "RICHEDIT50W", ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL, 134, 8, 328, 266
+  DEFPUSHBUTTON   "Close", IDOK, 414, 278, 48, 16
+END
+
+IDD_GAMEOPT DIALOGEX 0, 0, 380, 342
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Options"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  EDITTEXT        IDC_GAMEOPT_FILTER, 8, 8, 150, 13, ES_AUTOHSCROLL
+  COMBOBOX        IDC_GAMEOPT_CATEGORY, 164, 7, 90, 120, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "Changed only", IDC_GAMEOPT_CHANGED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 262, 9, 110, 12
+  CONTROL         "", IDC_GAMEOPT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 26, 364, 190
+  LTEXT           "", IDC_GAMEOPT_LABEL, 8, 224, 364, 18
+  COMBOBOX        IDC_GAMEOPT_VALUE, 8, 244, 288, 120, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Reset This One", IDC_GAMEOPT_RESET1, 302, 243, 70, 15
+  LTEXT           "", IDC_GAMEOPT_NOTE, 8, 264, 364, 50
+  PUSHBUTTON      "Restore Defaults", IDC_GAMEOPT_DEFAULTS, 8, 320, 74, 16
+  CONTROL         "Save Cheats for Next Start", IDC_GAMEOPT_SAVECHEATS, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 90, 322, 160, 12
+  DEFPUSHBUTTON   "OK", IDOK, 256, 320, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 316, 320, 56, 16
+END
+
+IDD_GAMEOPT_LARGE DIALOGEX 0, 0, 380, 342
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Options"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  EDITTEXT        IDC_GAMEOPT_FILTER, 8, 8, 150, 13, ES_AUTOHSCROLL
+  COMBOBOX        IDC_GAMEOPT_CATEGORY, 164, 7, 90, 120, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "Changed only", IDC_GAMEOPT_CHANGED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 262, 9, 110, 12
+  CONTROL         "", IDC_GAMEOPT_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 26, 364, 190
+  LTEXT           "", IDC_GAMEOPT_LABEL, 8, 224, 364, 18
+  COMBOBOX        IDC_GAMEOPT_VALUE, 8, 244, 288, 120, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Reset This One", IDC_GAMEOPT_RESET1, 302, 243, 70, 15
+  LTEXT           "", IDC_GAMEOPT_NOTE, 8, 264, 364, 50
+  PUSHBUTTON      "Restore Defaults", IDC_GAMEOPT_DEFAULTS, 8, 320, 74, 16
+  CONTROL         "Save Cheats for Next Start", IDC_GAMEOPT_SAVECHEATS, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 90, 322, 160, 12
+  DEFPUSHBUTTON   "OK", IDOK, 256, 320, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 316, 320, 56, 16
+END
+
+IDD_RAMVALUE DIALOGEX 0, 0, 230, 62
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change Value"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Change value to:", IDC_RAMV_LABEL, 8, 8, 214, 10
+  EDITTEXT        IDC_RAMV_EDIT, 8, 22, 214, 14, ES_AUTOHSCROLL
+  DEFPUSHBUTTON   "OK", IDOK, 118, 42, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 172, 42, 50, 16
+END
+
+IDD_RAMVALUE_LARGE DIALOGEX 0, 0, 230, 62
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change Value"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Change value to:", IDC_RAMV_LABEL, 8, 8, 214, 10
+  EDITTEXT        IDC_RAMV_EDIT, 8, 22, 214, 14, ES_AUTOHSCROLL
+  DEFPUSHBUTTON   "OK", IDOK, 118, 42, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 172, 42, 50, 16
+END
+
+IDD_SCAN DIALOGEX 0, 0, 380, 290
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Audit"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  EDITTEXT        IDC_SCAN_SEARCH, 8, 8, 214, 13, ES_AUTOHSCROLL
+  LTEXT           "Show:", IDC_STATIC, 230, 9, 24, 10
+  COMBOBOX        IDC_SCAN_SHOW, 256, 7, 116, 100, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_SCAN_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 26, 364, 138
+  LTEXT           "", IDC_SCAN_SUMMARY, 8, 168, 364, 12
+  EDITTEXT        IDC_SCAN_DETAIL, 8, 182, 364, 80, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+  PUSHBUTTON      "Scan Again", IDC_SCAN_RESCAN, 8, 268, 70, 16
+  PUSHBUTTON      "Save Report...", IDC_SCAN_SAVE, 84, 268, 70, 16
+  DEFPUSHBUTTON   "Close", IDOK, 316, 268, 56, 16
+END
+
+IDD_SCAN_LARGE DIALOGEX 0, 0, 380, 290
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Audit"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  EDITTEXT        IDC_SCAN_SEARCH, 8, 8, 214, 13, ES_AUTOHSCROLL
+  LTEXT           "Show:", IDC_STATIC, 230, 9, 24, 10
+  COMBOBOX        IDC_SCAN_SHOW, 256, 7, 116, 100, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_SCAN_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 26, 364, 138
+  LTEXT           "", IDC_SCAN_SUMMARY, 8, 168, 364, 12
+  EDITTEXT        IDC_SCAN_DETAIL, 8, 182, 364, 80, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+  PUSHBUTTON      "Scan Again", IDC_SCAN_RESCAN, 8, 268, 70, 16
+  PUSHBUTTON      "Save Report...", IDC_SCAN_SAVE, 84, 268, 70, 16
+  DEFPUSHBUTTON   "Close", IDOK, 316, 268, 56, 16
+END
+
+IDD_RAMSEARCH DIALOGEX 0, 0, 330, 332
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cheat Search"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_RAM_NOTE, 8, 6, 314, 54
+  LTEXT           "Value:", IDC_STATIC, 8, 66, 24, 10
+  EDITTEXT        IDC_RAM_VALUE, 32, 64, 150, 13, ES_AUTOHSCROLL
+  LTEXT           "Find:", IDC_STATIC, 8, 86, 22, 10
+  COMBOBOX        IDC_RAM_MODE, 32, 84, 150, 100, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Size:", IDC_STATIC, 192, 86, 22, 10
+  COMBOBOX        IDC_RAM_SIZE, 216, 84, 56, 80, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  PUSHBUTTON      "First Scan", IDC_RAM_NEW, 8, 104, 70, 16
+  PUSHBUTTON      "Next Scan", IDC_RAM_SEARCH, 82, 104, 70, 16
+  PUSHBUTTON      "Undo Scan", IDC_RAM_UNDO, 156, 104, 70, 16
+  CONTROL         "", IDC_RAM_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 126, 314, 130
+  PUSHBUTTON      "Freeze", IDC_RAM_FREEZE, 8, 260, 70, 16
+  PUSHBUTTON      "Unfreeze All", IDC_RAM_UNFREEZE, 82, 260, 70, 16
+  EDITTEXT        IDC_RAM_NAME, 8, 284, 118, 13, ES_AUTOHSCROLL
+  EDITTEXT        IDC_RAM_CPU, 130, 284, 34, 13, ES_AUTOHSCROLL | ES_NUMBER
+  CONTROL         "Swap Pairs", IDC_RAM_SWAP, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 170, 285, 76, 12
+  PUSHBUTTON      "Add Cheat", IDC_RAM_SAVECHEAT, 252, 282, 70, 16
+  LTEXT           "", IDC_RAM_SUMMARY, 8, 306, 238, 22
+  PUSHBUTTON      "Close", IDCANCEL, 252, 306, 70, 16
+END
+
+IDD_RAMSEARCH_LARGE DIALOGEX 0, 0, 330, 332
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cheat Search"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_RAM_NOTE, 8, 6, 314, 54
+  LTEXT           "Value:", IDC_STATIC, 8, 66, 24, 10
+  EDITTEXT        IDC_RAM_VALUE, 32, 64, 150, 13, ES_AUTOHSCROLL
+  LTEXT           "Find:", IDC_STATIC, 8, 86, 22, 10
+  COMBOBOX        IDC_RAM_MODE, 32, 84, 150, 100, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Size:", IDC_STATIC, 192, 86, 22, 10
+  COMBOBOX        IDC_RAM_SIZE, 216, 84, 56, 80, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  PUSHBUTTON      "First Scan", IDC_RAM_NEW, 8, 104, 70, 16
+  PUSHBUTTON      "Next Scan", IDC_RAM_SEARCH, 82, 104, 70, 16
+  PUSHBUTTON      "Undo Scan", IDC_RAM_UNDO, 156, 104, 70, 16
+  CONTROL         "", IDC_RAM_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 126, 314, 130
+  PUSHBUTTON      "Freeze", IDC_RAM_FREEZE, 8, 260, 70, 16
+  PUSHBUTTON      "Unfreeze All", IDC_RAM_UNFREEZE, 82, 260, 70, 16
+  EDITTEXT        IDC_RAM_NAME, 8, 284, 118, 13, ES_AUTOHSCROLL
+  EDITTEXT        IDC_RAM_CPU, 130, 284, 34, 13, ES_AUTOHSCROLL | ES_NUMBER
+  CONTROL         "Swap Pairs", IDC_RAM_SWAP, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 170, 285, 76, 12
+  PUSHBUTTON      "Add Cheat", IDC_RAM_SAVECHEAT, 252, 282, 70, 16
+  LTEXT           "", IDC_RAM_SUMMARY, 8, 306, 238, 22
+  PUSHBUTTON      "Close", IDCANCEL, 252, 306, 70, 16
+END
+
+IDD_SVCKEYS DIALOGEX 0, 0, 380, 196
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Service Keys"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Keys and gamepad buttons for the service and test buttons of a cabinet. A game that uses one of them names it here while it runs. Click a key box and press the key (Backspace or Delete clears it); click a pad button and press the button on Player 1's gamepad (Esc cancels; Shift+click clears it).", -1, 8, 6, 364, 26
+  LTEXT           "", 1570, 8, 34, 150, 18
+  CONTROL         "", 1574, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 34, 70, 14
+  PUSHBUTTON      "", 1580, 238, 32, 134, 16
+  LTEXT           "", 1571, 8, 56, 150, 18
+  CONTROL         "", 1575, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 56, 70, 14
+  PUSHBUTTON      "", 1581, 238, 54, 134, 16
+  LTEXT           "", 1572, 8, 78, 150, 18
+  CONTROL         "", 1576, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 78, 70, 14
+  PUSHBUTTON      "", 1582, 238, 76, 134, 16
+  LTEXT           "", 1573, 8, 100, 150, 18
+  CONTROL         "", 1577, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 100, 70, 14
+  PUSHBUTTON      "", 1583, 238, 98, 134, 16
+  LTEXT           "", IDC_SVC_NOTE, 8, 126, 364, 36
+  PUSHBUTTON      "Restore Defaults", IDC_SVC_DEFAULTS, 8, 174, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 258, 174, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 318, 174, 54, 16
+END
+
+IDD_SVCKEYS_LARGE DIALOGEX 0, 0, 380, 196
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Service Keys"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Keys and gamepad buttons for the service and test buttons of a cabinet. A game that uses one of them names it here while it runs. Click a key box and press the key (Backspace or Delete clears it); click a pad button and press the button on Player 1's gamepad (Esc cancels; Shift+click clears it).", -1, 8, 6, 364, 26
+  LTEXT           "", 1570, 8, 34, 150, 18
+  CONTROL         "", 1574, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 34, 70, 14
+  PUSHBUTTON      "", 1580, 238, 32, 134, 16
+  LTEXT           "", 1571, 8, 56, 150, 18
+  CONTROL         "", 1575, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 56, 70, 14
+  PUSHBUTTON      "", 1581, 238, 54, 134, 16
+  LTEXT           "", 1572, 8, 78, 150, 18
+  CONTROL         "", 1576, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 78, 70, 14
+  PUSHBUTTON      "", 1582, 238, 76, 134, 16
+  LTEXT           "", 1573, 8, 100, 150, 18
+  CONTROL         "", 1577, "msctls_hotkey32", WS_BORDER | WS_TABSTOP, 162, 100, 70, 14
+  PUSHBUTTON      "", 1583, 238, 98, 134, 16
+  LTEXT           "", IDC_SVC_NOTE, 8, 126, 364, 36
+  PUSHBUTTON      "Restore Defaults", IDC_SVC_DEFAULTS, 8, 174, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 258, 174, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 318, 174, 54, 16
+END
+
+IDD_ROMINFO DIALOGEX 0, 0, 296, 270
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Information"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_ROMINFO_TEXT, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 280, 234
+  PUSHBUTTON      "Copy", IDC_ROMINFO_COPY, 8, 248, 48, 16
+  DEFPUSHBUTTON   "Close", IDOK, 240, 248, 48, 16
+END
+
+/****************************************************************************
+ * Same dialogs as above, ~17.5% larger (gui.large_ui) -- only the font
+ * point size differs; dialog units auto-scale every control from that.
+ ****************************************************************************/
+
+IDD_ABOUT_LARGE DIALOGEX 0, 0, 360, 206
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About FinalBurn Neo EX"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  ICON            IDI_APPICON, IDC_ABOUT_ICON, 12, 14, 40, 40
+  CONTROL         "", IDC_ABOUT_TEXT, "SysLink", 0, 60, 12, 288, 116
+  CONTROL         "", IDC_ABOUT_LINK1, "SysLink", WS_TABSTOP, 60, 134, 288, 10
+  DEFPUSHBUTTON   "Close", IDOK, 300, 182, 48, 16
+END
+
+IDD_NETPLAY_LARGE DIALOGEX 0, 0, 300, 278
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Netplay"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  GROUPBOX        "Host a Game", IDC_STATIC, 8, 6, 284, 98
+  LTEXT           "Port:", IDC_STATIC, 18, 22, 22, 9
+  EDITTEXT        IDC_NP_HOST_PORT, 42, 20, 40, 12, ES_NUMBER | ES_AUTOHSCROLL
+  LTEXT           "Input Delay:", IDC_STATIC, 92, 22, 50, 9
+  COMBOBOX        IDC_NP_DELAY, 144, 20, 56, 60, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  LTEXT           "Session Code (Optional):", IDC_STATIC, 18, 40, 84, 9
+  EDITTEXT        IDC_NP_HOST_CODE, 104, 38, 94, 12, ES_AUTOHSCROLL
+  LTEXT           "PCs:", IDC_STATIC, 208, 41, 22, 9
+  COMBOBOX        IDC_NP_NODES, 232, 38, 50, 60, CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  DEFPUSHBUTTON   "&Host", IDC_NP_HOST, 214, 20, 68, 16
+  LTEXT           "", IDC_NP_MYADDR, 18, 58, 268, 9
+  AUTOCHECKBOX    "Open the Port on My Router Automatically (UPnP)", IDC_NP_UPNP, 18, 70, 268, 10, WS_TABSTOP
+  LTEXT           "Two PCs: two players on each (the host Players 1 and 3, the guest 2 and 4). Three or four PCs: one player on each, with their own Player 1 keys.", IDC_STATIC, 18, 84, 268, 18
+
+  GROUPBOX        "Join a Game", IDC_STATIC, 8, 110, 284, 112
+  PUSHBUTTON      "&Find Hosts", IDC_NP_FIND, 214, 124, 68, 16
+  CONTROL         "", IDC_NP_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 18, 124, 188, 48
+  LTEXT           "Address:", IDC_STATIC, 18, 182, 34, 9
+  EDITTEXT        IDC_NP_ADDR, 54, 180, 88, 12, ES_AUTOHSCROLL
+  LTEXT           "Port:", IDC_STATIC, 150, 182, 20, 9
+  EDITTEXT        IDC_NP_PORT, 172, 180, 34, 12, ES_NUMBER | ES_AUTOHSCROLL
+  LTEXT           "Code:", IDC_STATIC, 18, 200, 34, 9
+  EDITTEXT        IDC_NP_JOIN_CODE, 54, 198, 88, 12, ES_AUTOHSCROLL
+  PUSHBUTTON      "&Join", IDC_NP_JOIN, 214, 180, 68, 16
+
+  LTEXT           "", IDC_NP_STATUS, 8, 226, 284, 32
+  PUSHBUTTON      "Close", IDCANCEL, 236, 260, 56, 16
+END
+
+
+IDD_STATEMGR_LARGE DIALOGEX 0, 0, 548, 258
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Manage Save States"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 0, 8, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 0 (Empty)", IDC_STATEMGR_LABEL_BASE + 0, 8, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 1, 114, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 1 (Empty)", IDC_STATEMGR_LABEL_BASE + 1, 114, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 2, 220, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 2 (Empty)", IDC_STATEMGR_LABEL_BASE + 2, 220, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 3, 326, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 3 (Empty)", IDC_STATEMGR_LABEL_BASE + 3, 326, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 4, 432, 8, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 4 (Empty)", IDC_STATEMGR_LABEL_BASE + 4, 432, 79, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 5, 8, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 5 (Empty)", IDC_STATEMGR_LABEL_BASE + 5, 8, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 6, 114, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 6 (Empty)", IDC_STATEMGR_LABEL_BASE + 6, 114, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 7, 220, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 7 (Empty)", IDC_STATEMGR_LABEL_BASE + 7, 220, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 8, 326, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 8 (Empty)", IDC_STATEMGR_LABEL_BASE + 8, 326, 187, 100, 28, SS_CENTER
+  PUSHBUTTON      "", IDC_STATEMGR_SLOT_BASE + 9, 432, 116, 100, 69, BS_BITMAP | BS_NOTIFY
+  LTEXT           "Slot 9 (Empty)", IDC_STATEMGR_LABEL_BASE + 9, 432, 187, 100, 28, SS_CENTER
+  LTEXT           "Left-click a slot to load it, double-click an empty one to save to it. Right-click for options.", IDC_STATIC, 8, 226, 470, 10
+  DEFPUSHBUTTON   "Close", IDCANCEL, 490, 238, 50, 16
+END
+
+IDD_INPUT_LARGE DIALOGEX 0, 0, 320, 258
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Controls"
+FONT 12, "MS Shell Dlg"
+BEGIN
+END
+
+IDD_AUDIO_LARGE DIALOGEX 0, 0, 260, 158
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Volume and Latency"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  GROUPBOX        "Volume", IDC_STATIC, 8, 4, 244, 40
+  LTEXT           "Master Volume", IDC_STATIC, 16, 21, 86, 9
+  CONTROL         "", IDC_AUDIO_VOLUME, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 104, 17, 96, 16
+  RTEXT           "", IDC_AUDIO_VOLUME_TEXT, 202, 21, 44, 9
+
+  LTEXT           "Buffered Frames", IDC_STATIC, 12, 60, 60, 9
+  CONTROL         "", IDC_AUDIO_LATENCY, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 76, 56, 126, 20
+  RTEXT           "", IDC_AUDIO_LATENCY_TEXT, 204, 60, 44, 9
+  LTEXT           "Live Level", IDC_STATIC, 12, 90, 60, 9
+  CONTROL         "", IDC_AUDIO_METER_L, "msctls_progress32", PBS_SMOOTH, 76, 88, 126, 6
+  CONTROL         "", IDC_AUDIO_METER_R, "msctls_progress32", PBS_SMOOTH, 76, 96, 126, 6
+  LTEXT           "The game's own sound is made by FinalBurn Neo; its levels are in the game's options (Tools > Game Options).", IDC_STATIC, 12, 112, 236, 18
+
+
+  PUSHBUTTON      "Restore Defaults", IDC_AUDIO_DEFAULTS, 12, 136, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 146, 136, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 200, 136, 48, 16
+END
+
+IDD_SHORTCUTS_LARGE DIALOGEX 0, 0, 320, 236
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Keyboard Shortcuts"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_SHORTCUTS_TEXT, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 304, 176
+  LTEXT           "", IDC_SHORTCUTS_HINT, 8, 188, 250, 40
+  DEFPUSHBUTTON   "Close", IDOK, 264, 214, 48, 16
+END
+
+IDD_USERGUIDE_LARGE DIALOGEX 0, 0, 590, 300
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MAXIMIZEBOX
+CAPTION "User Guide"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LISTBOX         IDC_USERGUIDE_LIST, 8, 8, 150, 266, LBS_NOTIFY | LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_USERGUIDE_TEXT, "RICHEDIT50W", ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL, 164, 8, 418, 266
+  DEFPUSHBUTTON   "Close", IDOK, 534, 278, 48, 16
+END
+
+IDD_ROMINFO_LARGE DIALOGEX 0, 0, 296, 270
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Information"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_ROMINFO_TEXT, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 280, 234
+  PUSHBUTTON      "Copy", IDC_ROMINFO_COPY, 8, 248, 48, 16
+  DEFPUSHBUTTON   "Close", IDOK, 240, 248, 48, 16
+END
+
+IDD_PICTUREADJ DIALOGEX 0, 0, 252, 178
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Picture Adjustments"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Brightness", IDC_STATIC, 12, 18, 50, 9
+  CONTROL         "", IDC_PADJ_BRIGHT, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 14, 138, 20
+  RTEXT           "", IDC_PADJ_BRIGHT_TEXT, 208, 18, 34, 9
+
+  LTEXT           "Contrast", IDC_STATIC, 12, 46, 50, 9
+  CONTROL         "", IDC_PADJ_CONTRAST, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 42, 138, 20
+  RTEXT           "", IDC_PADJ_CONTRAST_TEXT, 208, 46, 34, 9
+
+  LTEXT           "Saturation", IDC_STATIC, 12, 74, 50, 9
+  CONTROL         "", IDC_PADJ_SAT, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 70, 138, 20
+  RTEXT           "", IDC_PADJ_SAT_TEXT, 208, 74, 34, 9
+
+  LTEXT           "Gamma", IDC_STATIC, 12, 102, 50, 9
+  CONTROL         "", IDC_PADJ_GAMMA, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 98, 138, 20
+  RTEXT           "", IDC_PADJ_GAMMA_TEXT, 208, 102, 34, 9
+
+  LTEXT           "Hue", IDC_STATIC, 12, 130, 50, 9
+  CONTROL         "", IDC_PADJ_HUE, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 126, 138, 20
+  RTEXT           "", IDC_PADJ_HUE_TEXT, 208, 130, 34, 9
+
+  PUSHBUTTON      "Restore Defaults", IDC_PADJ_DEFAULTS, 12, 156, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 142, 156, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 196, 156, 48, 16
+END
+
+IDD_PICTUREADJ_LARGE DIALOGEX 0, 0, 252, 178
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Picture Adjustments"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Brightness", IDC_STATIC, 12, 18, 50, 9
+  CONTROL         "", IDC_PADJ_BRIGHT, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 14, 138, 20
+  RTEXT           "", IDC_PADJ_BRIGHT_TEXT, 208, 18, 34, 9
+
+  LTEXT           "Contrast", IDC_STATIC, 12, 46, 50, 9
+  CONTROL         "", IDC_PADJ_CONTRAST, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 42, 138, 20
+  RTEXT           "", IDC_PADJ_CONTRAST_TEXT, 208, 46, 34, 9
+
+  LTEXT           "Saturation", IDC_STATIC, 12, 74, 50, 9
+  CONTROL         "", IDC_PADJ_SAT, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 70, 138, 20
+  RTEXT           "", IDC_PADJ_SAT_TEXT, 208, 74, 34, 9
+
+  LTEXT           "Gamma", IDC_STATIC, 12, 102, 50, 9
+  CONTROL         "", IDC_PADJ_GAMMA, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 98, 138, 20
+  RTEXT           "", IDC_PADJ_GAMMA_TEXT, 208, 102, 34, 9
+
+  LTEXT           "Hue", IDC_STATIC, 12, 130, 50, 9
+  CONTROL         "", IDC_PADJ_HUE, "msctls_trackbar32", TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 66, 126, 138, 20
+  RTEXT           "", IDC_PADJ_HUE_TEXT, 208, 130, 34, 9
+
+  PUSHBUTTON      "Restore Defaults", IDC_PADJ_DEFAULTS, 12, 156, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 142, 156, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 196, 156, 48, 16
+END
+
+IDD_DIRECTORIES DIALOGEX 0, 0, 330, 236
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Data Folders"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_DIR_HELP, 10, 6, 310, 34
+  PUSHBUTTON      "Restore Defaults", IDC_DIR_DEFAULT, 10, 214, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 214, 214, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 270, 214, 50, 16
+END
+
+IDD_DIRECTORIES_LARGE DIALOGEX 0, 0, 330, 236
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Data Folders"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_DIR_HELP, 10, 6, 310, 34
+  PUSHBUTTON      "Restore Defaults", IDC_DIR_DEFAULT, 10, 214, 74, 16
+  DEFPUSHBUTTON   "OK", IDOK, 214, 214, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 270, 214, 50, 16
+END
+
+IDD_ROMFOLDERS DIALOGEX 0, 0, 330, 226
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Folders"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_RF_HELP, 10, 6, 310, 24
+  LTEXT           "Game Folders:", IDC_STATIC, 10, 32, 120, 9
+  CONTROL         "", IDC_RF_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 43, 310, 61
+  PUSHBUTTON      "Add Directory...", IDC_RF_ADD, 10, 108, 76, 16
+  PUSHBUTTON      "Remove", IDC_RF_REMOVE, 92, 108, 56, 16
+  AUTOCHECKBOX    "Scan Subfolders", IDC_RF_SCANSUB, 160, 111, 150, 10
+  LTEXT           "Exclude Directories:", IDC_STATIC, 10, 132, 120, 9
+  CONTROL         "", IDC_RF_EXLIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 144, 310, 44
+  PUSHBUTTON      "Add Directory...", IDC_RF_EXADD, 10, 192, 76, 16
+  PUSHBUTTON      "Remove", IDC_RF_EXREMOVE, 92, 192, 56, 16
+  DEFPUSHBUTTON   "OK", IDOK, 214, 204, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 270, 204, 50, 16
+END
+
+IDD_ROMFOLDERS_LARGE DIALOGEX 0, 0, 330, 226
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Game Folders"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "", IDC_RF_HELP, 10, 6, 310, 24
+  LTEXT           "Game Folders:", IDC_STATIC, 10, 32, 120, 9
+  CONTROL         "", IDC_RF_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 43, 310, 61
+  PUSHBUTTON      "Add Directory...", IDC_RF_ADD, 10, 108, 76, 16
+  PUSHBUTTON      "Remove", IDC_RF_REMOVE, 92, 108, 56, 16
+  AUTOCHECKBOX    "Scan Subfolders", IDC_RF_SCANSUB, 160, 111, 150, 10
+  LTEXT           "Exclude Directories:", IDC_STATIC, 10, 132, 120, 9
+  CONTROL         "", IDC_RF_EXLIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 144, 310, 44
+  PUSHBUTTON      "Add Directory...", IDC_RF_EXADD, 10, 192, 76, 16
+  PUSHBUTTON      "Remove", IDC_RF_EXREMOVE, 92, 192, 56, 16
+  DEFPUSHBUTTON   "OK", IDOK, 214, 204, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 270, 204, 50, 16
+END
+
+
+
+
+
+IDD_SHADERPARAMS DIALOGEX 0, 0, 400, 196
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Shader Parameters"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Search:", -1, 10, 10, 34, 10
+  EDITTEXT        IDC_SP_SEARCH, 46, 8, 200, 14, ES_AUTOHSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_SP_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 26, 380, 112
+  CONTROL         "", IDC_SP_SLIDER, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 10, 146, 324, 16
+  LTEXT           "", IDC_SP_VALUE, 340, 150, 50, 10
+  PUSHBUTTON      "Reset This", IDC_SP_RESET, 10, 172, 60, 16
+  PUSHBUTTON      "Reset All", IDC_SP_RESETALL, 76, 172, 60, 16
+  DEFPUSHBUTTON   "OK", IDOK, 284, 172, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 340, 172, 50, 16
+END
+
+IDD_SHADERBROWSER DIALOGEX 0, 0, 540, 290
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Shader Preset Browser"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Search:", -1, 10, 10, 34, 10
+  EDITTEXT        IDC_SB_SEARCH, 46, 8, 300, 14, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Open Folder", IDC_SB_FOLDER, 440, 7, 90, 16
+  CONTROL         "", IDC_SB_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 28, 520, 180
+  LTEXT           "", IDC_SB_NOW, 10, 212, 520, 10
+  LTEXT           "", IDC_SB_INFO, 10, 224, 520, 30
+  PUSHBUTTON      "Parameters...", IDC_SB_PARAMS, 10, 266, 76, 16
+  PUSHBUTTON      "None", IDC_SB_NONE, 92, 266, 56, 16
+  DEFPUSHBUTTON   "OK", IDOK, 414, 266, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 474, 266, 56, 16
+END
+
+IDD_SHADERBROWSER_LARGE DIALOGEX 0, 0, 540, 290
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Shader Preset Browser"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Search:", -1, 10, 10, 34, 10
+  EDITTEXT        IDC_SB_SEARCH, 46, 8, 300, 14, ES_AUTOHSCROLL | WS_TABSTOP
+  PUSHBUTTON      "Open Folder", IDC_SB_FOLDER, 440, 7, 90, 16
+  CONTROL         "", IDC_SB_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 28, 520, 180
+  LTEXT           "", IDC_SB_NOW, 10, 212, 520, 10
+  LTEXT           "", IDC_SB_INFO, 10, 224, 520, 30
+  PUSHBUTTON      "Parameters...", IDC_SB_PARAMS, 10, 266, 76, 16
+  PUSHBUTTON      "None", IDC_SB_NONE, 92, 266, 56, 16
+  DEFPUSHBUTTON   "OK", IDOK, 414, 266, 56, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 474, 266, 56, 16
+END
+
+IDD_SHADERPARAMS_LARGE DIALOGEX 0, 0, 400, 196
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Shader Parameters"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  LTEXT           "Search:", -1, 10, 10, 34, 10
+  EDITTEXT        IDC_SP_SEARCH, 46, 8, 200, 14, ES_AUTOHSCROLL | WS_TABSTOP
+  CONTROL         "", IDC_SP_LIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 10, 26, 380, 112
+  CONTROL         "", IDC_SP_SLIDER, "msctls_trackbar32", TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 10, 146, 324, 16
+  LTEXT           "", IDC_SP_VALUE, 340, 150, 50, 10
+  PUSHBUTTON      "Reset This", IDC_SP_RESET, 10, 172, 60, 16
+  PUSHBUTTON      "Reset All", IDC_SP_RESETALL, 76, 172, 60, 16
+  DEFPUSHBUTTON   "OK", IDOK, 284, 172, 50, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 340, 172, 50, 16
+END
+
+/****************************************************************************
+ * Version info
+ ****************************************************************************/
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904E4"
+    BEGIN
+      VALUE "FileDescription", "FinalBurn Neo EX"
+      VALUE "FileVersion",     "1.0.0"
+      VALUE "InternalName",    "FinalBurn Neo EX"
+      VALUE "OriginalFilename","FinalBurn Neo EX.exe"
+      VALUE "ProductName",     "FinalBurn Neo EX"
+      VALUE "ProductVersion",  "1.0.0"
+      VALUE "LegalCopyright",  "Copyright (C) 2026 Hazem Abdelghani"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1252
+  END
+END
+
+IDD_HOTKEYS DIALOGEX 0, 0, 320, 236
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Hotkeys"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  CONTROL         "Disable Hotkeys", IDC_HK_DISABLE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 8, 304, 12
+  CONTROL         "", IDC_HK_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 24, 304, 156
+  LTEXT           "", IDC_HK_HINT, 8, 186, 304, 18
+  PUSHBUTTON      "Restore Defaults", IDC_HK_DEFAULTS, 8, 214, 72, 16
+  DEFPUSHBUTTON   "OK", IDOK, 212, 214, 48, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 264, 214, 48, 16
+END
+
+
+IDD_HOTKEYS_LARGE DIALOGEX 0, 0, 320, 236
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Hotkeys"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  CONTROL         "Disable Hotkeys", IDC_HK_DISABLE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 8, 304, 12
+  CONTROL         "", IDC_HK_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 24, 304, 156
+  LTEXT           "", IDC_HK_HINT, 8, 186, 304, 18
+  PUSHBUTTON      "Restore Defaults", IDC_HK_DEFAULTS, 8, 214, 72, 16
+  DEFPUSHBUTTON   "OK", IDOK, 212, 214, 48, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 264, 214, 48, 16
+END
+
+IDD_PADHK DIALOGEX 0, 0, 300, 200
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Gamepad Hotkeys"
+FONT 8, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_PH_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 284, 122
+  CONTROL         "Gamepad hotkeys only work while the Hold Button (first row) is held", IDC_PH_HOLD, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 134, 284, 10
+  LTEXT           "", IDC_PH_HINT, 8, 148, 284, 22
+  PUSHBUTTON      "Assign...", IDC_PH_ASSIGN, 8, 178, 52, 16
+  PUSHBUTTON      "Clear", IDC_PH_CLEAR, 64, 178, 44, 16
+  PUSHBUTTON      "Restore Defaults", IDC_PH_DEFAULTS, 112, 178, 72, 16
+  DEFPUSHBUTTON   "OK", IDOK, 196, 178, 44, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 244, 178, 48, 16
+END
+
+IDD_PADHK_LARGE DIALOGEX 0, 0, 300, 200
+STYLE DS_MODALFRAME | DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Gamepad Hotkeys"
+FONT 12, "MS Shell Dlg"
+BEGIN
+  CONTROL         "", IDC_PH_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP | WS_VSCROLL, 8, 8, 284, 122
+  CONTROL         "Gamepad hotkeys only work while the Hold Button (first row) is held", IDC_PH_HOLD, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 134, 284, 10
+  LTEXT           "", IDC_PH_HINT, 8, 148, 284, 22
+  PUSHBUTTON      "Assign...", IDC_PH_ASSIGN, 8, 178, 52, 16
+  PUSHBUTTON      "Clear", IDC_PH_CLEAR, 64, 178, 44, 16
+  PUSHBUTTON      "Restore Defaults", IDC_PH_DEFAULTS, 112, 178, 72, 16
+  DEFPUSHBUTTON   "OK", IDOK, 196, 178, 44, 16
+  PUSHBUTTON      "Cancel", IDCANCEL, 244, 178, 48, 16
+END
+

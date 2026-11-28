@@ -1,0 +1,218 @@
+# Makefile for the FinalBurn Neo EX Win32 GUI frontend
+#
+# Builds a native Windows executable with MinGW-w64. No SDL: video goes through GDI / Direct3D, sound through
+# waveOut / WASAPI, gamepads through XInput / DirectInput. The emulator is FinalBurn Neo, loaded at run time as a
+# libretro core (Plugins\fbneo_libretro-64.dll / -32.dll); nothing of it is linked in.
+#
+# BUILDS AS EITHER 32-BIT OR 64-BIT -- you choose by which compiler you use.
+#
+#   64-bit, cross-compiling from Linux:
+#       make -f Makefile.win32 CROSS=x86_64-w64-mingw32-
+#   32-bit, cross-compiling from Linux:
+#       make -f Makefile.win32 CROSS=i686-w64-mingw32-
+#
+#   On Windows under MSYS2, the shell you open picks the architecture:
+#     "MSYS2 MINGW64" shell (64-bit):  pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-zlib make
+#     "MSYS2 MINGW32" shell (32-bit):  pacman -S mingw-w64-i686-gcc mingw-w64-i686-zlib make
+#     then, in that shell:  make -f Makefile.win32
+#
+#   Both sizes can be built one after the other with no cleaning in between: each gets its own object folder
+#   (build_win32_64 / build_win32_32) and program ("FinalBurn Neo EX.exe" / "FinalBurn Neo EX-32bit.exe").
+#
+# Useful overrides:
+#   DEBUG=1     keep symbols, no optimisation
+#   XBRZ=0      leave out the xBRZ render filters (skips xbrz/ and needs no C++ compiler). xBRZ is GPLv3: read
+#               xbrz/README-xbrz.txt before distributing a binary that contains it. The default is XBRZ=1.
+#
+# With XBRZ=1 you also need a C++ compiler (g++ from the same MinGW-w64 package). It is used only for xbrz/xbrz.cpp,
+# xbrz_glue.cpp and mmpx_ex.cpp, compiled with no exceptions and no RTTI so the finished .exe needs no C++ runtime
+# library -- the link step is still plain gcc.
+
+# NAME has a space in it: make needs the target spelled with the space escaped, and the commands need it in quotes.
+empty    :=
+space    := $(empty) $(empty)
+TARGET    = $(subst $(space),\$(space),$(NAME))
+OUTDIR    = $(subst ?, ,$(dir $(subst $(space),?,$(NAME))))
+
+CROSS    ?=
+CC        = $(CROSS)gcc
+CXX       = $(CROSS)g++
+WINDRES   = $(CROSS)windres
+STRIP     = $(CROSS)strip
+
+# 32-bit or 64-bit, from the compiler itself (gcc -dumpmachine: x86_64-w64-mingw32 or i686-w64-mingw32). Each size gets its own
+# object folder and program name by default, so one build can never pick up the objects of the other.
+MACHINE  := $(shell $(CC) -dumpmachine)
+ifneq ($(strip $(findstring x86_64,$(MACHINE)) $(findstring aarch64,$(MACHINE)) $(findstring arm64,$(MACHINE))),)
+BITS      = 64
+DEF_NAME  = FinalBurn Neo EX.exe
+else
+BITS      = 32
+DEF_NAME  = FinalBurn Neo EX-32bit.exe
+endif
+ifneq ($(origin NAME),command line)
+NAME      = $(DEF_NAME)
+endif
+
+DEBUG    ?= 0
+XBRZ     ?= 1
+
+GUIDIR    = .
+ifneq ($(origin OBJDIR),command line)
+OBJDIR    = ./build_win32_$(BITS)
+endif
+
+INCLUDES  = -I$(GUIDIR)
+
+DEFINES   = -DWIN32_LEAN_AND_MEAN \
+            -D_WIN32_WINNT=0x0601 \
+            -DWINVER=0x0601
+
+ifeq ($(DEBUG),1)
+  CFLAGS  = -O0 -g -Wall
+else
+  CFLAGS  = -O2 -fomit-frame-pointer -Wall
+  LDFLAGS = -s
+endif
+
+CFLAGS   += -std=gnu99
+
+# Track header dependencies (writes a .d file next to every .o), so editing a header rebuilds everything that includes it.
+DEPFLAGS  = -MMD -MP
+CFLAGS   += $(DEPFLAGS)
+
+# xBRZ is C++. No exceptions, no RTTI and no thread-safe static guards, so the object code calls nothing in the C++ runtime library.
+ifeq ($(DEBUG),1)
+  CXXFLAGS = -O0 -g -Wall
+else
+  CXXFLAGS = -O2 -Wall
+endif
+CXXFLAGS += -std=gnu++11 -fno-exceptions -fno-rtti -fno-threadsafe-statics -DNDEBUG $(DEPFLAGS)
+XBRZDIR   = $(GUIDIR)/xbrz
+
+# -mwindows produces a GUI subsystem binary, so no console window appears.
+LDFLAGS  += -mwindows
+
+# zlib is linked statically so the finished .exe does not need zlib1.dll sitting next to it. XInput is absent on purpose:
+# input.c loads it at runtime, so a machine without it still starts.
+LIBS      = -lgdi32 -lmsimg32 -lcomctl32 -lcomdlg32 -lwinmm -lshell32 -lshlwapi -lole32 -luuid -lmfuuid -lws2_32 -lwininet -ld3d9 -luxtheme -ldwmapi \
+            -ld3d11 -ldxgi -ldxguid -ldinput8 \
+            -Wl,-Bstatic -lz -Wl,-Bdynamic -lm
+
+LDFLAGS  += -static-libgcc
+
+# ASLR and DEP: the program parses data from the network (netplay), so let Windows randomise where it loads and refuse to run code from data pages.
+LDFLAGS  += -Wl,--dynamicbase -Wl,--nxcompat
+
+# ---------------------------------------------------------------------------
+# Objects
+# ---------------------------------------------------------------------------
+
+OBJECTS   = $(OBJDIR)/main.o \
+            $(OBJDIR)/fbcore.o \
+            $(OBJDIR)/config.o \
+            $(OBJDIR)/video.o \
+            $(OBJDIR)/recorder.o \
+            $(OBJDIR)/netplay.o \
+            $(OBJDIR)/d3d9_video.o \
+            $(OBJDIR)/d3d11_video.o \
+            $(OBJDIR)/d3d12_video.o \
+            $(OBJDIR)/shader_chain.o \
+            $(OBJDIR)/filters.o \
+            $(OBJDIR)/xbr.o \
+            $(OBJDIR)/hq2x.o \
+            $(OBJDIR)/hq3x.o \
+            $(OBJDIR)/hq4x.o \
+            $(OBJDIR)/audio.o \
+            $(OBJDIR)/audio_be.o \
+            $(OBJDIR)/gui_input.o \
+            $(OBJDIR)/dialogs.o \
+            $(OBJDIR)/browser.o \
+            $(OBJDIR)/toolbar.o \
+            $(OBJDIR)/history.o \
+            $(OBJDIR)/hotkeys.o \
+            $(OBJDIR)/settings.o \
+            $(OBJDIR)/coverart.o \
+            $(OBJDIR)/rewind.o \
+            $(OBJDIR)/theme.o \
+            $(OBJDIR)/extras.o \
+            $(OBJDIR)/log.o \
+            $(OBJDIR)/i18n.o \
+            $(OBJDIR)/upnp.o \
+            $(OBJDIR)/coreupdate.o \
+            $(OBJDIR)/movie.o \
+            $(OBJDIR)/setcheck.o \
+            $(OBJDIR)/ramsearch.o \
+            $(OBJDIR)/scrollfit.o \
+            $(OBJDIR)/fbnex_res.o
+
+ifeq ($(XBRZ),1)
+  DEFINES += -DFBNEX_XBRZ
+  OBJECTS += $(OBJDIR)/xbrz.o \
+             $(OBJDIR)/xbrz_glue.o \
+             $(OBJDIR)/mmpx_ex.o
+endif
+
+# ---------------------------------------------------------------------------
+# Rules
+# ---------------------------------------------------------------------------
+
+.PHONY: all clean pack pot
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(OBJECTS) $(LDFLAGS) $(LIBS) -o "$(NAME)"
+
+# The object directory must exist before anything is compiled into it (an order-only prerequisite).
+$(OBJECTS): | $(OBJDIR)
+
+$(OBJDIR):
+	@mkdir -p $@
+
+# input.c is compiled to gui_input.o (the name it had when it shared a folder with a core's input.c).
+$(OBJDIR)/gui_input.o: $(GUIDIR)/input.c
+	$(CC) -c $(CFLAGS) $(INCLUDES) $(DEFINES) $< -o $@
+
+$(OBJDIR)/%.o: $(GUIDIR)/%.c
+	$(CC) -c $(CFLAGS) $(INCLUDES) $(DEFINES) $< -o $@
+
+# xBR and HQx (xbr/, LGPL): the C files see only their own folder.
+$(OBJDIR)/xbr.o: $(GUIDIR)/xbr/xbr.c $(GUIDIR)/xbr/libxbr.h
+	$(CC) -c $(CFLAGS) -I$(GUIDIR)/xbr -Wno-parentheses $< -o $@
+$(OBJDIR)/hq2x.o: $(GUIDIR)/xbr/hq2x.c $(GUIDIR)/xbr/internal_hqx_common.h $(GUIDIR)/xbr/libxbr.h
+	$(CC) -c $(CFLAGS) -I$(GUIDIR)/xbr -Wno-parentheses $< -o $@
+$(OBJDIR)/hq3x.o: $(GUIDIR)/xbr/hq3x.c $(GUIDIR)/xbr/internal_hqx_common.h $(GUIDIR)/xbr/libxbr.h
+	$(CC) -c $(CFLAGS) -I$(GUIDIR)/xbr -Wno-parentheses $< -o $@
+$(OBJDIR)/hq4x.o: $(GUIDIR)/xbr/hq4x.c $(GUIDIR)/xbr/internal_hqx_common.h $(GUIDIR)/xbr/libxbr.h
+	$(CC) -c $(CFLAGS) -I$(GUIDIR)/xbr -Wno-parentheses $< -o $@
+
+# xBRZ (C++, GPLv3). The C++ files see only their own directory and the glue's.
+$(OBJDIR)/xbrz.o: $(XBRZDIR)/xbrz.cpp $(XBRZDIR)/xbrz.h $(XBRZDIR)/xbrz_config.h
+	$(CXX) -c $(CXXFLAGS) -I$(XBRZDIR) $< -o $@
+$(OBJDIR)/xbrz_glue.o: $(GUIDIR)/xbrz_glue.cpp $(GUIDIR)/xbrz_glue.h $(XBRZDIR)/xbrz.h
+	$(CXX) -c $(CXXFLAGS) -I$(GUIDIR) $< -o $@
+# MMPX Enhanced (C++, the shader's rules carried over; built with the xBRZ filters)
+$(OBJDIR)/mmpx_ex.o: $(GUIDIR)/mmpx_ex.cpp
+	$(CXX) -c $(CXXFLAGS) $< -o $@
+
+$(OBJDIR)/fbnex_res.o: $(GUIDIR)/fbnex.rc $(GUIDIR)/resource.h $(GUIDIR)/fbnex.manifest $(GUIDIR)/fbnex.ico $(GUIDIR)/logo_fbnex.png $(GUIDIR)/pac_png.png $(GUIDIR)/pac_gif.gif $(GUIDIR)/pad_standard.bin $(GUIDIR)/pad_neogeo.bin $(GUIDIR)/pad_capcom.bin $(GUIDIR)/pad_sega.bin $(GUIDIR)/games.bin $(GUIDIR)/crcs.bin $(GUIDIR)/controllerdb.bin
+	$(WINDRES) -I$(GUIDIR) $< -O coff -o $@
+
+# make pot: Languages/Template.pot again from the source (run it after the text of the program changed)
+pot:
+	cd $(GUIDIR) && python3 tools/make_pot.py
+
+pack: $(TARGET)
+	$(STRIP) "$(NAME)"
+	# librashader.dll ships in the Plugins folder next to the exe (see librashader/README-librashader.txt):
+	# it's loaded at runtime, not linked. fbneo_libretro-64.dll / -32.dll lives in the same folder.
+	mkdir -p "$(OUTDIR)Plugins"
+	-cp $(GUIDIR)/librashader/librashader.dll "$(OUTDIR)Plugins/"
+	-cp $(GUIDIR)/librashader/dxcompiler.dll $(GUIDIR)/librashader/dxil.dll "$(OUTDIR)Plugins/"
+
+clean:
+	rm -rf $(OBJDIR) "$(NAME)"
+
+# Header dependencies written by -MMD (missing on a first build: that is fine).
+-include $(OBJECTS:.o=.d)
