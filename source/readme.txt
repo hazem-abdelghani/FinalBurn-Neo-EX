@@ -17,14 +17,14 @@ THE CORE
 --------
   Plugins\fbneo_libretro-64.dll   (64-bit program)
   Plugins\fbneo_libretro-32.dll   (32-bit program)
-The libretro build of FinalBurn Neo. It is not in the zip (neither are the shader DLLs: see PICTURE AND SOUND): take it from the libretro nightlies
-(buildbot.libretro.com/nightly/windows/x86_64/latest/ or .../x86/latest/), rename it as above, and put it in
+The libretro build of FinalBurn Neo. The release zips have it in the Plugins folder (with the Flycast core and, in the 64-bit zip, the shader DLLs: see PICTURE AND SOUND).
+To use a newer one, take it from the libretro nightlies (buildbot.libretro.com/nightly/windows/x86_64/latest/ or .../x86/latest/), rename it as above, and put it in
 the Plugins folder. Help > Check for Core Updates looks for a newer FinalBurn Neo core and a newer Flycast core (one dialog shows both; Flycast is also downloaded when Plugins has none) and, if you say Yes, downloads the newer ones
 into the Plugins folder (the old one is kept as .bak). Save states made with the old core may not work
 with the new version. FinalBurn Neo has a non-commercial license (see LICENSE below).
 
-ATOMISWAVE (first step, 1.1.0)
-------------------------------
+ATOMISWAVE (1.1.0)
+------------------
   Plugins\flycast_libretro-64.dll   (64-bit program; -32 for the 32-bit one)
   System\awbios.zip                 (the Atomiswave BIOS, zipped)
 The sets of the Sammy Atomiswave board (mslug6, kofxi, kofnw, ngbc, samsptk, rumblef ...) are run by the Flycast core, which needs Direct3D 11 as the
