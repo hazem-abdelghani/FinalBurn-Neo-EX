@@ -63,9 +63,9 @@ FBNeo team, from FinalBurn Alpha by Dave and others; the Atomiswave games are ru
 
 | | |
 |---|---|
-| ![Game list, light theme](images/screenshots/gamelist-light.png) | ![Grid view with cover art](images/screenshots/grid-covers.png) |
+| ![Game list, light theme](source/images/screenshots/gamelist-light.png) | ![Grid view with cover art](source/images/screenshots/grid-covers.png) |
 | Game list (light theme) | Grid view with cover art |
-| ![Controls window](images/screenshots/controls.png) | ![Settings window](images/screenshots/settings.png) |
+| ![Controls window](source/images/screenshots/controls.png) | ![Settings window](source/images/screenshots/settings.png) |
 | Controls window | Settings window |
 
 ---
