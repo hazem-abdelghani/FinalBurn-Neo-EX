@@ -1,4 +1,4 @@
-![FinalBurn Neo EX](images/logos/FinalBurn-Neo-EX-Logo.png)
+![FinalBurn Neo EX](images/Logos/FinalBurn-Neo-EX-Logo.png)
 
 # FinalBurn Neo EX
 
@@ -9,18 +9,20 @@ emulates: Capcom (CPS-1, CPS-2, CPS-3), SNK Neo Geo, Sega System 16 / 18 / 24 / 
 Taito, Irem, Cave, Toaplan, PGM, Data East and many more. It is a native Windows program with no SDL and no
 installer: one `.exe` that uses only DLLs that ship with Windows, and keeps everything it saves in plain folders
 next to itself. The emulator is the libretro build of FinalBurn Neo, loaded at run time from the `Plugins` folder;
-the program does not change it.
+the program does not change it. Since version 1.1.0 it also plays the **Sammy Atomiswave** arcade games (Metal Slug 6,
+The King of Fighters XI, Samurai Shodown VI and more), which FinalBurn Neo does not emulate, with the
+[Flycast](https://github.com/flyinghead/flycast) libretro core (see [Atomiswave games](#atomiswave-games)).
 
 By [Hazem Abdelghani](https://github.com/hazem-abdelghani). The front end is based on
 [Genesis Plus EX](https://github.com/hazem-abdelghani/Genesis-Plus-EX). The emulator is [FinalBurn Neo](https://github.com/finalburnneo/FBNeo) by the
-FBNeo team, from FinalBurn Alpha by Dave and others. See [License](#license) for the other libraries used.
+FBNeo team, from FinalBurn Alpha by Dave and others; the Atomiswave games are run by [Flycast](https://github.com/flyinghead/flycast) (flyinghead and the Flycast contributors). See [License](#license) for the other libraries used.
 
 ---
 ## Contents
 
 1. [Highlights](#highlights)
 2. [Screenshots](#screenshots)
-3. [Quick Start](#quick-start)
+3. [Quick Start](#quick-start) (with [Atomiswave games](#atomiswave-games))
 4. [Folders](#folders)
 5. [Controls](#controls)
 6. [The Game List](#the-game-list)
@@ -42,9 +44,9 @@ FBNeo team, from FinalBurn Alpha by Dave and others. See [License](#license) for
 
 | | |
 |---|---|
-| **Games** | Every set FinalBurn Neo knows (30,136 in the built-in list); `.zip` sets opened by the core itself (keep them zipped); clone sets need their parent's zip, in the same folder or in another Game Folder |
+| **Games** | Every set FinalBurn Neo knows (30,136 in the built-in list), and the sets of the Sammy Atomiswave board (Metal Slug 6, KOF XI and others, run by the Flycast core: see [Atomiswave games](#atomiswave-games-first-step-version-110)); `.zip` sets opened by the core itself (keep them zipped); clone sets need their parent's zip, in the same folder or in another Game Folder |
 | **Library** | List or grid game browser with cover art, search with `field:value` words, filters (hardware, maker, genre, region), favorites, recently played, clones grouped under their parent, several game folders, a Game Audit that says which sets are complete and which files are missing |
-| **Picture** | GDI, Direct3D 9, Direct3D 11 or Direct3D 12; many render filters in families (xBRZ, HQx, xBR, LQ2x, ScaleFX, CRT Geom, Super Eagle, 2xSaI, scanlines, aperture grille and more); RetroArch `.slangp` shader presets (Direct3D 11 and 12, 64-bit) with a Preset Browser; vertical games turned as the core asks; scaling filters, integer scaling, bezels; Picture Adjustments |
+| **Picture** | GDI, Direct3D 9, Direct3D 11 or Direct3D 12; 40+ built-in render filters in families (xBRZ, HQx, xBR, LQ2x, ScaleFX, CRT Geom, Super Eagle, 2xSaI, scanlines, aperture grille and more); RetroArch `.slangp` shader presets (Direct3D 11 and 12, 64-bit) with a Preset Browser; vertical games turned as the core asks; scaling filters, integer scaling, bezels; Picture Adjustments |
 | **Sound** | Volume, latency, sample rate, interpolation, mono, stereo width, crossfeed, bass boost, the core's own low-pass filter, WASAPI / XAudio2 / waveOut output |
 | **Input** | Keyboard and gamepads (Xbox pads through XInput; PlayStation, Nintendo and other pads through DirectInput), up to six players, eight fire buttons named as the game names them, layouts for Standard, Neo Geo, Capcom and Sega pads, a second key or button per control, per-game controls, turbo, combos, service and test keys, 4-way stick, mouse / trackball / light gun, two real mice |
 | **Game Options** | A game's DIP switches and the core's settings in one window with search, "changed only" and per-game saving; the core's cheat list; Cheat Search |
@@ -61,9 +63,9 @@ FBNeo team, from FinalBurn Alpha by Dave and others. See [License](#license) for
 
 | | |
 |---|---|
-| ![Game list, light theme](source/images/screenshots/gamelist-light.png) | ![Grid view with cover art](source/images/screenshots/grid-covers.png) |
+| ![Game list, light theme](images/screenshots/gamelist-light.png) | ![Grid view with cover art](images/screenshots/grid-covers.png) |
 | Game list (light theme) | Grid view with cover art |
-| ![Controls window](source/images/screenshots/controls.png) | ![Settings window](source/images/screenshots/settings.png) |
+| ![Controls window](images/screenshots/controls.png) | ![Settings window](images/screenshots/settings.png) |
 | Controls window | Settings window |
 
 ---
@@ -71,13 +73,15 @@ FBNeo team, from FinalBurn Alpha by Dave and others. See [License](#license) for
 ## Quick Start
 
 1. Put `FinalBurn Neo EX.exe` in a folder of its own, and the FinalBurn Neo libretro core in its `Plugins` folder
-   (see [The core](#the-core)). Run the program: it creates its data folders next to itself on first start.
+   (see [The core](#the-core); the Flycast core for the Atomiswave games goes there too). Run the program: it creates its data folders next to itself on first start.
 2. Put your game sets (`goldnaxe.zip` ...) in a folder, and your BIOS sets (`neogeo.zip` ...) in `System`.
 3. Open a game in any of these ways:
    - **File > Open Game** (Ctrl+O),
    - drag a zip onto the window,
    - **File > Game Folder** (Ctrl+R) to choose a folder of games,
    - pass the game on the command line.
+   For an Atomiswave game (`mslug6.zip`...) also put the BIOS set `awbios.zip` (zipped) in `System` and choose Direct3D 11 as the renderer
+   (see [Atomiswave games](#atomiswave-games)).
 4. Play. The keyboard works at once (see [Controls](#controls)); a connected gamepad needs no setup either.
 
 Both a 64-bit (`FinalBurn Neo EX.exe`) and a 32-bit (`FinalBurn Neo EX-32bit.exe`) build exist. Use the 64-bit one
@@ -89,8 +93,8 @@ Controls, Game Options, Cheats and Netplay windows.
 
 ### The core
 
-The emulator is a separate file that is **not** in the zips: the libretro build of FinalBurn Neo. Take it from the
-libretro nightlies ([64-bit](https://buildbot.libretro.com/nightly/windows/x86_64/latest/fbneo_libretro.dll.zip),
+The emulators are separate files: the libretro builds of FinalBurn Neo and of Flycast (for the Atomiswave games). A release zip has them in `Plugins`; if you build from source, take them from the
+libretro nightlies. FinalBurn Neo: ([64-bit](https://buildbot.libretro.com/nightly/windows/x86_64/latest/fbneo_libretro.dll.zip),
 [32-bit](https://buildbot.libretro.com/nightly/windows/x86/latest/fbneo_libretro.dll.zip)), rename it and put it in
 `Plugins`:
 
@@ -99,11 +103,14 @@ libretro nightlies ([64-bit](https://buildbot.libretro.com/nightly/windows/x86_6
 | 64-bit | `fbneo_libretro-64.dll` |
 | 32-bit | `fbneo_libretro-32.dll` |
 
-**Help > Check for Core Update...** looks for a newer core and, if you say Yes, downloads it into `Plugins` (the old
+Flycast ([64-bit](https://buildbot.libretro.com/nightly/windows/x86_64/latest/flycast_libretro.dll.zip),
+[32-bit](https://buildbot.libretro.com/nightly/windows/x86/latest/flycast_libretro.dll.zip)) is renamed the same way: `flycast_libretro-64.dll` and `flycast_libretro-32.dll`.
+
+**Help > Check for Core Updates...** looks for a newer FinalBurn Neo core and then for a newer Flycast core, `flycast_libretro-64.dll` (`-32`), which it offers to download when `Plugins` has none (one dialog shows both cores and asks once) and, if you say Yes, downloads the newer ones into `Plugins` (the old
 one is kept as `.bak`) and offers to restart. It is grayed while a game runs, because the core is in use. Save
 states made with the old core may not work with the new version.
 
-FinalBurn Neo has a non-commercial license; see [License](#license).
+FinalBurn Neo has a non-commercial license and Flycast is under the GNU GPL 2 or later; see [License](#license).
 
 ### Games
 
@@ -112,6 +119,40 @@ another of your Game Folders (the program then links it for the core when the ga
 shows the core's own error screen, which lists them; **Tools > Game Audit** checks every set at once.
 
 Windows 10 version 1903 or later is recommended: it lets game and folder names use any language.
+
+### Atomiswave games
+
+FinalBurn Neo does not emulate the Sammy **Atomiswave** board (Metal Slug 6, The King of Fighters XI and NeoWave, Samurai Shodown VI, NeoGeo Battle
+Coliseum, The Rumble Fish 1 and 2, Guilty Gear Isuka and the other sets of MAME's `awbios` family). These sets are run by the **Flycast** libretro core instead;
+the program chooses it by the set's name. What it needs:
+
+* `Plugins\flycast_libretro-64.dll` (`-32` for the 32-bit program; the plain name `flycast_libretro.dll` is also looked for), from the libretro nightlies
+  (a release zip has it; **Help > Check for Core Updates** downloads it if it is missing).
+* The BIOS set `awbios.zip` (zipped) in the **System** folder. The program copies it to `System\dc`, where Flycast looks for it.
+* The game's zip in a Game Folder, named as MAME names it (`mslug6.zip`).
+* **Direct3D 11** as the renderer (Settings > Video): Flycast draws with the graphics card and the program gives it its own Direct3D 11 device. With
+  another renderer the game does not start and the box says so.
+
+The picture the core draws is read back from the graphics card into the program's frame buffer (RGB565, like the picture of every other game), so the render
+filters, shaders, scanlines, brightness and color settings, screenshots, recordings and the save-state pictures work on these games as on the others. The core
+draws the game's own 640 x 480 (its internal resolution is kept there). **Rewind** works, in a lighter way than for the other games (their state is 37 MB, too much to keep at every frame): the picture and the sound of every frame are kept, and the game's state only about four times a second. While the key is held the pictures go back and the sound plays backwards; when it is let go the game goes on from the picture that was on show (the core runs a few frames to catch up, which can take a moment). The History Size setting is used for both parts (the part with the states is at least 190 MB whatever is chosen, and the part with the pictures takes half of it; together about 600 MB at 256 MB). Run-Ahead is off for them. **Netplay** is allowed but has not been tried: both PCs need the same game, the same Flycast core, the same program and the same Game Options, and the 37 MB state of the game is compared between the PCs every 60 frames (a moment of work, about every two seconds); a "desync" message would mean the core is not deterministic enough for it.
+
+**Light gun games** (Ranger Mission, Extreme Hunting 1 and 2, Sports Shooting USA, Sega Clay Challenge): when one starts, Player 1 is made a light gun by itself, for that run only and nothing is saved, so the next game starts as before (a Player 1 device you chose yourself for the game is kept). **Settings > Input > Light Gun > Pointer** is Crosshair by default (it was Arrow; a saved Arrow is changed to Crosshair once): the program's crosshair shows over the picture; Arrow and None are kept if you choose them.
+
+**Cheats.** The Flycast core has no cheat engine, so the program applies them: **Add Cheat** in the Cheat Search writes the address into the game's cheat file (the same file and format as for the other games), and the cheats of that file are read when the game starts and listed in **Tools > Cheats**. A cheat that is on writes its bytes into the main RAM (the address is the SH-4 one, from 0C000000) after each frame, a few seconds after the game has started. The Cheat Search itself works on that RAM (First Scan, Next Scan, Freeze, Change Value); the CPU number of Add Cheat is not used. There is no cheat database for these games. The Dreamcast CodeBreaker list (`fcdcheats`, from GameHacking.org and others) has seven cheats for **Metal Slug 6** (Dreamcast version): they are in the zip as `Cheats (Atomiswave)\mslug6.ini` (copy it to `System\fbneo\cheats`). It is untried: its addresses are the Dreamcast version's (they may differ from the arcade game's, and they patch the game's program code, which the core's code cache may not notice).
+
+The settings that are options of the FinalBurn Neo core and do nothing for these games are **grayed** while one runs (the choice stays and counts again for the next FinalBurn Neo game): Run-Ahead, Neo Geo Mode, Memory Card, Allow Patched Romsets, CPU Clock, Analog Speed, Diagnostic Input, the core's crosshair, Core Sample Rate, Sample and FM Interpolation, the low-pass filter, Save High Scores, Force 60 Hz, 32-Bit Color Depth, Frameskip, and SOCD in the Controls window.
+
+**Game Options** lists Flycast's own settings; the ones that belong to the Dreamcast (memory cards, cable, language, network) are left out. The game list has the year and maker of the sets where they are known.
+
+**Controls.** The board has five buttons, A B C D E (KOF XI: A light punch, B light kick, C strong punch, D strong kick, E special attack). The core names four of them (A, B, X, Y: the program's A, B, X, Y one for one), and takes the fifth, E, from the R button of the libretro pad without naming it (checked in Flycast's source), so the Controls window shows its own **5 Buttons (Atomiswave)** picture (A C E over B D, as the board and KOF XI show them; the Layout list has it too). Keyboard: A, B, C, D are the numeric keypad 1, 2, 4 and 5 and **E is Numpad 3** (Start is Enter); on an Xbox pad the buttons of the same names and **E is Right Bumper**. Games that use only four buttons are not affected. The left stick of a pad also works as the D-pad (and goes to the game as a stick as well, for the few Atomiswave games that read one). The core's L Trigger and R Trigger do nothing on this board. Atomiswave games run in free play at first (Flycast's own setting), so no coin is needed; Coin is Select. **Clean Reset** (Emulation menu, Atomiswave games only): Reset keeps the credits, because the game keeps them in a file that is read again when it restarts (`Saves\reicast\<set>.nvmem`); this item starts the game again with that file deleted, which also clears the game's own settings and high scores (it asks first).
+
+**Clean Reset** (Emulation menu, grayed for other games): **Reset** keeps the credits, because Flycast writes what the game saves (credits, its own settings, high scores) to `Saves\reicast\<set>.nvmem` and `.nvmem2` when the game ends or restarts and reads it back when the game loads. Clean Reset asks first, then restarts the game and deletes `Saves\reicast\<set>.*` after the core has written it and before it loads the game again, so the game starts as new. It is not available in Netplay.
+
+**Netplay** works for these games like for the others (it is the same program on both PCs; the state is 37 MB).
+
+**Service and test menu:** it works only when Flycast's own "allow service buttons" setting is on in Game Options (the service and test buttons are L3 and R3 of the pad); the program does not set it for you.
+The sets have no completeness check (Game Audit skips them). Flycast's own settings are in Game Options (its threaded rendering is kept off). The Region column of the game list follows the tags in the set's name, so only the sets named "(Japan)" show a region.
 
 ---
 
@@ -125,14 +166,17 @@ use). `System`, `Languages`, `Plugins`, `Shaders` and `Images\Bezels` are still 
 
 ```
 FinalBurn Neo EX.exe
-Plugins/               the DLLs the program loads when needed: fbneo_libretro-64.dll (the emulator, not in the
-                       zip) and librashader.dll (shaders; with Direct3D 12 also dxcompiler.dll and dxil.dll)
+Plugins/               the DLLs the program loads when needed: fbneo_libretro-64.dll (the emulator),
+                       flycast_libretro-64.dll (the Atomiswave games) and librashader.dll (shaders; with
+                       Direct3D 12 also dxcompiler.dll and dxil.dll)
 finalburn-neo-ex.ini   all settings
 ROMs/                  a place for your games (add it under Game Folders; any other folder works just as well)
 System/                BIOS sets (neogeo.zip, pgm.zip ...) and the core's own data:
   fbneo/               hiscore.dat, cheats/ (<set>.ini), IPS patches, samples ...
   fbneo/DIPs/          the options of each game (<set>.cfg), see Game Options
-Saves/                 NVRAM, memory cards and high scores written by the core (Saves/netplay-temp is used by netplay)
+  dc/                  awbios.zip, the Atomiswave BIOS (copied here from System when needed)
+Saves/                 NVRAM, memory cards and high scores written by the core (Saves/netplay-temp is used by netplay;
+                       Saves/reicast holds the saved memory of the Atomiswave games)
 States/                save states
 Screenshots/           PNG screenshots
 Images/                Covers/ (cover art, matched to games by file name) and Bezels/ (bezel images)
@@ -172,7 +216,7 @@ Keys you set yourself are never changed by an update.
 
 The left stick and D-pad move. On an Xbox pad the **Standard** layout is: X, A, B for B1, B2, B3 and Y, RB, RT for
 B4, B5, B6. The **Sega** layout gives A X, B A, C B over X Y, Y RB, Z RT. **Neo Geo** and **Capcom** keep the
-older layout (B1 A, B2 B, B3 X, B4 Y, B5 RT, B6 RB). Start is Start and Back is Coin. LB fast-forwards and LT rewinds.
+older layout (B1 A, B2 B, B3 X, B4 Y, B5 RT, B6 RB); in the Neo Geo layout the picture's AB and CD (B5 and B6) have no pad button, as they have no key, until you give them one. Start is Start and Back is Coin. LB fast-forwards and LT rewinds.
 The right stick is a set of four extra buttons that can be assigned like any other, and by default it does the
 save-state shortcuts.
 
@@ -195,9 +239,9 @@ product ids. DirectInput joysticks give no trigger values (XInput pads do).
 - A pad button can have a second key (or a second gamepad button): **Shift+click** it, or right-click it and choose
   **Set Second Key** (**Set Second Button** for a gamepad); either one presses it and the row shows both. **Clear**
   removes both.
-- **Layout** chooses the picture of the pad: Automatic follows the running game (Neo Geo, Capcom or Sega boards get
-  their own pad; everything else the Standard one), or pick Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom: LK MK LP
-  MP HK HP) or 6 Buttons (Sega: A B C under X Y Z). While a game runs the buttons it does not use are dimmed, and the
+- **Layout** chooses the picture of the pad: Automatic follows the running game (Neo Geo, Capcom, Sega and Atomiswave
+  boards get their own pad; everything else the Standard one), or pick Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom: LK MK LP
+  MP HK HP), 6 Buttons (Sega: A B C under X Y Z) or 5 Buttons (Atomiswave: A C E over B D). While a game runs the buttons it does not use are dimmed, and the
   window shows the names the game itself gives each button.
 - **Turbo** is a box beside each fire button; **Turbo Rate** sets how fast.
 - **Deadzone** sets how far a stick must move before it counts.
@@ -507,11 +551,15 @@ copy that is already running.
 
 ## Known Gaps
 
+* Only a first-run smoke test was done on Windows: other pads, two real mice, light guns, many game sets and other PCs and networks have had little testing.
 * Completeness is by the `.dat`'s checksums: a real set missing an optional file the core can do without would be
   marked incomplete (so Hide Incomplete Sets is off by default).
 * Netplay: gun and mouse only for the host's Player 1 and the first guest's Player 2; a player who drops from a session
   of three or four PCs ends it. Input delay only: there is no rollback.
 * The 32-bit program has no shaders.
+* Atomiswave games (the Flycast core): they need Direct3D 11, the picture is the 16-bit color of the program's frame buffer at the game's own 640 x 480, Run-Ahead is off, Rewind keeps a state only four times a second (letting go can take a moment), and cheats are applied by the program (the core has none). Tried on Windows: Metal Slug 6 and Guilty Gear Isuka, 64-bit and 32-bit, Netplay, light gun mode, Clean Reset and cheats; the other sets have had little testing.
+* The artwork (logo, icon and the controller pictures) is original but simple (`tools/make_branding.py`,
+  `tools/make_padpic.py`).
 
 ---
 
@@ -575,7 +623,8 @@ are built into the program as resources; the `tools/` scripts make them.
 | File | Role |
 |---|---|
 | `main.c` | Window, menus, game start and stop, the emulation loop, command line |
-| `fbcore.c`, `fbcore.h` | The libretro host: loads the core, runs a set, core options (version 2), save states, memory, input and sound callbacks |
+| `fbcore.c`, `fbcore.h` | The libretro host: loads the core (FinalBurn Neo, or Flycast for the Atomiswave sets, with its Direct3D 11 interface), runs a set, core options (version 2), save states, memory, input and sound callbacks, the cheats of the Atomiswave games |
+| `atomiswave.h`, `tools/add_atomiswave.py` | The list of the Atomiswave sets (name, title, genre, year, maker, light gun games) and the script that puts it in `games.bin` |
 | `video.c`, `d3d9_video.c`, `d3d11_video.c`, `d3d12_video.c` | Picture: scaling, renderers, fullscreen, on-screen text, screenshots |
 | `filters.c`, `xbrz_glue.cpp`, `mmpx_ex.cpp`, `xbrz/`, `xbr/` | Built-in render filters, including xBRZ, xBR, HQx and MMPX |
 | `shader_chain.c`, `librashader/` | Shader presets through `librashader.dll` |
@@ -587,7 +636,7 @@ are built into the program as resources; the `tools/` scripts make them.
 | `extras.c` | The Shader Preset Browser and Shader Parameters windows, file types, shortcuts, taskbar |
 | `recorder.c`, `movie.c` | Recording video, audio and GIF; input recording |
 | `netplay.c`, `upnp.c` | Network play and router port opening |
-| `coreupdate.c` | Help > Check for Core Update |
+| `coreupdate.c` | Help > Check for Core Updates |
 | `rewind.c` | Rewind |
 | `config.c`, `config.h`, `log.c` | The settings file (INI) with its defaults; the optional log |
 | `i18n.c`, `i18n.h`, `tools/` | Translations: the `.po` loader and the scripts that make `Languages/Template.pot` and the test language |
@@ -605,13 +654,15 @@ Abdelghani.
 
 **FinalBurn Neo has a non-commercial license: it may not be sold or used commercially**, and the core must keep its own
 license text. The core is a separate file (a DLL loaded at run time) and is not part of this program: read FinalBurn
-Neo's license before redistributing it with the program.
+Neo's license before redistributing it with the program. The Atomiswave core, Flycast, is a separate DLL too, under the GNU GPL version 2 or later: if you give it away with the program, give its source (or the link above) with it.
 
 Other code used here (libraries, and code ported from other projects):
 
 | Code | By | License |
 |---|---|---|
 | FinalBurn Neo (the libretro core, not included) | The FBNeo team, from FinalBurn Alpha (Dave and others) | Non-commercial license of FinalBurn Neo |
+| Flycast (the libretro core for the Atomiswave sets, `Plugins\flycast_libretro-64.dll`, not part of this source; [source](https://github.com/flyinghead/flycast) and [libretro port](https://github.com/libretro/flycast)) | flyinghead and the Flycast contributors (from Reicast and nullDC) | GPL 2 or later |
+| `libretro_d3d11` interface (the structure the program fills in for Flycast, written in `fbcore.c` after libretro's `libretro_d3d11.h`) | The libretro authors | MIT |
 | `libretro/libretro.h` | The libretro authors | MIT |
 | xBR and HQx render filters (`xbr/`) | Hyllian, Maxim Stepin, Cameron Zemek and Treeki | LGPL 2.1 or later (`xbr/README-libxbr.txt`) |
 | xBRZ (`xbrz/`) | Zenju (HqMAME) | GPLv3, with the MAME linking exception (`xbrz/README-xbrz.txt`); build with `XBRZ=0` to leave it out |

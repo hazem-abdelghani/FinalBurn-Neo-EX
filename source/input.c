@@ -697,12 +697,14 @@ static void defaults_for_standard(padmask_t *b)
    right trigger (a Mega Drive pad is held the same way). `button` holds the defaults of the Standard layout (gui_input_default_buttons()). */
 void gui_input_layout_buttons(int layout, padmask_t *button)
 {
-  if (layout == 4 || layout == 6)       /* Neo Geo, Capcom: the buttons they have always had (B1 the bottom face button, B2 the right, B3 the left, B4 the top, B5 the right trigger, B6 the right shoulder) */
+  if (layout == 4 || layout == 6 || layout == 8)       /* Neo Geo, Capcom, Atomiswave (the Neo Geo's A B C D and E on the fifth button): the buttons they have always had (B1 the bottom face button, B2 the right, B3 the left, B4 the top, B5 the right trigger, B6 the right shoulder) */
   {
     padmask_t left = button[PAD_A], bottom = button[PAD_B], right = button[PAD_X], shoulder = button[PAD_C], trigger = button[PAD_Z];
 
     button[PAD_A] = bottom;  button[PAD_B] = right;  button[PAD_X] = left;
     button[PAD_C] = trigger; button[PAD_Z] = shoulder;                /* (Y, the top one, stays) */
+    if (layout == 4) button[PAD_C] = button[PAD_Z] = 0;               /* the Neo Geo picture's AB and CD (combinations of the others): no button of the pad by default, as no key */
+    if (layout == 8) { button[PAD_C] = shoulder; button[PAD_Z] = 0; } /* Atomiswave: E (the core's R, B5) is the Right Bumper, the Standard layout's B5 */
     return;
   }
   if (layout == 7)
@@ -724,9 +726,10 @@ void gui_input_default_keys(int layout, int *key)
 
   for (i = PAD_A; i <= PAD_Z; i++) key[i] = 0;
   key[PAD_G] = key[PAD_H] = 0;
-  if (layout == 4)
+  if (layout == 4 || layout == 8)
   {
     key[PAD_A] = VK_NUMPAD1; key[PAD_B] = VK_NUMPAD2; key[PAD_X] = VK_NUMPAD4; key[PAD_Y] = VK_NUMPAD5;
+    if (layout == 8) key[PAD_C] = VK_NUMPAD3;                       /* Atomiswave: E, the fifth button */
   }
   else if (layout == 6 || layout == 7)
   {
@@ -1432,7 +1435,7 @@ static padmask_t gamepad_buttons(int device, int deadzone_raw)
     return 0;
   }
 
-  if (!(gui.analog_sticks && !gui.four_way && emu_running && !netplay_active()) && pad_stick(device, &x, &y))       /* (with Analog Sticks on, the stick goes to the game as a stick, not as the D-pad) */
+  if (!(gui.analog_sticks && !gui.four_way && emu_running && !netplay_active() && !fb_core_is_flycast()) && pad_stick(device, &x, &y))       /* (with Analog Sticks on, the stick goes to the game as a stick, not as the D-pad; an Atomiswave game (Flycast) gets it both ways: its games move with the D-pad, and a few want the stick) */
   {
     padmask_t up = is_di_device(device) ? DI_DPAD_UP : XPAD_DPAD_UP;
     padmask_t dn = is_di_device(device) ? DI_DPAD_DOWN : XPAD_DPAD_DOWN;
@@ -1937,7 +1940,7 @@ int gui_input_gun_cursor(void)
   if (emu_running && two_mice && (fb_device(0) != FB_DEV_PAD || fb_device(1) != FB_DEV_PAD) && has_focus && cursor_over_picture()) return 2;      /* two mice: the pointer is not the aim */
   if (emu_running && local_kind(0) == FB_DEV_MOUSE && has_focus && gui_mouse_held() && cursor_over_picture()) return 2;      /* a mouse / trackball: no pointer */
   if (!gui_input_gun_active() || !has_focus || !cursor_over_picture()) return 0;
-  return gui.gun_pointer == 2 ? 2 : config.gun_cursor[0] ? 1 : 0;          /* (2: no pointer over the picture) */
+  return gui.gun_pointer == 2 ? 2 : (config.gun_cursor[0] || fb_aw_gun_run()) ? 1 : 0;          /* (2: no pointer over the picture; the crosshair too for an Atomiswave gun game, this run only) */
 }
 
 /* 1 while the mouse is used as a pointing device for the game (a light gun or a mouse / trackball): Confine Mouse applies. */

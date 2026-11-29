@@ -290,8 +290,20 @@ static IDXGIAdapter *pick_adapter(void)
   return found;
 }
 
+static ID3D11Texture2D *stage_tex;             /* a staging copy of the core's picture, for reading it back (d3d11_core_read565) */
+static UINT stage_w, stage_h;
+static DXGI_FORMAT stage_fmt;
+static ID3D11ShaderResourceView *core_srv;      /* the picture a hardware core (Flycast) left bound at pixel shader slot 0: see d3d11_core_capture() */
+
+void d3d11_core_release(void)
+{
+  if (core_srv) { ID3D11ShaderResourceView_Release(core_srv); core_srv = NULL; }
+}
+
 static void release_device(void)
 {
+  d3d11_core_release();
+  if (stage_tex) { ID3D11Texture2D_Release(stage_tex); stage_tex = NULL; }
   shader_chain_unload();   /* holds GPU resources bound to this device */
   release_frame_resources();
   release_pipeline();
@@ -1018,6 +1030,96 @@ void d3d11_present(void)
     release_device();
     device_ok = 0;                 /* video.c brings the device back */
   }
+}
+
+/* The device, the context and the shader compiler for a core that draws with them (libretro's Direct3D 11 interface). 0 when the device is not up. */
+int d3d11_core_interface(void **out_device, void **out_context, int *out_feature_level, void **out_d3dcompile)
+{
+  if (!device_ok || !device || !context || !ensure_d3dcompiler()) return 0;
+  if (out_device)        *out_device = (void *)device;
+  if (out_context)       *out_context = (void *)context;
+  if (out_feature_level) *out_feature_level = (int)ID3D11Device_GetFeatureLevel(device);
+  if (out_d3dcompile)    *out_d3dcompile = (void *)d3dcompile_fn;
+  return 1;
+}
+
+/* The core has drawn its frame and said so (video_refresh with RETRO_HW_FRAME_BUFFER_VALID): the picture is the shader resource view it left bound at pixel
+   shader slot 0 of the shared context. It is kept (a reference is taken), so a later change of that slot does not lose it. 1 when there is a picture. */
+int d3d11_core_capture(void)
+{
+  ID3D11ShaderResourceView *srv = NULL;
+
+  if (!device_ok || !context) return 0;
+  ID3D11DeviceContext_PSGetShaderResources(context, 0, 1, &srv);
+  if (!srv) return core_srv != NULL;                 /* nothing new: the last picture stays */
+  d3d11_core_release();
+  core_srv = srv;
+  return 1;
+}
+
+/* The core's picture read back into memory as RGB565 (the program's frame buffer format): copied into a staging texture and mapped. The copy waits for the
+   card to finish what the core drew, which for this board's picture is short. 1 when it was read. */
+int d3d11_core_read565(unsigned short *dst, int w, int h)
+{
+  ID3D11Resource *res = NULL;
+  ID3D11Texture2D *src = NULL;
+  D3D11_TEXTURE2D_DESC d;
+  D3D11_MAPPED_SUBRESOURCE m;
+  int x, y, cw, ch, swap_rb;
+
+  if (!device_ok || !core_srv || !dst || w < 1 || h < 1) return 0;
+  ID3D11ShaderResourceView_GetResource(core_srv, &res);
+  if (!res) return 0;
+  if (FAILED(ID3D11Resource_QueryInterface(res, &IID_ID3D11Texture2D, (void **)&src))) { ID3D11Resource_Release(res); return 0; }
+  ID3D11Resource_Release(res);
+  ID3D11Texture2D_GetDesc(src, &d);
+  if (d.SampleDesc.Count != 1 || (d.Format != DXGI_FORMAT_B8G8R8A8_UNORM && d.Format != DXGI_FORMAT_B8G8R8X8_UNORM && d.Format != DXGI_FORMAT_R8G8B8A8_UNORM))
+  {
+    static int said;
+    if (!said) { said = 1; gui_log("Direct3D 11: the core's picture has a format the program cannot read back (%d, %u samples)", (int)d.Format, (unsigned)d.SampleDesc.Count); }
+    ID3D11Texture2D_Release(src);
+    return 0;
+  }
+  swap_rb = d.Format == DXGI_FORMAT_R8G8B8A8_UNORM;
+  if (!stage_tex || stage_w != d.Width || stage_h != d.Height || stage_fmt != d.Format)
+  {
+    D3D11_TEXTURE2D_DESC sd = d;
+
+    if (stage_tex) { ID3D11Texture2D_Release(stage_tex); stage_tex = NULL; }
+    sd.Usage = D3D11_USAGE_STAGING;
+    sd.BindFlags = 0;
+    sd.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    sd.MiscFlags = 0;
+    sd.MipLevels = 1;
+    sd.ArraySize = 1;
+    if (FAILED(ID3D11Device_CreateTexture2D(device, &sd, NULL, &stage_tex))) { ID3D11Texture2D_Release(src); return 0; }
+    stage_w = d.Width; stage_h = d.Height; stage_fmt = d.Format;
+  }
+  ID3D11DeviceContext_CopyResource(context, (ID3D11Resource *)stage_tex, (ID3D11Resource *)src);
+  ID3D11Texture2D_Release(src);
+  if (FAILED(ID3D11DeviceContext_Map(context, (ID3D11Resource *)stage_tex, 0, D3D11_MAP_READ, 0, &m))) return 0;
+  cw = w < (int)d.Width ? w : (int)d.Width;
+  ch = h < (int)d.Height ? h : (int)d.Height;
+  for (y = 0; y < h; y++)
+  {
+    unsigned short *o = dst + (size_t)y * w;
+
+    if (y >= ch) { memset(o, 0, (size_t)w * 2); continue; }
+    {
+      const unsigned *p = (const unsigned *)((const unsigned char *)m.pData + (size_t)y * m.RowPitch);
+
+      for (x = 0; x < cw; x++)
+      {
+        unsigned v = p[x];
+
+        if (swap_rb) v = (v & 0xFF00FF00u) | ((v & 0xFF) << 16) | ((v >> 16) & 0xFF);       /* (RGBA in memory to BGRA) */
+        o[x] = (unsigned short)(((v >> 8) & 0xF800) | ((v >> 5) & 0x07E0) | ((v >> 3) & 0x001F));
+      }
+      for (; x < w; x++) o[x] = 0;
+    }
+  }
+  ID3D11DeviceContext_Unmap(context, (ID3D11Resource *)stage_tex, 0);
+  return 1;
 }
 
 int d3d11_get_frame_resources(void **out_device, void **out_context, void **out_frame_srv)

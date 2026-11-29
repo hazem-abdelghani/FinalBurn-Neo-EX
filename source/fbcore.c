@@ -27,6 +27,7 @@
 #include "netplay.h"
 #include "libretro/libretro.h"
 #include "safecopy.h"
+#include "atomiswave.h"
 
 /* The libretro functions of the library. */
 static struct
@@ -67,6 +68,8 @@ static int autogun_on;
 static unsigned char log_gun[FB_MAX_PLAYERS];     /* the core said "P1 Gun X" while the game loaded: the game has a light gun (many games give no input descriptions at all) */
 
 static int loaded;                  /* (declared again below) */
+static int core_aw;                 /* the core in use is Flycast (the game is an Atomiswave set), not FinalBurn Neo */
+#define CORE_LABEL (core_aw ? "Flycast" : "FinalBurn Neo")      /* what the log calls the core */
 
 /* ---- the core's options ---- */
 
@@ -293,7 +296,7 @@ static void opts_finish(void)
   for (i = 0; i < opt_n; i++) opts[i].user = opts[i].cur;
   apply_frameskip();
   opt_dirty = 1;
-  gui_log("FinalBurn Neo: the core lists %d option(s) in %d group(s)", opt_n, cat_n);
+  gui_log("%s: the core lists %d option(s) in %d group(s)", CORE_LABEL, opt_n, cat_n);
 }
 
 static void take_variables(const struct retro_variable *v)
@@ -366,7 +369,7 @@ static void take_options_v2(const struct retro_core_options_v2 *c)
     if (!o->nvals) { free(o->key); free(o->desc); free(o->cat); free(o->info); free(o->labels); memset(o, 0, sizeof(*o)); continue; }
     o->def = o->cur = o->user = def;
     if (def > 0 && strncmp(d->key, "fbneo-dipswitch", 15) && strncmp(d->key, "fbneo-cheat-", 12))     /* (the log shows where a default is not the first value) */
-      gui_log("FinalBurn Neo option (v2): %s has %d value(s), the default is %s (number %d)", d->key, o->nvals, o->vals[def], def + 1);
+      gui_log("%s option (v2): %s has %d value(s), the default is %s (number %d)", CORE_LABEL, d->key, o->nvals, o->vals[def], def + 1);
     opt_n++;
   }
   opts_finish();
@@ -663,7 +666,20 @@ const char *fb_option_cat(int i) { return i >= 0 && i < opt_n && opts[i].cat ? o
 int fb_category_count(void) { return cat_n; }
 const char *fb_category_key(int k) { return k >= 0 && k < cat_n ? cat_key[k] : ""; }
 const char *fb_category_desc(int k) { return k >= 0 && k < cat_n ? cat_desc[k] : ""; }
-int fb_option_hidden(int i) { return i >= 0 && i < opt_n && opts[i].hidden; }
+/* The options of Flycast that belong to the Dreamcast (memory cards, cable, language, network and the like) and mean nothing for an Atomiswave game: Game Options leaves them out. */
+static int aw_irrelevant(const char *key)
+{
+  static const char *const prefix[] = { "reicast_vmu", "reicast_device_port", "reicast_per_content_vmus", "reicast_linked_v", "reicast_show_vmu", "reicast_region", "reicast_language",
+                                        "reicast_cable_type", "reicast_broadcast", "reicast_upnp", "reicast_dcnet", "reicast_emulate_bba", "reicast_network_output", "reicast_gdrom",
+                                        "reicast_hle_bios", "reicast_force_wince", "reicast_dc_32mb_mod", "reicast_dump_", "reicast_preload_custom_textures", "reicast_custom_textures",
+                                        "reicast_widescreen_cheats" };
+  int k;
+
+  for (k = 0; k < (int)(sizeof(prefix) / sizeof(prefix[0])); k++) if (!strncmp(key, prefix[k], strlen(prefix[k]))) return 1;
+  return 0;
+}
+
+int fb_option_hidden(int i) { return i >= 0 && i < opt_n && (opts[i].hidden || (core_aw && aw_irrelevant(opts[i].key))); }
 int fb_option_is_dip(int i) { return i >= 0 && i < opt_n && !strncmp(opts[i].key, "fbneo-dipswitch", 15); }
 int fb_option_is_cheat(int i) { return i >= 0 && i < opt_n && !strncmp(opts[i].key, "fbneo-cheat-", 12); }
 
@@ -939,6 +955,37 @@ static int    run_rate = 48000;           /* the sample rate the core makes its 
 static int    rate_changed;
 static PVOID  veh_handle;
 
+/* ---- the second core: Flycast, for the Atomiswave sets (atomiswave.h) ----
+   FinalBurn Neo does not emulate the Atomiswave board, so a set of that list is run by the Flycast libretro core, which draws with the graphics card:
+   the program gives it its own Direct3D 11 device (the interface of libretro's RETRO_HW_RENDER_INTERFACE_D3D11, version 1) and, when the core says a
+   frame is ready (video_refresh with RETRO_HW_FRAME_BUFFER_VALID), takes the picture the core left bound at pixel shader slot 0 and draws it like any other. */
+static int    hw_on;                      /* the core asked for a Direct3D 11 context (it draws, there is no picture in memory) */
+static struct retro_hw_render_callback hw_cb;
+static struct { int type; unsigned version; void *handle; void *device; void *context; int feature_level; void *d3dcompile; } hw_iface;      /* retro_hw_render_interface_d3d11, version 1 */
+static int    hw_reset_done;
+
+int fb_is_atomiswave(const char *set)
+{
+#define AW_TEST(n, t, p, g, y, m) if (!lstrcmpA(set, n)) return 1;
+  if (!set) return 0;
+  AW_SETS(AW_TEST)
+#undef AW_TEST
+  return 0;
+}
+
+int fb_core_is_flycast(void) { return core_aw; }
+
+int fb_aw_lightgun(const char *set)
+{
+#define AW_GUN(n) if (set && !lstrcmpA(set, n)) return 1;
+  AW_GUN_SETS(AW_GUN)
+#undef AW_GUN
+  return 0;
+}
+
+/* 1 while an Atomiswave light gun game runs with Player 1 made a light gun by the program (this run only): the crosshair shows over the picture. */
+int fb_aw_gun_run(void) { return core_aw && dev_auto[0] && dev_kind[0] == FB_DEV_GUN && fb_aw_lightgun(opt_set); }
+
 /* If the library itself crashes, say where in the log (the program's own crash report may not get the chance). Only
    a note is made; the exception is passed on. */
 static LONG CALLBACK core_exception(EXCEPTION_POINTERS *ep)
@@ -989,8 +1036,8 @@ static void RETRO_CALLCONV core_log(enum retro_log_level level, const char *fmt,
   /* The core can say the same thing every frame: after a few hundred lines it is not written any more, or every line would be a disk write. */
   if (line[0] && core_lines < 400)
   {
-    gui_log("FBNeo core: %s", line);
-    if (++core_lines == 400) gui_log("FBNeo core: (more messages of the library are not written)");
+    gui_log("%s core: %s", core_aw ? "Flycast" : "FBNeo", line);
+    if (++core_lines == 400) gui_log("%s core: (more messages of the library are not written)", core_aw ? "Flycast" : "FBNeo");
   }
 }
 
@@ -1037,7 +1084,16 @@ static void RETRO_CALLCONV core_video(const void *data, unsigned width, unsigned
   if (ra_mute) return;
   static int logged;
 
-  if (logged < 3 && data) { logged++; gui_log("FinalBurn Neo: picture %ux%u, pitch %u bytes (%u per pixel)", width, height, (unsigned)pitch, width ? (unsigned)(pitch / width) : 0); }
+  if (logged < 3 && data) { logged++; gui_log("%s: picture %ux%u%s", core_aw ? "Flycast" : "FinalBurn Neo", width, height, data == RETRO_HW_FRAME_BUFFER_VALID ? " (drawn on the graphics card)" : ""); }
+  if (data == RETRO_HW_FRAME_BUFFER_VALID && hw_on)
+  {
+    /* The core drew on the graphics card and left its picture bound at pixel shader slot 0 of the shared Direct3D 11 context: it is read back into
+       the frame buffer (RGB565, like every other picture), so everything after that works on it as it does for a picture in memory. */
+    if (width > 720) width = 720;
+    if (height > 576) height = 576;
+    if (width > 0 && height > 0 && video_core_hw_read(conv, (int)width, (int)height)) video_core_frame(conv, (int)width, (int)height, (int)(width * 2));
+    return;
+  }
   if (!data || data == RETRO_HW_FRAME_BUFFER_VALID) return;
   if (start_blank > 0 && width > 0 && height > 0 && width <= 720 && height <= 576)
   {
@@ -1307,7 +1363,7 @@ static bool RETRO_CALLCONV core_environment(unsigned cmd, void *data)
     case RETRO_ENVIRONMENT_SET_MESSAGE:
     {
       const struct retro_message *m = (const struct retro_message *)data;
-      if (m && m->msg && m->msg[0]) gui_log("FBNeo core message: %s", m->msg);
+      if (m && m->msg && m->msg[0]) gui_log("%s core message: %s", core_aw ? "Flycast" : "FBNeo", m->msg);
       return true;
     }
 
@@ -1344,6 +1400,41 @@ static bool RETRO_CALLCONV core_environment(unsigned cmd, void *data)
     case RETRO_ENVIRONMENT_SET_MEMORY_MAPS:
       take_memory_map((const struct retro_memory_map *)data);
       return true;
+
+    case RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER:           /* Flycast: which of its renderers to make (the program offers Direct3D 11) */
+      if (!data || !core_aw) return false;
+      *(unsigned *)data = RETRO_HW_CONTEXT_D3D11;
+      return true;
+
+    case RETRO_ENVIRONMENT_SET_HW_RENDER:
+    {
+      const struct retro_hw_render_callback *c = (const struct retro_hw_render_callback *)data;
+
+      if (!core_aw || !c) return false;
+      gui_log("Flycast asks for a graphics context of kind %d", (int)c->context_type);
+      if (c->context_type != RETRO_HW_CONTEXT_D3D11) return false;        /* (OpenGL and Vulkan are not offered: the core goes on to the next kind) */
+      hw_cb = *c;
+      hw_on = 1;
+      return true;
+    }
+
+    case RETRO_ENVIRONMENT_GET_HW_RENDER_INTERFACE:
+    {
+      void *dev = NULL, *ctx = NULL, *d3dc = NULL;
+      int fl = 0;
+
+      if (!data || !core_aw || !hw_on) return false;
+      if (!video_d3d11_core_ready(&dev, &ctx, &fl, &d3dc)) return false;
+      hw_iface.type = RETRO_HW_RENDER_INTERFACE_D3D11;
+      hw_iface.version = 1;
+      hw_iface.handle = NULL;
+      hw_iface.device = dev;
+      hw_iface.context = ctx;
+      hw_iface.feature_level = fl;
+      hw_iface.d3dcompile = d3dc;
+      *(void **)data = &hw_iface;
+      return true;
+    }
 
     case RETRO_ENVIRONMENT_SET_PERFORMANCE_LEVEL:
     case RETRO_ENVIRONMENT_SET_CONTROLLER_INFO:
@@ -1409,7 +1500,7 @@ static void ram_fallback(void)
   if (!p || !n) return;
   ramr[0].ptr = (unsigned char *)p;
   ramr[0].len = n;
-  ramr[0].start = 0;
+  ramr[0].start = core_aw ? 0x0C000000ULL : 0;          /* (the SH-4 address of the main RAM of an Atomiswave board) */
   ramr[0].big = 0;
   lstrcpynA(ramr[0].name, "System RAM", sizeof(ramr[0].name));
   ramr_n = 1;
@@ -1458,7 +1549,9 @@ static int resolve(void)
   /* In the Plugins folder next to the program, then next to the program itself; under the name of its own size first
      (so the 32-bit and the 64-bit library can share a folder), then the plain name. */
   {
-    static const char *const names[] = { sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll", "fbneo_libretro.dll" };
+    static const char *const names_fb[] = { sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll", "fbneo_libretro.dll" };
+    static const char *const names_aw[] = { sizeof(void *) == 8 ? "flycast_libretro-64.dll" : "flycast_libretro-32.dll", "flycast_libretro.dll" };
+    const char *const *names = core_aw ? names_aw : names_fb;
     static const char *const dirs[] = { "Plugins\\", "" };
     int i, d;
 
@@ -1500,7 +1593,7 @@ static int resolve(void)
   SYM(get_memory_data,           "retro_get_memory_data");
   SYM(get_memory_size,           "retro_get_memory_size");
 #undef SYM
-  gui_log("FinalBurn Neo library: %s", path);
+  gui_log("%s library: %s", core_aw ? "Flycast" : "FinalBurn Neo", path);
   return 1;
 }
 
@@ -1512,7 +1605,8 @@ static void fail(char *err, int len, const char *text)
 /* What to tell the player when the library cannot be used: what is wrong and what to do about it. */
 static void resolve_failure_text(char *err, int len)
 {
-  const char *want = sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll";
+  const char *want = core_aw ? (sizeof(void *) == 8 ? "flycast_libretro-64.dll" : "flycast_libretro-32.dll") : (sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll");
+  const char *name = core_aw ? "Flycast" : "FinalBurn Neo";
   const char *file = strrchr(resolve_file, '\\');
   char text[900], folder[GUI_PATH_LEN];
 
@@ -1520,18 +1614,213 @@ static void resolve_failure_text(char *err, int len)
   FBN_CAT(folder, "Plugins");
   file = file ? file + 1 : resolve_file;
   if (resolve_why == 2)
-    wsprintfA(text, "The FinalBurn Neo library (%s) could not be loaded: Windows error %lu%s.\n\n"
+    wsprintfA(text, "The %s library (%s) could not be loaded: Windows error %lu%s.\n\n"
                     "It may be the wrong kind (this is the %s-bit program: it needs %s), damaged, or blocked by Windows or a security program "
                     "(right-click the file, choose Properties and tick Unblock if it is there). Put it again in the Plugins folder:\n%s",
-              file, (unsigned long)resolve_error, resolve_error == 193 ? " (not a library for this kind of program)" : "",
+              name, file, (unsigned long)resolve_error, resolve_error == 193 ? " (not a library for this kind of program)" : "",
               sizeof(void *) == 8 ? "64" : "32", want, folder);
   else if (resolve_why == 3)
     wsprintfA(text, "The file %s in the Plugins folder is not a libretro core this program can use.\n\n"
-                    "Put %s (the FinalBurn Neo libretro core) in the Plugins folder:\n%s", file, want, folder);
+                    "Put %s (the %s libretro core) in the Plugins folder:\n%s", file, want, name, folder);
   else
-    wsprintfA(text, "The games are run by FinalBurn Neo, and its library was not found.\n\n"
-                    "Put %s (the libretro build of FinalBurn Neo, renamed) in the Plugins folder:\n%s\n\nThen open the game again.", want, folder);
+    wsprintfA(text, core_aw ? "Atomiswave games are run by Flycast, and its library was not found.\n\n"
+                              "Put %s (the libretro build of Flycast, renamed; its name without -64 or -32 is also looked for) in the Plugins folder:\n%s\n\nThen open the game again."
+                            : "The games are run by FinalBurn Neo, and its library was not found.\n\n"
+                              "Put %s (the libretro build of FinalBurn Neo, renamed) in the Plugins folder:\n%s\n\nThen open the game again.", want, folder);
   fail(err, len, text);
+}
+
+/* ---- cheats of an Atomiswave game ----
+   The Flycast core has no cheat engine of its own (its libretro cheat calls do nothing), so the program applies them: the cheat file of the game
+   (System\fbneo\cheats\<set>.ini, the same format and the same file as for the other games, which Add Cheat of the Cheat Search writes)
+       cheat "Name" / default 0 / 0 "Disabled" / 1 "Enabled", <cpu>, <address>, <value byte> [, <cpu>, <address>, <value byte> ...]
+   is read when the game starts and each cheat becomes an option of the Cheats window. A cheat that is on writes its bytes into the main RAM (the address is the
+   SH-4 one, 0x0C000000 and up; the CPU number is not used) after each run of the core, once the game has had time to start. */
+#define AW_MAX_CHEATS 128
+#define AW_MAX_VALUES 8
+#define AW_MAX_POKES  16
+static struct { int opt, nv; struct { int n; unsigned addr[AW_MAX_POKES]; unsigned char val[AW_MAX_POKES]; } v[AW_MAX_VALUES]; } aw_ch[AW_MAX_CHEATS];
+static int aw_ch_n;
+static unsigned aw_runs;
+static unsigned char aw_ch_seen[AW_MAX_CHEATS];      /* (a cheat that was applied once and logged) */
+static int aw_ch_logged;
+
+static void aw_cheats_load(const char *set)
+{
+  char file[GUI_PATH_LEN], line[900], heading[200] = "", name[200] = "";
+  static char names[AW_MAX_VALUES][100];
+  FILE *fp;
+  int num = 0, nopts = 0, def = 0, inentry = 0;
+
+  aw_ch_n = 0;
+  if (!set || !set[0] || !fb_cheats_file(set, file, sizeof(file))) return;
+  fp = fopen(file, "r");
+  if (!fp) return;
+  memset(aw_ch, 0, sizeof(aw_ch));
+  for (;;)
+  {
+    char *p;
+    int eof = !fgets(line, sizeof(line), fp);
+
+    for (p = line; *p == ' ' || *p == '\t'; p++) ;
+    if (eof || !strncmp(p, "cheat \"", 7))
+    {
+      if (inentry)                                      /* the entry before this line is complete */
+      {
+        if (nopts == 0 && name[0] && name[0] != ' ') lstrcpynA(heading, name, sizeof(heading));
+        else if (nopts > 0 && aw_ch_n < AW_MAX_CHEATS)
+        {
+          char key[400], desc[620], clean[200];
+          int i;
+
+          lstrcpynA(clean, name, sizeof(clean));
+          for (i = 0; clean[i]; i++) if (clean[i] == ' ' || clean[i] == '=' || clean[i] == ':' || clean[i] == '#') clean[i] = '_';
+          wsprintfA(key, "fbneo-cheat-%d-%s-%s", num, set, clean);
+          wsprintfA(desc, "[Cheat][%s] %s%s", set, heading, name);
+          if (opt_n < MAX_OPTS)
+          {
+            aw_ch[aw_ch_n].opt = opt_n;
+            aw_ch[aw_ch_n].nv = nopts;
+            off_add(key, desc, nopts, names, def, 0);
+            aw_ch_n++;
+          }
+        }
+        num++;
+      }
+      if (eof) break;
+      {
+        char *q = strchr(p + 7, '"');
+
+        if (q) *q = '\0';
+        lstrcpynA(name, p + 7, sizeof(name));
+        inentry = 1;
+        nopts = 0;
+        def = 0;
+      }
+    }
+    else if (inentry && !strncmp(p, "default", 7)) def = atoi(p + 7);
+    else if (inentry && p[0] >= '0' && p[0] <= '9')
+    {
+      char *q = strchr(p, '"'), *e;
+
+      if (q && nopts < AW_MAX_VALUES && aw_ch_n < AW_MAX_CHEATS)        /* (more cheats than the table holds are left out) */
+      {
+        e = strchr(q + 1, '"');
+        if (e)
+        {
+          char *t = e + 1;
+          int n = 0;
+
+          *e = '\0';
+          while (*t && n < AW_MAX_POKES)             /* , <cpu>, <address>, <value> repeated */
+          {
+            char *end;
+            unsigned long a, b, c;
+
+            if (*t == ',' || *t == ' ') { t++; continue; }
+            if (*t == '\r' || *t == '\n') break;
+            a = strtoul(t, &end, 0); if (end == t) break; t = end;
+            while (*t == ',' || *t == ' ') t++;
+            b = strtoul(t, &end, 0); if (end == t) break; t = end;
+            while (*t == ',' || *t == ' ') t++;
+            c = strtoul(t, &end, 0); if (end == t) break; t = end;
+            (void)a;                                  /* (the CPU: an Atomiswave board has one memory to write to) */
+            aw_ch[aw_ch_n].v[nopts].addr[n] = (unsigned)b;
+            aw_ch[aw_ch_n].v[nopts].val[n] = (unsigned char)c;
+            n++;
+          }
+          aw_ch[aw_ch_n].v[nopts].n = n;
+        }
+        lstrcpynA(names[nopts], q + 1, sizeof(names[0]));
+        nopts++;
+      }
+    }
+  }
+  fclose(fp);
+  if (aw_ch_n > 0)
+  {
+    opts_apply_saved();                               /* the cheats this game had switched on */
+    gui_log("Flycast: %d cheat(s) read from the cheat file of %s (the program applies them)", aw_ch_n, set);
+  }
+}
+
+static void aw_cheats_apply(void)
+{
+  int i, k;
+
+  if (aw_ch_n == 0 || aw_runs < 360 || ramr_n < 1 || !ramr[0].ptr) return;       /* (not while the game is still starting: the BIOS clears the memory) */
+  for (i = 0; i < aw_ch_n; i++)
+  {
+    int c = aw_ch[i].opt < opt_n ? opts[aw_ch[i].opt].cur : 0;
+
+    if (c < 1 || c >= aw_ch[i].nv) continue;
+    for (k = 0; k < aw_ch[i].v[c].n; k++)
+    {
+      size_t off = (size_t)(aw_ch[i].v[c].addr[k] & 0x00FFFFFFu);
+
+      if (off < ramr[0].len)
+      {
+        if (aw_ch_logged < 64 && !aw_ch_seen[i])        /* (the first time: what the memory held, to tell a code that does not fit the game from one that is not applied) */
+        {
+          gui_log("Flycast cheat %d: 0x%08X held %02X, now %02X", i + 1, (unsigned)(aw_ch[i].v[c].addr[k] | 0x0C000000u), ramr[0].ptr[off], aw_ch[i].v[c].val[k]);
+          aw_ch_logged++;
+        }
+        ramr[0].ptr[off] = aw_ch[i].v[c].val[k];
+      }
+      else if (aw_ch_logged < 64 && !aw_ch_seen[i]) { gui_log("Flycast cheat %d: address 0x%08X is outside the %u bytes of memory", i + 1, (unsigned)aw_ch[i].v[c].addr[k], (unsigned)ramr[0].len); aw_ch_logged++; }
+    }
+    aw_ch_seen[i] = 1;
+  }
+}
+
+static int aw_clear_saves;                 /* (below, with fb_restart_clear) */
+static void aw_clear_saved_memory(void);
+
+/* Flycast looks for the Atomiswave BIOS in System\dc\awbios.zip. One kept in System (where the BIOS sets of FinalBurn Neo are) is copied there. */
+static int aw_bios_ready(char *err, int len)
+{
+  char a[GUI_PATH_LEN], b[GUI_PATH_LEN], d[GUI_PATH_LEN];
+
+  make_dirs();
+  FBN_SNPRINTF(a, "%s\\dc\\awbios.zip", sys_dir);
+  FBN_SNPRINTF(b, "%s\\awbios.zip", sys_dir);
+  if (GetFileAttributesA(a) != INVALID_FILE_ATTRIBUTES) return 1;
+  if (GetFileAttributesA(b) != INVALID_FILE_ATTRIBUTES)
+  {
+    FBN_SNPRINTF(d, "%s\\dc", sys_dir);
+    gui_make_dirs(d);
+    if (CopyFileA(b, a, TRUE)) { gui_log("Flycast: awbios.zip copied from System to System\\dc, where the core looks for it"); return 1; }
+    gui_log("Flycast: awbios.zip could not be copied to System\\dc (Windows error %lu)", (unsigned long)GetLastError());
+  }
+  {
+    char text[700];
+
+    wsprintfA(text, "Atomiswave games need the Atomiswave BIOS.\n\nPut awbios.zip (not unpacked) in the System folder:\n%s\n\nThen open the game again.", sys_dir);
+    fail(err, len, text);
+  }
+  return 0;
+}
+
+/* Flycast draws on the graphics card from the thread that calls it; the program shares its Direct3D 11 context with it, which is only safe when the core
+   does not draw from a thread of its own: its "threaded rendering" option is kept off (and out of Game Options), and its internal resolution is the game's own. */
+static void aw_force_options(void)
+{
+  int i, k;
+
+  for (i = 0; i < opt_n; i++)
+    if (!strcmp(opts[i].key, "reicast_threaded_rendering"))
+    {
+      for (k = 0; k < opts[i].nvals; k++)
+        if (!strcmp(opts[i].vals[k], "disabled") || !strcmp(opts[i].vals[k], "false")) { opts[i].cur = k; opts[i].user = k; opts[i].def = k; break; }
+      opts[i].hidden = 1;
+      gui_log("Flycast: threaded rendering is off (the picture is drawn on the program's thread)");
+    }
+    else if (!strcmp(opts[i].key, "reicast_internal_resolution"))      /* the picture is read back into a frame buffer of 720 x 576: the game's own 640 x 480 */
+    {
+      for (k = 0; k < opts[i].nvals; k++)
+        if (!strcmp(opts[i].vals[k], "640x480")) { opts[i].cur = k; opts[i].user = k; opts[i].def = k; break; }
+      opts[i].hidden = 1;
+    }
 }
 
 int fb_load(const char *path, char *err, int err_len)
@@ -1564,11 +1853,31 @@ int fb_load(const char *path, char *err, int err_len)
     for (k = 0; k < n; k++) opt_set[k] = (char)((sl[k] >= 'A' && sl[k] <= 'Z') ? sl[k] + 32 : sl[k]);
     opt_set[n] = '\0';
   }
+  core_aw = fb_is_atomiswave(opt_set);
+  if (core_aw && aw_clear_saves) aw_clear_saved_memory();
+  aw_clear_saves = 0;
+  hw_on = 0;
+  hw_reset_done = 0;
+  memset(&hw_cb, 0, sizeof(hw_cb));
   geo_w = geo_h = 0;
   geo_aspect = 0;
   memset(fb_pad, 0, sizeof(fb_pad));
   dev_load();
   fb_cheats_migrate();
+
+  if (core_aw)
+  {
+    void *dev = NULL, *ctx = NULL, *d3dc = NULL;
+    int fl = 0;
+
+    if (!video_d3d11_core_ready(&dev, &ctx, &fl, &d3dc))
+    {
+      fail(err, err_len, "Atomiswave games are drawn by the Flycast core with Direct3D 11.\n\n"
+                         "Choose Direct3D 11 as the renderer (Settings > Video > Renderer, or the Video menu), make sure it is working, and open the game again.");
+      return 0;
+    }
+    if (!aw_bios_ready(err, err_len)) return 0;
+  }
 
   if (!resolve())
   {
@@ -1586,10 +1895,15 @@ int fb_load(const char *path, char *err, int err_len)
   rt.set_input_poll(core_input_poll);
   rt.set_input_state(core_input_state);
   rt.init();
+  aw_ch_n = 0;
+  aw_runs = 0;
+  memset(aw_ch_seen, 0, sizeof(aw_ch_seen));
+  aw_ch_logged = 0;
+  if (core_aw) { aw_force_options(); aw_cheats_load(opt_set); }
 
   memset(&si, 0, sizeof(si));
   rt.get_system_info(&si);
-  gui_log("FinalBurn Neo core: %s %s (extensions %s)", si.library_name ? si.library_name : "?", si.library_version ? si.library_version : "?",
+  gui_log("%s core: %s %s (extensions %s)", core_aw ? "Flycast" : "FinalBurn Neo", si.library_name ? si.library_name : "?", si.library_version ? si.library_version : "?",
           si.valid_extensions ? si.valid_extensions : "?");
 
   for (i = 0; i < FB_MAX_PLAYERS; i++) rt.set_controller_port_device(i, dev_libretro(dev_kind[i]));
@@ -1603,6 +1917,13 @@ int fb_load(const char *path, char *err, int err_len)
     rt.deinit();
     FreeLibrary(rt.dll);
     memset(&rt, 0, sizeof(rt));
+    hw_on = 0;
+    if (core_aw)
+    {
+      fail(err, err_len, "Flycast could not start this Atomiswave game.\n\nThe set may be incomplete or from another version of MAME / Flycast, awbios.zip may be missing or wrong "
+                         "(System\\dc), or the core did not accept the Direct3D 11 renderer. Turn on Enable Log and look at the log for what the core said.");
+      return 0;
+    }
     fail(err, err_len, "FinalBurn Neo could not start this game.\n\nThe set may be incomplete or from another version of FinalBurn Neo, "
                        "its parent set (for a clone) may be missing from the same folder, or it may need a BIOS set (neogeo.zip and the like) in the System folder. "
                        "Turn on Enable Log and look at the log for what the core said.");
@@ -1611,7 +1932,20 @@ int fb_load(const char *path, char *err, int err_len)
 
   /* A set that is missing files (or is from another version of FinalBurn Neo) does not make the core refuse it: it runs a screen that lists
      what is wrong, and that has no state to save. That screen is shown as it is (it says exactly which files are missing); the program is told. */
-  no_machine = rt.serialize_size() == 0;
+  if (core_aw)
+  {
+    if (!hw_on)                          /* the core did not take the Direct3D 11 context: nothing could be drawn */
+    {
+      rt.unload_game();
+      rt.deinit();
+      FreeLibrary(rt.dll);
+      memset(&rt, 0, sizeof(rt));
+      fail(err, err_len, "Flycast did not accept the Direct3D 11 renderer (see the log), so this game cannot be drawn.\n\nIt may be a version of the core without Direct3D 11.");
+      return 0;
+    }
+    if (hw_cb.context_reset) { hw_cb.context_reset(); hw_reset_done = 1; gui_log("Flycast: the Direct3D 11 context was given to the core"); }
+  }
+  no_machine = core_aw ? 0 : rt.serialize_size() == 0;
   if (no_machine) gui_log("FinalBurn Neo: the core made no machine of this set (its state has no size): it is incomplete, unknown or from another version");
 
   if (autogun_on && !dev_explicit[0] && dev_kind[0] == FB_DEV_PAD && (fb_port_devices(0) & FB_DESC_GUN))     /* the core says Player 1 has a light gun: this run only */
@@ -1619,6 +1953,13 @@ int fb_load(const char *path, char *err, int err_len)
     dev_kind[0] = FB_DEV_GUN;
     dev_auto[0] = 1;
     gui_log("FinalBurn Neo: a light gun game: player 1 has a light gun for this run (Settings > Input > Light Gun for Gun Games)");
+    gui_notify("Light gun game: Player 1 is a light gun for this run");
+  }
+  if (core_aw && fb_aw_lightgun(opt_set) && !dev_explicit[0] && dev_kind[0] == FB_DEV_PAD)          /* an Atomiswave light gun game: Player 1 is the gun for this run (never saved) */
+  {
+    dev_kind[0] = FB_DEV_GUN;
+    dev_auto[0] = 1;
+    gui_log("Flycast: a light gun game: player 1 has a light gun for this run, with the program's crosshair over the picture");
     gui_notify("Light gun game: Player 1 is a light gun for this run");
   }
   for (i = 0; i < FB_MAX_PLAYERS; i++)           /* (the core knows its controllers only now: asked again) */
@@ -1642,12 +1983,12 @@ int fb_load(const char *path, char *err, int err_len)
     static const char *const ids[16] = { "B", "Y", "Select", "Start", "Up", "Down", "Left", "Right", "A", "X", "L", "R", "L2", "R2", "L3", "R3" };
     int pl, k;
 
-    gui_log("FinalBurn Neo: the game names the controls of %d player(s)", desc_ports);
+    gui_log("%s: the game names the controls of %d player(s)", CORE_LABEL, desc_ports);
     for (pl = 0; pl < desc_ports; pl++)
       for (k = 0; k < 16; k++)
-        if (desc_text[pl][k][0]) gui_log("FinalBurn Neo: player %d, libretro %s = %s", pl + 1, ids[k], desc_text[pl][k]);
+        if (desc_text[pl][k][0]) gui_log("%s: player %d, libretro %s = %s", CORE_LABEL, pl + 1, ids[k], desc_text[pl][k]);
   }
-  gui_log("FinalBurn Neo game loaded (%d.%03d fps, sample rate %d, picture up to %dx%d, state size %u bytes)", (int)core_fps, (int)(core_fps * 1000.0 + 0.5) % 1000,
+  gui_log("%s game loaded (%d.%03d fps, sample rate %d, picture up to %dx%d, state size %u bytes)", CORE_LABEL, (int)core_fps, (int)(core_fps * 1000.0 + 0.5) % 1000,
           run_rate, geo_w, geo_h, (unsigned)rt.serialize_size());
   return 1;
 }
@@ -1660,6 +2001,10 @@ void fb_unload(void)
     gui_input_rumble_stop();
     ra_len = 0; ra_bad = 0; ra_mute = 0;
     ram_clear();                       /* (the core's memory goes with the game) */
+    if (hw_on && hw_reset_done && hw_cb.context_destroy) hw_cb.context_destroy();
+    if (hw_on) video_core_hw_release();
+    hw_on = 0;
+    hw_reset_done = 0;
     rt.unload_game();
     rt.deinit();
     loaded = 0;
@@ -1674,11 +2019,8 @@ void fb_unload(void)
   audio_out = NULL;
 }
 
-/* The core in the Plugins folder (or beside the program): its version and the date of its file, for the About window. Looks at the library
-   without starting a game: it is loaded for a moment (or the one a running game has loaded is asked). Returns 1 with the text in out. */
-int fb_core_info(char *out, int len)
+static int core_info_of(const char *const *names, int default_name_len, char *out, int len)
 {
-  static const char *const names[] = { sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll", "fbneo_libretro.dll" };
   static const char *const dirs[] = { "Plugins\\", "" };
   char path[GUI_PATH_LEN];
   int d, i;
@@ -1702,12 +2044,12 @@ int fb_core_info(char *out, int len)
     memset(&si, 0, sizeof(si));
     if (gsi) gsi(&si);
     if (!gsi || !si.library_version) { FreeLibrary(m); continue; }
-    _snprintf(out, len - 1, "%s %s", si.library_name ? si.library_name : "FinalBurn Neo", si.library_version);
+    _snprintf(out, len - 1, "%s %s", si.library_name ? si.library_name : (default_name_len == 7 ? "Flycast" : "FinalBurn Neo"), si.library_version);
     {                                       /* "v1.0.0.03 261117 GITe0ecdb1": the parts are set apart with dashes */
       char *sp;
       int n = lstrlenA(out);
 
-      for (sp = out + (si.library_name ? lstrlenA(si.library_name) : 13) + 1; *sp && n + 3 < len; sp++)
+      for (sp = out + (si.library_name ? lstrlenA(si.library_name) : default_name_len) + 1; *sp && n + 3 < len; sp++)
         if (*sp == ' ') { memmove(sp + 2, sp, lstrlenA(sp) + 1); sp[0] = ' '; sp[1] = '-'; sp += 2; n += 2; }
     }
     out[len - 1] = '\0';
@@ -1715,6 +2057,23 @@ int fb_core_info(char *out, int len)
     return 1;
   }
   return 0;
+}
+
+/* The core in the Plugins folder (or beside the program): its version and the date of its file, for the About window. Looks at the library
+   without starting a game: it is loaded for a moment (or the one a running game has loaded is asked). Returns 1 with the text in out. */
+int fb_core_info(char *out, int len)
+{
+  static const char *const names[] = { sizeof(void *) == 8 ? "fbneo_libretro-64.dll" : "fbneo_libretro-32.dll", "fbneo_libretro.dll" };
+
+  return core_info_of(names, 13, out, len);
+}
+
+/* The same for the Flycast core (the Atomiswave games); 0 when there is none. */
+int fb_core_info_flycast(char *out, int len)
+{
+  static const char *const names[] = { sizeof(void *) == 8 ? "flycast_libretro-64.dll" : "flycast_libretro-32.dll", "flycast_libretro.dll" };
+
+  return core_info_of(names, 7, out, len);
 }
 
 int fb_active(void)
@@ -1752,6 +2111,38 @@ void fb_netplay_saves(int on)
   gui_make_dirs(np_save_dir);
   np_saves = 1;
   gui_log("Netplay: the game starts with an empty save folder (%s)", np_save_dir);
+}
+
+/* aw_clear_saves: the next fb_load deletes the saved memory of an Atomiswave game (after the core wrote it as it closed) */
+
+/* Flycast keeps what the game saves (credits, its settings, high scores) in Saves\reicast\<set>.nvmem and .nvmem2 and reads it back when the game loads, a reset included. */
+static void aw_clear_saved_memory(void)
+{
+  char pat[GUI_PATH_LEN], file[GUI_PATH_LEN];
+  WIN32_FIND_DATAA fd;
+  HANDLE h;
+
+  make_dirs();
+  FBN_SNPRINTF(pat, "%s\\reicast\\%s.*", save_dir, opt_set);
+  h = FindFirstFileA(pat, &fd);
+  if (h == INVALID_HANDLE_VALUE) { gui_log("Flycast: no saved memory of %s to clear (%s)", opt_set, pat); return; }
+  do
+  {
+    if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) continue;
+    FBN_SNPRINTF(file, "%s\\reicast\\%s", save_dir, fd.cFileName);
+    gui_log("Flycast: saved memory cleared: %s (%s)", file, DeleteFileA(file) ? "deleted" : "not deleted");
+  } while (FindNextFileA(h, &fd));
+  FindClose(h);
+}
+
+int fb_restart_clear(void)
+{
+  int ok;
+
+  aw_clear_saves = core_aw;
+  ok = fb_restart();
+  aw_clear_saves = 0;
+  return ok;
 }
 
 int fb_restart(void)
@@ -1794,7 +2185,7 @@ unsigned long long fb_state_hash(void)
 int fb_run_frame(short *out, int max_frames)
 {
   if (!loaded) return 0;
-  if (frames_logged < 3) gui_log("FinalBurn Neo: frame %d is being run", ++frames_logged);
+  if (frames_logged < 3) gui_log("%s: frame %d is being run", CORE_LABEL, ++frames_logged);
   if (frames_logged == 3 && !state_quiet)       /* once: the values of the core options that touch speed and sound */
   {
     static const char *const keys[] = { "fbneo-samplerate", "fbneo-cpu-speed-adjust", "fbneo-sample-interpolation", "fbneo-fm-interpolation", "fbneo-lowpass-filter", "fbneo-fixed-frameskip", "fbneo-frameskip-type", "fbneo-force-60hz" };
@@ -1812,7 +2203,7 @@ int fb_run_frame(short *out, int max_frames)
 
   win32_input_update();        /* what the keyboard and the pads say this frame (fb_pad[]) */
   if (abs_cb) abs_cb(true, (unsigned)abs_occupancy, abs_underrun != 0);
-  if (ra_n > 0 && ra_ready())
+  if (ra_n > 0 && !core_aw && ra_ready())
   {
     int i, ok;
 
@@ -1835,6 +2226,7 @@ int fb_run_frame(short *out, int max_frames)
     }
   }
   else rt.run();
+  if (core_aw) { aw_runs++; aw_cheats_apply(); }
   if (opt_restore > 0 && --opt_restore == 0)     /* the machine is up: the player's own values (the cheats) go back */
   {
     int i;
@@ -1909,6 +2301,7 @@ int fb_state_load(const unsigned char *buf, size_t len)
 {
   int ok;
 
+  rewind_external_load();                  /* (a rewound game is not at the picture that was on show any more, unless the rewind itself is loading) */
   if (!loaded || !buf || len == 0) return 0;
   if (!state_quiet) gui_log("FinalBurn Neo state: loading %u bytes", (unsigned)len);
   ok = rt.unserialize(buf, len) ? 1 : 0;

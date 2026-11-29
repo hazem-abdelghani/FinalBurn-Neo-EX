@@ -14,7 +14,7 @@
 #define APP_NAME    "FinalBurn Neo EX"
 #define APP_NAME_W  L"FinalBurn Neo EX"
 #define APP_CLASS   "FinalBurnNeoEXWindow"
-#define APP_VERSION "1.0.0"
+#define APP_VERSION "1.1.0"
 #ifdef _WIN64
 #define APP_BITS    "64-bit"
 #else
@@ -54,6 +54,7 @@ extern void emu_close_rom(void);
 extern double emu_frame_rate(void);      /* real frame rate of the emulated console */
 extern const char *emu_rom_base(void);   /* file name of the loaded game, no folder or extension */
 extern void emu_reset(void);
+extern void emu_reset_clear(void);       /* Emulation > Reset and Clear Saved Memory (an Atomiswave game) */
 extern int  emu_save_state(int slot);              /* 1 when the state was written */
 extern void emu_load_state(int slot);
 extern void emu_undo_load_state(void);   /* back to the game as it was before the last load */
@@ -115,6 +116,10 @@ extern void  video_viewport_changed(void);
 extern int  gui_list_header_width(HWND list, int col);   /* the width the title of a column needs (room for the sort arrow included) */
 extern const char *video_scaling_path(int *note);   /* what really scales the picture (Direct3D 11 shader, Bilinear fallback ...); *note: 1 when it is not what was chosen */
 extern void  video_core_frame(const void *src, int w, int h, int pitch);   /* the core's picture (RGB565) into the frame buffer */
+extern int   video_core_hw_read(unsigned short *dst, int w, int h);   /* the picture a hardware core (Flycast) just drew with Direct3D 11, read back as RGB565 (1 when it was read) */
+extern void  video_core_hw_release(void);
+extern int   gui_aw_inapplicable(int id);     /* a setting of the FinalBurn Neo core that does nothing for the Atomiswave game that runs: grayed */
+extern int   video_d3d11_core_ready(void **device, void **context, int *feature_level, void **d3dcompile);   /* the Direct3D 11 renderer is up: what a core that draws with it needs */
 extern void  video_force_redraw(void);
 extern void  video_set_renderer(int renderer);
 extern void  video_set_vsync_allowed(int allowed);   /* false: skip this frame's VSync wait */
@@ -389,6 +394,9 @@ extern void rewind_capture_tick(const int16 *audio_samples, int audio_frames);
 extern void rewind_enable(int on);   /* allocates / frees the history (about 200 MB) */
 extern int  rewind_ready(void);      /* the history exists (enable succeeded) */
 extern int  rewind_step(void);
+extern void rewind_resume(void);     /* before a frame runs: a game that was rewound (a game with a very large state) is put back to the picture that was shown */
+extern double rewind_step_seconds(void);   /* the time the last rewind step covers (0: one frame) */
+extern void rewind_external_load(void);    /* a state was loaded by something else than the rewind */
 extern const int16 *rewind_get_audio(int *out_frames);
 
 /****************************************************************************
@@ -398,7 +406,7 @@ extern const int16 *rewind_get_audio(int *out_frames);
 extern void dlg_about(HWND parent);
 extern void gui_list_busy(int on);                         /* a long drop-down list is open (1) / closed (0): the game goes on but its picture is drawn only about ten times a second */
 extern int  gui_mouse_held(void);                          /* the game holds the mouse right now (a trackball keeps the pointer in the middle; not in a menu, after Alt+Enter or the Windows key until the picture is clicked) */
-extern int  gui_check_core_update(HWND owner);      /* Help > Check for Core Update; 1 when the core was replaced */
+extern int  gui_check_core_update(HWND owner);      /* Help > Check for Core Updates; 1 when the core was replaced */
 extern void browser_game_name_for_path(const char *path, char *name, int name_len, char *hardware, int hw_len);   /* the game list's name (clean when Show Clean Names is on) and hardware for a file */
 extern const char *browser_console_for_path(const char *full_path);
 extern void browser_hardware_for_path(const char *full_path, char *out, int out_len);   /* the hardware the game list knows the set by ("" if none) */

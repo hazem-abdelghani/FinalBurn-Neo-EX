@@ -270,7 +270,7 @@ static const SRow rows_input[] =
   CHOICE("Gun Aim Offset X:", IDM_SET_GUNX_BASE, it_gunoff, "Shifts where the light gun hits, sideways, if shots land beside where you point."),
   CHOICE("Gun Aim Offset Y:", IDM_SET_GUNY_BASE, it_gunoff, "Shifts where the light gun hits, up or down, if shots land above or below where you point."),
   CHECK ("Light Gun for Gun Games", IDM_INPUT_AUTOGUN, "When a game starts and FinalBurn Neo says it is a light gun game, Player 1 is a light gun for that run (the mouse aims and shoots), and goes back to the gamepad or keyboard when the game is closed. It is not saved. A device you chose for the game in Controls (Extras tab) is always kept. Needs the core to describe the game's controls as a light gun; not used in netplay (both PCs must have the same ports)."),
-  CHOICE("Pointer Over the Picture:", IDM_SET_GUNPTR_BASE, it_gunptr, "What the mouse pointer looks like over the picture while a light gun is plugged in (a gun game on the port).\nArrow (default): the normal arrow.\nCrosshair: the program's crosshair (the shape, color and size below); with a second gun, each one has its own crosshair in the picture.\nNone: no pointer and no crosshair of the program at all (the core's own crosshair is separate: Core's Own Crosshair)."),
+  CHOICE("Pointer:", IDM_SET_GUNPTR_BASE, it_gunptr, "What the mouse pointer looks like over the picture while a light gun is plugged in (a gun game on the port).\nArrow: the normal arrow.\nCrosshair (default): the program's crosshair (the shape, color and size below); with a second gun, each one has its own crosshair in the picture.\nNone: no pointer and no crosshair of the program at all (the core's own crosshair is separate: Core's Own Crosshair)."),
   CHOICE("Crosshair Shape:", IDM_SET_XHSTYLE_BASE, it_xhstyle, "The look of the light gun crosshair: the cross Windows has, or one of eight shapes drawn by the program: plus, plus with a gap, dot, circle with a dot, circle with ticks, crosshair target, diamond and diamond with a dot."),
   CHOICE("Crosshair Color:", IDM_SET_XHCOLOR_BASE, it_xhcolor, "The color of the crosshair (it has an outline of the opposite brightness, so it shows on a bright and a dark picture). Not for the Windows Cross."),
   CHOICE("Crosshair Size:", IDM_SET_XHSIZE_BASE, it_xhsize, "How big the crosshair is. Not for the Windows Cross."),
@@ -369,7 +369,18 @@ static UINT find_state(HMENU menu, int id)
   return (UINT)-1;
 }
 
+static UINT menu_state_raw(int id);
+
 static UINT menu_state(int id)
+{
+  UINT st = menu_state_raw(id);
+
+  if (gui_aw_inapplicable(id) && st != (UINT)-1) st |= (MF_GRAYED | MF_DISABLED);        /* (a setting of the FinalBurn Neo core, for an Atomiswave game: shown, grayed) */
+  else if (gui_aw_inapplicable(id)) st = MF_GRAYED | MF_DISABLED;
+  return st;
+}
+
+static UINT menu_state_raw(int id)
 {
   if (id == IDM_OPT_CONFIRMEXIT) return gui.confirm_exit ? MF_CHECKED : 0;
   if (id == IDM_OPT_LOG) return gui.log_on ? MF_CHECKED : 0;

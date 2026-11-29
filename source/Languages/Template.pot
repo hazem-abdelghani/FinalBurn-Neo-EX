@@ -11,6 +11,210 @@ msgstr ""
 "Language-Name: \n"
 "Language-Direction: ltr\n"
 
+#: atomiswave.h:17
+msgid "Animal Basket"
+msgstr ""
+
+#: atomiswave.h:17
+msgid "Moss / Sammy"
+msgstr ""
+
+#: atomiswave.h:18
+msgid "Animal Basket (19 Jan 2005)"
+msgstr ""
+
+#: atomiswave.h:19
+msgid "Sega Bass Fishing Challenge (Ver. A)"
+msgstr ""
+
+#: atomiswave.h:19
+msgid "Sega Amusements USA"
+msgstr ""
+
+#: atomiswave.h:20
+msgid "Sega Bass Fishing Challenge"
+msgstr ""
+
+#: atomiswave.h:21
+msgid "Block Pong-Pong"
+msgstr ""
+
+#: atomiswave.h:22
+msgid "Sega Clay Challenge"
+msgstr ""
+
+#: atomiswave.h:23
+msgid "Demolish Fist"
+msgstr ""
+
+#: atomiswave.h:23
+msgid "Dimps / Sammy"
+msgstr ""
+
+#: atomiswave.h:24
+msgid "Dirty Pigskin Football"
+msgstr ""
+
+#: atomiswave.h:24
+msgid "Play Mechanix / Sammy USA"
+msgstr ""
+
+#: atomiswave.h:25
+msgid "Dolphin Blue"
+msgstr ""
+
+#: atomiswave.h:25
+msgid "Sammy"
+msgstr ""
+
+#: atomiswave.h:26
+msgid "Fist Of The North Star"
+msgstr ""
+
+#: atomiswave.h:26
+msgid "Arc System Works / Sega"
+msgstr ""
+
+#: atomiswave.h:27
+msgid "Faster Than Speed"
+msgstr ""
+
+#: atomiswave.h:27
+msgid "WOW Entertainment / Sammy"
+msgstr ""
+
+#: atomiswave.h:28
+msgid "Guilty Gear Isuka"
+msgstr ""
+
+#: atomiswave.h:28
+msgid "Arc System Works / Sammy"
+msgstr ""
+
+#: atomiswave.h:29
+msgid "Guilty Gear X ver. 1.5"
+msgstr ""
+
+#: atomiswave.h:30
+msgid "The King of Fighters Neowave"
+msgstr ""
+
+#: atomiswave.h:30
+msgid "SNK Playmore / Sammy"
+msgstr ""
+
+#: atomiswave.h:31
+msgid "The King of Fighters Neowave (Japan)"
+msgstr ""
+
+#: atomiswave.h:32
+msgid "The King of Fighters XI"
+msgstr ""
+
+#: atomiswave.h:32
+msgid "SNK Playmore / Sega"
+msgstr ""
+
+#: atomiswave.h:33
+msgid "Knights of Valour - The Seven Spirits"
+msgstr ""
+
+#: atomiswave.h:33
+msgid "IGS / Sammy"
+msgstr ""
+
+#: atomiswave.h:34
+msgid "Maximum Speed"
+msgstr ""
+
+#: atomiswave.h:34
+msgid "SIMS / Sammy"
+msgstr ""
+
+#: atomiswave.h:35
+msgid "Metal Slug 6"
+msgstr ""
+
+#: atomiswave.h:36
+msgid "NeoGeo Battle Coliseum"
+msgstr ""
+
+#: atomiswave.h:37
+msgid "NeoGeo Battle Coliseum (Japan)"
+msgstr ""
+
+#: atomiswave.h:38
+msgid "Ranger Mission"
+msgstr ""
+
+#: atomiswave.h:38
+msgid "RIZ Inc. / Sammy"
+msgstr ""
+
+#: atomiswave.h:39
+msgid "The Rumble Fish"
+msgstr ""
+
+#: atomiswave.h:40
+msgid "The Rumble Fish (prototype)"
+msgstr ""
+
+#: atomiswave.h:41
+msgid "The Rumble Fish 2"
+msgstr ""
+
+#: atomiswave.h:41
+msgid "Dimps / Sega"
+msgstr ""
+
+#: atomiswave.h:42
+msgid "The Rumble Fish 2 (prototype)"
+msgstr ""
+
+#: atomiswave.h:43
+msgid "Net Select: Salaryman Kintaro"
+msgstr ""
+
+#: atomiswave.h:44
+msgid "Samurai Shodown VI"
+msgstr ""
+
+#: atomiswave.h:45
+msgid "Sports Shooting USA"
+msgstr ""
+
+#: atomiswave.h:45
+msgid "Sammy USA"
+msgstr ""
+
+#: atomiswave.h:46
+msgid "Sushi Bar"
+msgstr ""
+
+#: atomiswave.h:46
+msgid "Unreleased"
+msgstr ""
+
+#: atomiswave.h:47
+msgid "Net Select Horse Racing: Victory Furlong"
+msgstr ""
+
+#: atomiswave.h:48
+msgid "WaiWai Drive"
+msgstr ""
+
+#: atomiswave.h:49
+msgid "Extreme Hunting"
+msgstr ""
+
+#: atomiswave.h:50
+msgid "Extreme Hunting 2"
+msgstr ""
+
+#: atomiswave.h:55
+msgid "Sammy Atomiswave"
+msgstr ""
+
 #: audio_be.c:285
 msgid "Activate"
 msgstr ""
@@ -999,6 +1203,10 @@ msgstr ""
 msgid "Tonkin"
 msgstr ""
 
+#: browser.c:4325
+msgid "Atomiswave"
+msgstr ""
+
 #: browser.c:4339
 msgid " based"
 msgstr ""
@@ -1127,140 +1335,152 @@ msgstr ""
 msgid "All Files"
 msgstr ""
 
-#: config.c:403
+#: config.c:404
 msgid "General Settings"
 msgstr ""
 
-#: config.c:405
+#: config.c:406
 msgid "Controls and Input Settings"
 msgstr ""
 
-#: config.c:406
+#: config.c:407
 msgid "Console, Region and BIOS Settings"
 msgstr ""
 
-#: config.c:407
+#: config.c:408
 msgid "On-Screen Display Settings"
 msgstr ""
 
-#: config.c:408
+#: config.c:409
 msgid "Netplay Settings"
 msgstr ""
 
-#: config.c:409
+#: config.c:410
 msgid "Directories"
 msgstr ""
 
-#: config.c:410
+#: config.c:411
 msgid "ROM Directories"
 msgstr ""
 
-#: config.c:411
+#: config.c:412
 msgid "Window Position and Size"
 msgstr ""
 
-#: config.c:412
+#: config.c:413
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: config.c:413
+#: config.c:414
 msgid "Play History"
 msgstr ""
 
-#: config.c:415
+#: config.c:416
 msgid "File History"
 msgstr ""
 
-#: config.c:823
+#: config.c:824
 msgid "Record Animated GIF"
 msgstr ""
 
-#: config.c:834
+#: config.c:835
 msgid "Pause Menu"
 msgstr ""
 
-#: config.c:842
+#: config.c:843
 msgid "ROM Directory"
 msgstr ""
 
-#: config.c:842
+#: config.c:843
 msgid "Mute FM Sound"
 msgstr ""
 
-#: config.c:842
+#: config.c:843
 msgid "Mute PSG Sound"
 msgstr ""
 
-#: config.c:843
+#: config.c:844
 msgid "Show / Hide the Search Bar"
 msgstr ""
 
-#: config.c:843
+#: config.c:844
 msgid "Undo Load State"
 msgstr ""
 
-#: config.c:843
+#: config.c:844
 msgid "Undo Save State"
 msgstr ""
 
-#: config.c:860
+#: config.c:861
 msgid "Mute"
 msgstr ""
 
-#: coreupdate.c:54
+#: coreupdate.c:39
+msgid "FinalBurn Neo"
+msgstr ""
+
+#: coreupdate.c:40
+msgid "Flycast"
+msgstr ""
+
+#: coreupdate.c:66
 msgid "Accept: */*\r\n"
 msgstr ""
 
-#: coreupdate.c:273
+#: coreupdate.c:286
 msgid "Cancel"
 msgstr ""
 
-#: coreupdate.c:336
-msgid "Check for Core Update"
-msgstr ""
-
-#: coreupdate.c:351
+#: coreupdate.c:348
 msgid "FinalBurn Neo EX"
 msgstr ""
 
-#: coreupdate.c:361
+#: coreupdate.c:388
 msgid "Checking for a newer core..."
 msgstr ""
 
-#: coreupdate.c:367
-msgid "The libretro build server could not be reached. Check your internet connection and try again."
-msgstr ""
-
-#: coreupdate.c:374
-msgid "The core (%s) is up to date."
-msgstr ""
-
-#: coreupdate.c:382
-msgid "A core from %s is available (current: %s).\n\nDownload it from the libretro build server and put it in the Plugins folder? The old core is kept as %s.bak.\n\nNote: save states made with the old core may not work with the new version."
-msgstr ""
-
 #: coreupdate.c:388
-msgid "Downloading the core..."
+msgid "Check for Core Updates"
 msgstr ""
 
-#: coreupdate.c:397
+#: coreupdate.c:412
 msgid "The download failed or the file is not a core zip. Nothing was changed."
 msgstr ""
 
-#: coreupdate.c:407
+#: coreupdate.c:417
+msgid "Downloading the core..."
+msgstr ""
+
+#: coreupdate.c:436
 msgid "The new core could not be written to the Plugins folder. Nothing was changed."
 msgstr ""
 
-#: coreupdate.c:416
-msgid "The downloaded file is not a usable FinalBurn Neo core for this program. Nothing was changed."
+#: coreupdate.c:445
+msgid "The downloaded file is not a usable core for this program. Nothing was changed."
 msgstr ""
 
-#: coreupdate.c:424
+#: coreupdate.c:453
 msgid "The old core could not be put aside. Nothing was changed."
 msgstr ""
 
-#: coreupdate.c:431
+#: coreupdate.c:460
 msgid "The new core could not be put in place. The old one was kept."
+msgstr ""
+
+#: coreupdate.c:481
+msgid "The libretro build server could not be reached. Check your internet connection and try again."
+msgstr ""
+
+#: coreupdate.c:489
+msgid "%s core: new version %s (current: %s)"
+msgstr ""
+
+#: coreupdate.c:490
+msgid "%s core: up to date (%s)"
+msgstr ""
+
+#: coreupdate.c:500
+msgid "\nDownload the new core(s) from the libretro build\nserver and put them in the Plugins folder? The old\ncore is kept as .bak.\n\nNote: save states made with the old core may\nnot work with the new version."
 msgstr ""
 
 #: d3d11_video.c:52
@@ -1591,2419 +1811,2507 @@ msgstr ""
 msgid "Test mode: press any key or pad button and its spot lights. Keys do nothing else here. Click Test Keys again to leave."
 msgstr ""
 
-#: dialogs.c:214
+#: dialogs.c:215
 msgid "Genesis"
 msgstr ""
 
-#: dialogs.c:214
+#: dialogs.c:215
 msgid "Mega Drive"
 msgstr ""
 
-#: dialogs.c:214
+#: dialogs.c:215
 msgid "Megadrive"
 msgstr ""
 
-#: dialogs.c:225
+#: dialogs.c:227
 msgid "Neo Geo"
 msgstr ""
 
-#: dialogs.c:238
+#: dialogs.c:240
 msgid "Buttons "
 msgstr ""
 
-#: dialogs.c:257
+#: dialogs.c:259
 msgid "Light gun game: set Player %d Device to Light Gun (Controls > Extras)."
 msgstr ""
 
-#: dialogs.c:259
+#: dialogs.c:261
 msgid "Trackball or mouse game: set Player %d Device to Mouse / Trackball (Controls > Extras)."
 msgstr ""
 
-#: dialogs.c:261
+#: dialogs.c:263
 msgid "Spinner or dial game: try Player %d Device = Mouse / Trackball (Controls > Extras)."
 msgstr ""
 
-#: dialogs.c:263
+#: dialogs.c:265
 msgid "Analog controls: turn on Left Stick is Analog (Settings > Input)."
 msgstr ""
 
-#: dialogs.c:304
+#: dialogs.c:315
 msgid "[Waiting %ds]"
 msgstr ""
 
-#: dialogs.c:325
+#: dialogs.c:336
 msgid "Up"
 msgstr ""
 
-#: dialogs.c:325
+#: dialogs.c:336
 msgid "Down"
 msgstr ""
 
-#: dialogs.c:325
+#: dialogs.c:336
 msgid "Left"
 msgstr ""
 
-#: dialogs.c:325
+#: dialogs.c:336
 msgid "Right"
 msgstr ""
 
-#: dialogs.c:326
+#: dialogs.c:337
 msgid "D-Pad %s / LS %s"
 msgstr ""
 
-#: dialogs.c:559
+#: dialogs.c:583
 msgid "Combos"
 msgstr ""
 
-#: dialogs.c:559
+#: dialogs.c:583
 msgid "Player Devices"
 msgstr ""
 
-#: dialogs.c:560
+#: dialogs.c:584
 msgid "Joystick"
 msgstr ""
 
-#: dialogs.c:560
+#: dialogs.c:584
 msgid "System"
 msgstr ""
 
-#: dialogs.c:560
+#: dialogs.c:584
 msgid "Buttons"
 msgstr ""
 
-#: dialogs.c:903
+#: dialogs.c:927
 msgid "Press the key or gamepad button for \"%s\".%s Esc or a right click cancels."
 msgstr ""
 
-#: dialogs.c:905
+#: dialogs.c:929
 msgid " Then moves to the next button."
 msgstr ""
 
-#: dialogs.c:1011
+#: dialogs.c:1035
 msgid "%s is now %s %s."
 msgstr ""
 
-#: dialogs.c:1011
+#: dialogs.c:1035
 msgid "also on"
 msgstr ""
 
-#: dialogs.c:1024
+#: dialogs.c:1048
 msgid " It was also the other key of this button: removed there."
 msgstr ""
 
-#: dialogs.c:1025
+#: dialogs.c:1049
 msgid " It was on %s: removed there."
 msgstr ""
 
-#: dialogs.c:1042
+#: dialogs.c:1066
 msgid " It was on Player %d %s: removed there."
 msgstr ""
 
-#: dialogs.c:1048
+#: dialogs.c:1072
 msgid " Note: it is also the shortcut \"%s\" (Input > Hotkeys)."
 msgstr ""
 
-#: dialogs.c:1050
+#: dialogs.c:1074
 msgid " Note: it is also the gamepad hotkey \"%s\" (Controls > Gamepad Hotkeys)."
 msgstr ""
 
-#: dialogs.c:1261
+#: dialogs.c:1286
 msgid "The keyboard reports: %s. "
 msgstr ""
 
-#: dialogs.c:1262
+#: dialogs.c:1287
 msgid "The pad reports: %s. "
 msgstr ""
 
-#: dialogs.c:1263
+#: dialogs.c:1288
 msgid "(Test mode: keys do nothing else here.)"
 msgstr ""
 
-#: dialogs.c:1283
+#: dialogs.c:1308
 msgid "Keyboard Only"
 msgstr ""
 
-#: dialogs.c:1292
+#: dialogs.c:1317
 msgid "Gamepad %d"
 msgstr ""
 
-#: dialogs.c:1419
+#: dialogs.c:1444
 msgid "Start"
 msgstr ""
 
-#: dialogs.c:1419
+#: dialogs.c:1444
 msgid "Coin"
 msgstr ""
 
-#: dialogs.c:1424
+#: dialogs.c:1449
 msgid "Pad:A"
 msgstr ""
 
-#: dialogs.c:1424
+#: dialogs.c:1449
 msgid "Pad:B"
 msgstr ""
 
-#: dialogs.c:1424
+#: dialogs.c:1449
 msgid "Pad:X"
 msgstr ""
 
-#: dialogs.c:1424
+#: dialogs.c:1449
 msgid "Pad:Y"
 msgstr ""
 
-#: dialogs.c:1425
+#: dialogs.c:1450
 msgid "Pad:LB"
 msgstr ""
 
-#: dialogs.c:1425
+#: dialogs.c:1450
 msgid "Pad:RB"
 msgstr ""
 
-#: dialogs.c:1425
+#: dialogs.c:1450
 msgid "Pad:LT"
 msgstr ""
 
-#: dialogs.c:1425
+#: dialogs.c:1450
 msgid "Pad:RT"
 msgstr ""
 
-#: dialogs.c:1426
+#: dialogs.c:1451
 msgid "Pad:Back"
 msgstr ""
 
-#: dialogs.c:1426
+#: dialogs.c:1451
 msgid "Pad:Start"
 msgstr ""
 
-#: dialogs.c:1427
+#: dialogs.c:1452
 msgid "Pad:Up"
 msgstr ""
 
-#: dialogs.c:1427
+#: dialogs.c:1452
 msgid "Pad:Down"
 msgstr ""
 
-#: dialogs.c:1427
+#: dialogs.c:1452
 msgid "Pad:Left"
 msgstr ""
 
-#: dialogs.c:1427
+#: dialogs.c:1452
 msgid "Pad:Right"
 msgstr ""
 
-#: dialogs.c:1436
+#: dialogs.c:1461
 msgid "Num%d"
 msgstr ""
 
-#: dialogs.c:1437
+#: dialogs.c:1462
 msgid "Space"
 msgstr ""
 
-#: dialogs.c:1457
+#: dialogs.c:1482
 msgid "Pad:"
 msgstr ""
 
-#: dialogs.c:1457
+#: dialogs.c:1482
 msgid "Gamepad %s"
 msgstr ""
 
-#: dialogs.c:1458
+#: dialogs.c:1483
 msgid "Key %s"
 msgstr ""
 
-#: dialogs.c:1495
+#: dialogs.c:1520
 msgid "Pause %ss"
 msgstr ""
 
-#: dialogs.c:1501
+#: dialogs.c:1526
 msgid "%s(Hold %ss)"
 msgstr ""
 
-#: dialogs.c:1502
+#: dialogs.c:1527
 msgid "%s(Hold)"
 msgstr ""
 
-#: dialogs.c:1653
+#: dialogs.c:1678
 msgid "Click here, then press a key or pad button"
 msgstr ""
 
-#: dialogs.c:1653
+#: dialogs.c:1678
 msgid "Trigger"
 msgstr ""
 
-#: dialogs.c:1707
+#: dialogs.c:1732
 msgid "That key cannot be used - press another"
 msgstr ""
 
-#: dialogs.c:1718
+#: dialogs.c:1743
 msgid "That button cannot be used - press another"
 msgstr ""
 
-#: dialogs.c:1728
+#: dialogs.c:1753
 msgid "Row %d already uses that trigger. Choose another."
 msgstr ""
 
-#: dialogs.c:1763
+#: dialogs.c:1788
 msgid "Click a row in the list first."
 msgstr ""
 
-#: dialogs.c:1764
+#: dialogs.c:1789
 msgid "Click the Trigger button first and press the key or pad button to use."
 msgstr ""
 
-#: dialogs.c:1766
+#: dialogs.c:1791
 msgid "That button is already in this combo."
 msgstr ""
 
-#: dialogs.c:1767
+#: dialogs.c:1792
 msgid "This combo is full."
 msgstr ""
 
-#: dialogs.c:1777
+#: dialogs.c:1802
 msgid "The saved combos list is full. Remove an action or a combo to make room."
 msgstr ""
 
-#: dialogs.c:1798
+#: dialogs.c:1823
 msgid "Off (No Hold)"
 msgstr ""
 
-#: dialogs.c:1799
+#: dialogs.c:1824
 msgid "Until I Let Go"
 msgstr ""
 
-#: dialogs.c:1827
+#: dialogs.c:1852
 msgid "None"
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "1.  Click a row in the list (an empty one for a new combo)."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "2.  Click the Trigger button, then press the key or gamepad button that should set the combo off."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "3.  Click the game buttons the combo should press, one after the other. Each click adds a button to the row."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Hold: opens a menu that makes the button you just added Held. It stays down by itself after the trigger is pressed, for the time you choose, or until you press that button yourself."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Pause: opens a menu to wait before the next button starts."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Remove Last takes the last button off the row. Delete Combo empties the row."
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Example, for a charge move in a fighting game: Trigger = Gamepad Y, then click Left, Hold > 1 s, then click A. The row reads"
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Gamepad Y -> Left(Hold 1.0s)+A"
 msgstr ""
 
-#: dialogs.c:1858
+#: dialogs.c:1883
 msgid "Pressing Y holds Left for a second (the charge) and taps A a moment after it."
 msgstr ""
 
-#: dialogs.c:1867
+#: dialogs.c:1892
 msgid "Combos - How It Works"
 msgstr ""
 
-#: dialogs.c:1938
+#: dialogs.c:1963
 msgid "Gamepad / Keyboard"
 msgstr ""
 
-#: dialogs.c:1938
+#: dialogs.c:1963
 msgid "Light Gun (the mouse aims)"
 msgstr ""
 
-#: dialogs.c:1938
+#: dialogs.c:1963
 msgid "Mouse / Trackball"
 msgstr ""
 
-#: dialogs.c:1939
+#: dialogs.c:1964
 msgid "Light Gun (the right stick aims)"
 msgstr ""
 
-#: dialogs.c:1939
+#: dialogs.c:1964
 msgid "Mouse / Trackball (the right stick)"
 msgstr ""
 
-#: dialogs.c:1945
+#: dialogs.c:1970
 msgid "Player 2 Device:"
 msgstr ""
 
-#: dialogs.c:1945
+#: dialogs.c:1970
 msgid "Player 1 Device:"
 msgstr ""
 
-#: dialogs.c:1963
+#: dialogs.c:1988
 msgid "Hold"
 msgstr ""
 
-#: dialogs.c:1967
+#: dialogs.c:1992
 msgid "Remove Last"
 msgstr ""
 
-#: dialogs.c:1969
+#: dialogs.c:1994
 msgid "Delete Combo"
 msgstr ""
 
-#: dialogs.c:1971
+#: dialogs.c:1996
 msgid "How It Works"
 msgstr ""
 
-#: dialogs.c:1976
+#: dialogs.c:2001
 msgid "Actions"
 msgstr ""
 
-#: dialogs.c:2057
+#: dialogs.c:2082
 msgid "Profiles"
 msgstr ""
 
-#: dialogs.c:2430
+#: dialogs.c:2455
 msgid "This game uses the program's controls again"
 msgstr ""
 
-#: dialogs.c:2438
+#: dialogs.c:2463
 msgid "This game has its own controls now (change them in Input > Controls)"
 msgstr ""
 
-#: dialogs.c:2663
+#: dialogs.c:2690
 msgid "Profile \"%s\" loaded. Press OK to keep it."
 msgstr ""
 
-#: dialogs.c:2667
+#: dialogs.c:2694
 msgid "Could not read that profile."
 msgstr ""
 
-#: dialogs.c:2672
+#: dialogs.c:2699
 msgid "New profile saved."
 msgstr ""
 
-#: dialogs.c:2672
+#: dialogs.c:2699
 msgid "Could not save the profile."
 msgstr ""
 
-#: dialogs.c:2682
+#: dialogs.c:2709
 msgid "Rename \"%s\" to \"%s\" and save it?"
 msgstr ""
 
-#: dialogs.c:2683
+#: dialogs.c:2710
 msgid "Controls Profile"
 msgstr ""
 
-#: dialogs.c:2686
+#: dialogs.c:2713
 msgid "Could not rename the profile."
 msgstr ""
 
-#: dialogs.c:2688
+#: dialogs.c:2715
 msgid "Profile saved."
 msgstr ""
 
-#: dialogs.c:2694
+#: dialogs.c:2721
 msgid "Delete this profile?"
 msgstr ""
 
-#: dialogs.c:2697
+#: dialogs.c:2724
 msgid "Profile deleted."
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 1"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 2"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 3"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 4"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 5"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Player 6"
 msgstr ""
 
-#: dialogs.c:2753
+#: dialogs.c:2780
 msgid "Extras"
 msgstr ""
 
-#: dialogs.c:2787
+#: dialogs.c:2814
 msgid "Input Devices:"
 msgstr ""
 
-#: dialogs.c:2794
+#: dialogs.c:2821
 msgid "Segoe UI Symbol"
 msgstr ""
 
-#: dialogs.c:2795
+#: dialogs.c:2822
 msgid "!BB"
 msgstr ""
 
-#: dialogs.c:2814
+#: dialogs.c:2841
 msgid "Profile:"
 msgstr ""
 
-#: dialogs.c:2816
+#: dialogs.c:2843
 msgid "&Load"
 msgstr ""
 
-#: dialogs.c:2817
+#: dialogs.c:2844
 msgid "&New"
 msgstr ""
 
-#: dialogs.c:2818
+#: dialogs.c:2845
 msgid "&Save"
 msgstr ""
 
-#: dialogs.c:2819
+#: dialogs.c:2846
 msgid "&Delete"
 msgstr ""
 
-#: dialogs.c:2842
+#: dialogs.c:2869
 msgid "Deadzone:"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Off"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Neutral (Both Cancel)"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Last Input (4 Way)"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Last Input (8 Way)"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "First Input"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Up Over Down"
 msgstr ""
 
-#: dialogs.c:2847
+#: dialogs.c:2874
 msgid "Down Over Up"
 msgstr ""
 
-#: dialogs.c:2851
+#: dialogs.c:2878
 msgid "SOCD:"
 msgstr ""
 
-#: dialogs.c:2877
+#: dialogs.c:2904
 msgid "Turbo"
 msgstr ""
 
-#: dialogs.c:2882
+#: dialogs.c:2909
 msgid "Turbo Rate:"
 msgstr ""
 
-#: dialogs.c:2886
+#: dialogs.c:2913
 msgid "Slower"
 msgstr ""
 
-#: dialogs.c:2887
+#: dialogs.c:2914
 msgid "Slow"
 msgstr ""
 
-#: dialogs.c:2888
+#: dialogs.c:2915
 msgid "Medium"
 msgstr ""
 
-#: dialogs.c:2889
+#: dialogs.c:2916
 msgid "Fast"
 msgstr ""
 
-#: dialogs.c:2890
+#: dialogs.c:2917
 msgid "Faster"
 msgstr ""
 
-#: dialogs.c:2908
+#: dialogs.c:2935
 msgid "Layout:"
 msgstr ""
 
-#: dialogs.c:2911
+#: dialogs.c:2938
 msgid "Automatic (follows the game)"
 msgstr ""
 
-#: dialogs.c:2912
+#: dialogs.c:2939
 msgid "Standard"
 msgstr ""
 
-#: dialogs.c:2913
+#: dialogs.c:2940
 msgid "4 Buttons (Neo Geo)"
 msgstr ""
 
-#: dialogs.c:2914
+#: dialogs.c:2941
 msgid "6 Buttons (Capcom)"
 msgstr ""
 
-#: dialogs.c:2915
+#: dialogs.c:2942
 msgid "6 Buttons (Sega)"
 msgstr ""
 
-#: dialogs.c:2929
-msgid "Restore Defaults"
-msgstr ""
-
-#: dialogs.c:2931
-msgid "A&uto Assign..."
-msgstr ""
-
-#: dialogs.c:2932
-msgid "&Test Keys"
-msgstr ""
-
-#: dialogs.c:2933
-msgid "Gamepad &Hotkeys..."
-msgstr ""
-
-#: dialogs.c:2938
-msgid " Click it, then press the key or gamepad button you want. Shift+click, or right-click and Set Second Key (or Button), gives it a second key or button. Right-click to set or clear it. B1 to B8 have a Turbo tick beside them."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Joystick Up."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Joystick Down."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Joystick Left."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Joystick Right."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Button 1 (the game's first fire button)."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Button 2 (the second)."
-msgstr ""
-
-#: dialogs.c:2942
-msgid "Button 5."
-msgstr ""
-
 #: dialogs.c:2943
-msgid "Button 3."
-msgstr ""
-
-#: dialogs.c:2943
-msgid "Button 4."
-msgstr ""
-
-#: dialogs.c:2943
-msgid "Button 6."
-msgstr ""
-
-#: dialogs.c:2944
-msgid "The Start button."
-msgstr ""
-
-#: dialogs.c:2944
-msgid "The Select button (the coin)."
-msgstr ""
-
-#: dialogs.c:2944
-msgid "Button 7."
-msgstr ""
-
-#: dialogs.c:2944
-msgid "Button 8."
-msgstr ""
-
-#: dialogs.c:2948
-msgid "What a game does when Left and Right (or Up and Down) are held together, as in FinalBurn Neo: Off passes both, Neutral cancels both, Last Input lets the one pressed last win (4 or 8 way), First Input keeps the first, Up Over Down lets Up win (and Left/Right last input), Down Over Up the reverse. Mostly useful with a keyboard. One setting for all the players; the default is Last Input (8 Way)."
-msgstr ""
-
-#: dialogs.c:2949
-msgid "Switch between the six players and the Extras tab (combos)."
-msgstr ""
-
-#: dialogs.c:2950
-msgid "Which device controls this player: the keyboard only, a gamepad, or a joystick."
-msgstr ""
-
-#: dialogs.c:2951
-msgid "How far a thumbstick has to move off-center before it registers at all."
-msgstr ""
-
-#: dialogs.c:2952
-msgid "Refresh: look for gamepads and joysticks again. This also happens by itself a moment after a pad is plugged in or out while this window is open."
-msgstr ""
-
-#: dialogs.c:2953
-msgid "How fast a Turbo button fires while it is held (tick the Turbo box beside a fire button, B1 to B8). Slower presses it 7.5 times a second, Slow 10, Medium 15 (the default), Fast 22.5 and Faster 20: Faster holds the button for two frames and lets go for one, because a game that wants a button held for two frames sees nothing of a one-frame press."
-msgstr ""
-
-#: dialogs.c:2954
-msgid "This Tab puts the player (or the combos, on the Extras tab) that shows back to its defaults; All Tabs does it for every player and the combos. The Layout goes back to Automatic and SOCD to Last Input (8 Way). OK keeps the change."
-msgstr ""
-
-#: dialogs.c:2955
-msgid "Go through the pad buttons one after another, pressing a key or button for each."
-msgstr ""
-
-#: dialogs.c:2956
-msgid "Try your keys: while ticked, the keyboard no longer moves around or presses buttons in this window, so you can press Enter, Tab, Esc and the arrows and see the pad spots light."
+msgid "5 Buttons (Atomiswave)"
 msgstr ""
 
 #: dialogs.c:2957
-msgid "Choose which gamepad button runs each shortcut: fast forward, rewind, save and load state, previous and next slot."
-msgstr ""
-
-#: dialogs.c:2958
-msgid "Which picture of the pad is shown (a running game with fewer buttons dims the ones it does not use): Automatic follows the running game, and is the standard picture when no game runs (four buttons for a Neo Geo game, six for a Capcom board, A B C X Y Z for a Mega Drive), or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom) or 6 Buttons (Sega). The colors and the names on the buttons of the picture change."
+msgid "Restore Defaults"
 msgstr ""
 
 #: dialogs.c:2959
-msgid "A saved set of controls: both players' keys and buttons, deadzones, turbo buttons and rate, and the combos. Pick a saved profile from the list, or type a name for a new one. Restore Defaults puts the program's own controls back."
+msgid "A&uto Assign..."
 msgstr ""
 
 #: dialogs.c:2960
-msgid "Load the profile named in the box into this window (OK keeps it). Grayed when no profile is saved."
+msgid "&Test Keys"
 msgstr ""
 
 #: dialogs.c:2961
-msgid "Make a new profile from this window's controls, under the name typed in the box."
-msgstr ""
-
-#: dialogs.c:2962
-msgid "Save this window's controls into the loaded profile. If you typed another name in the box, it renames the loaded profile to it (it asks)."
-msgstr ""
-
-#: dialogs.c:2963
-msgid "Delete the profile named in the box (it asks first)."
-msgstr ""
-
-#: dialogs.c:2964
-msgid "A short explanation of how to make a combo, with an example."
-msgstr ""
-
-#: dialogs.c:2965
-msgid "Trigger:"
-msgstr ""
-
-#: dialogs.c:2965
-msgid "The key or gamepad button that sets the combo off. Click here, then press it (Esc or a right click cancels). A letter or digit, F1-F12, Num0-Num9, Space, an arrow key or an XInput pad button can be used."
+msgid "Gamepad &Hotkeys..."
 msgstr ""
 
 #: dialogs.c:2966
-msgid "Hold:"
-msgstr ""
-
-#: dialogs.c:2966
-msgid "Click it after an action button to make that action Held: it stays down by itself once the trigger has been pressed, for the time you choose in the menu (or until you press that button yourself). Shown as Down(Hold 1.0s)."
-msgstr ""
-
-#: dialogs.c:2967
-msgid "Pause:"
-msgstr ""
-
-#: dialogs.c:2967
-msgid "Click it between two action buttons to wait before the next action starts, for the time you choose in the menu. Shown as Pause 0.5s. Without one, the action after a Held one starts 70 ms later (Down, then A)."
-msgstr ""
-
-#: dialogs.c:2968
-msgid "Take the last action (and the pause before it) off the end of the combo."
-msgstr ""
-
-#: dialogs.c:2969
-msgid "Delete the combo selected in the list (the row being worked on)."
+msgid " Click it, then press the key or gamepad button you want. Shift+click, or right-click and Set Second Key (or Button), gives it a second key or button. Right-click to set or clear it. B1 to B8 have a Turbo tick beside them."
 msgstr ""
 
 #: dialogs.c:2970
-msgid "Saved Combos:"
+msgid "Joystick Up."
 msgstr ""
 
 #: dialogs.c:2970
-msgid "The combos set up so far: the row number, the trigger and the actions. Pick one to add to it or to change it."
+msgid "Joystick Down."
+msgstr ""
+
+#: dialogs.c:2970
+msgid "Joystick Left."
+msgstr ""
+
+#: dialogs.c:2970
+msgid "Joystick Right."
+msgstr ""
+
+#: dialogs.c:2970
+msgid "Button 1 (the game's first fire button)."
+msgstr ""
+
+#: dialogs.c:2970
+msgid "Button 2 (the second)."
+msgstr ""
+
+#: dialogs.c:2970
+msgid "Button 5."
 msgstr ""
 
 #: dialogs.c:2971
-msgid "Save the controls of both players."
+msgid "Button 3."
+msgstr ""
+
+#: dialogs.c:2971
+msgid "Button 4."
+msgstr ""
+
+#: dialogs.c:2971
+msgid "Button 6."
 msgstr ""
 
 #: dialogs.c:2972
-msgid "Close without saving."
+msgid "The Start button."
+msgstr ""
+
+#: dialogs.c:2972
+msgid "The Select button (the coin)."
+msgstr ""
+
+#: dialogs.c:2972
+msgid "Button 7."
+msgstr ""
+
+#: dialogs.c:2972
+msgid "Button 8."
+msgstr ""
+
+#: dialogs.c:2976
+msgid "What a game does when Left and Right (or Up and Down) are held together, as in FinalBurn Neo: Off passes both, Neutral cancels both, Last Input lets the one pressed last win (4 or 8 way), First Input keeps the first, Up Over Down lets Up win (and Left/Right last input), Down Over Up the reverse. Mostly useful with a keyboard. One setting for all the players; the default is Last Input (8 Way)."
+msgstr ""
+
+#: dialogs.c:2977
+msgid "Switch between the six players and the Extras tab (combos)."
+msgstr ""
+
+#: dialogs.c:2978
+msgid "Which device controls this player: the keyboard only, a gamepad, or a joystick."
+msgstr ""
+
+#: dialogs.c:2979
+msgid "How far a thumbstick has to move off-center before it registers at all."
+msgstr ""
+
+#: dialogs.c:2980
+msgid "Refresh: look for gamepads and joysticks again. This also happens by itself a moment after a pad is plugged in or out while this window is open."
+msgstr ""
+
+#: dialogs.c:2981
+msgid "How fast a Turbo button fires while it is held (tick the Turbo box beside a fire button, B1 to B8). Slower presses it 7.5 times a second, Slow 10, Medium 15 (the default), Fast 22.5 and Faster 20: Faster holds the button for two frames and lets go for one, because a game that wants a button held for two frames sees nothing of a one-frame press."
+msgstr ""
+
+#: dialogs.c:2982
+msgid "This Tab puts the player (or the combos, on the Extras tab) that shows back to its defaults; All Tabs does it for every player and the combos. The Layout goes back to Automatic and SOCD to Last Input (8 Way). OK keeps the change."
+msgstr ""
+
+#: dialogs.c:2983
+msgid "Go through the pad buttons one after another, pressing a key or button for each."
+msgstr ""
+
+#: dialogs.c:2984
+msgid "Try your keys: while ticked, the keyboard no longer moves around or presses buttons in this window, so you can press Enter, Tab, Esc and the arrows and see the pad spots light."
+msgstr ""
+
+#: dialogs.c:2985
+msgid "Choose which gamepad button runs each shortcut: fast forward, rewind, save and load state, previous and next slot."
+msgstr ""
+
+#: dialogs.c:2986
+msgid "Which picture of the pad is shown (a running game with fewer buttons dims the ones it does not use): Automatic follows the running game, and is the standard picture when no game runs (four buttons for a Neo Geo game, six for a Capcom board, A B C X Y Z for a Mega Drive, five A B C D E for an Atomiswave game), or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom), 6 Buttons (Sega) or 5 Buttons (Atomiswave). The colors and the names on the buttons of the picture change."
+msgstr ""
+
+#: dialogs.c:2987
+msgid "A saved set of controls: both players' keys and buttons, deadzones, turbo buttons and rate, and the combos. Pick a saved profile from the list, or type a name for a new one. Restore Defaults puts the program's own controls back."
+msgstr ""
+
+#: dialogs.c:2988
+msgid "Load the profile named in the box into this window (OK keeps it). Grayed when no profile is saved."
+msgstr ""
+
+#: dialogs.c:2989
+msgid "Make a new profile from this window's controls, under the name typed in the box."
+msgstr ""
+
+#: dialogs.c:2990
+msgid "Save this window's controls into the loaded profile. If you typed another name in the box, it renames the loaded profile to it (it asks)."
+msgstr ""
+
+#: dialogs.c:2991
+msgid "Delete the profile named in the box (it asks first)."
 msgstr ""
 
 #: dialogs.c:2992
-msgid "Turbo for button %s: while it is held, the button fires on and off repeatedly (Turbo Rate sets how fast)."
+msgid "A short explanation of how to make a combo, with an example."
+msgstr ""
+
+#: dialogs.c:2993
+msgid "Trigger:"
+msgstr ""
+
+#: dialogs.c:2993
+msgid "The key or gamepad button that sets the combo off. Click here, then press it (Esc or a right click cancels). A letter or digit, F1-F12, Num0-Num9, Space, an arrow key or an XInput pad button can be used."
 msgstr ""
 
 #: dialogs.c:2994
+msgid "Hold:"
+msgstr ""
+
+#: dialogs.c:2994
+msgid "Click it after an action button to make that action Held: it stays down by itself once the trigger has been pressed, for the time you choose in the menu (or until you press that button yourself). Shown as Down(Hold 1.0s)."
+msgstr ""
+
+#: dialogs.c:2995
+msgid "Pause:"
+msgstr ""
+
+#: dialogs.c:2995
+msgid "Click it between two action buttons to wait before the next action starts, for the time you choose in the menu. Shown as Pause 0.5s. Without one, the action after a Held one starts 70 ms later (Down, then A)."
+msgstr ""
+
+#: dialogs.c:2996
+msgid "Take the last action (and the pause before it) off the end of the combo."
+msgstr ""
+
+#: dialogs.c:2997
+msgid "Delete the combo selected in the list (the row being worked on)."
+msgstr ""
+
+#: dialogs.c:2998
+msgid "Saved Combos:"
+msgstr ""
+
+#: dialogs.c:2998
+msgid "The combos set up so far: the row number, the trigger and the actions. Pick one to add to it or to change it."
+msgstr ""
+
+#: dialogs.c:2999
+msgid "Save the controls of both players."
+msgstr ""
+
+#: dialogs.c:3000
+msgid "Close without saving."
+msgstr ""
+
+#: dialogs.c:3020
+msgid "Turbo for button %s: while it is held, the button fires on and off repeatedly (Turbo Rate sets how fast)."
+msgstr ""
+
+#: dialogs.c:3022
 msgid "Turbo:"
 msgstr ""
 
-#: dialogs.c:3002
+#: dialogs.c:3030
 msgid "%s: adds it to the combo on the trigger above (the combo is made on the first click). Then Hold and Pause shape how it is pressed."
 msgstr ""
 
-#: dialogs.c:3004
+#: dialogs.c:3032
 msgid "Action:"
 msgstr ""
 
-#: dialogs.c:3299
+#: dialogs.c:3327
 msgid "Set Key"
 msgstr ""
 
-#: dialogs.c:3299
+#: dialogs.c:3327
 msgid "Set Button"
 msgstr ""
 
-#: dialogs.c:3300
+#: dialogs.c:3328
 msgid "Set Second Key"
 msgstr ""
 
-#: dialogs.c:3300
+#: dialogs.c:3328
 msgid "Set Second Button"
 msgstr ""
 
-#: dialogs.c:3338
+#: dialogs.c:3366
 msgid "Not during a netplay session (the PCs would be out of step)"
 msgstr ""
 
-#: dialogs.c:3478
+#: dialogs.c:3506
 msgid "This Tab"
 msgstr ""
 
-#: dialogs.c:3479
+#: dialogs.c:3507
 msgid "All Tabs"
 msgstr ""
 
-#: dialogs.c:3488
+#: dialogs.c:3516
 msgid "Put the Extras tab back to its defaults: remove all combos?"
 msgstr ""
 
-#: dialogs.c:3489
+#: dialogs.c:3517
 msgid "Put the keys, buttons, deadzone, SOCD, turbo ticks, turbo rate and layout of Player %d back to their defaults?"
 msgstr ""
 
-#: dialogs.c:3490
+#: dialogs.c:3518
 msgid "Put the keys, buttons, deadzone, SOCD, turbo ticks, turbo rate and layout of every player, and the combos, back to their defaults?"
 msgstr ""
 
-#: dialogs.c:3514
+#: dialogs.c:3542
 msgid "Combos removed."
 msgstr ""
 
-#: dialogs.c:3514
+#: dialogs.c:3542
 msgid "Controls set to their defaults. Press OK to keep them."
 msgstr ""
 
-#: dialogs.c:3616
+#: dialogs.c:3644
 msgid "Controls saved"
 msgstr ""
 
-#: dialogs.c:3714
+#: dialogs.c:3742
 msgid "Button"
 msgstr ""
 
-#: dialogs.c:3730
+#: dialogs.c:3758
 msgid "Master Volume"
 msgstr ""
 
-#: dialogs.c:3730
+#: dialogs.c:3758
 msgid "Overall loudness of the sound."
 msgstr ""
 
-#: dialogs.c:3731
+#: dialogs.c:3759
 msgid "Buffered Frames"
 msgstr ""
 
-#: dialogs.c:3731
+#: dialogs.c:3759
 msgid "How many frames of sound are buffered. Fewer means less delay, but more chance of crackle on a slow PC."
 msgstr ""
 
-#: dialogs.c:3732
+#: dialogs.c:3760
 msgid "Put the volume and the buffer back to their defaults."
 msgstr ""
 
-#: dialogs.c:3733
+#: dialogs.c:3761
 msgid "Save these settings."
 msgstr ""
 
-#: dialogs.c:3894
+#: dialogs.c:3922
 msgid "Brightness"
 msgstr ""
 
-#: dialogs.c:3894
+#: dialogs.c:3922
 msgid "Makes the whole picture lighter (to the right) or darker (to the left)."
 msgstr ""
 
-#: dialogs.c:3895
+#: dialogs.c:3923
 msgid "Contrast"
 msgstr ""
 
-#: dialogs.c:3895
+#: dialogs.c:3923
 msgid "How strongly light and dark parts of the picture differ."
 msgstr ""
 
-#: dialogs.c:3896
+#: dialogs.c:3924
 msgid "Saturation"
 msgstr ""
 
-#: dialogs.c:3896
+#: dialogs.c:3924
 msgid "How vivid the colors are; 0% is black and white."
 msgstr ""
 
-#: dialogs.c:3897
+#: dialogs.c:3925
 msgid "Gamma"
 msgstr ""
 
-#: dialogs.c:3897
+#: dialogs.c:3925
 msgid "Lightens (above 1) or darkens (below 1) the mid-tones."
 msgstr ""
 
-#: dialogs.c:3898
+#: dialogs.c:3926
 msgid "Hue"
 msgstr ""
 
-#: dialogs.c:3898
+#: dialogs.c:3926
 msgid "Turns all the colors around the color wheel."
 msgstr ""
 
-#: dialogs.c:3899
+#: dialogs.c:3927
 msgid "Put Brightness, Contrast, Saturation, Gamma and Hue back to normal."
 msgstr ""
 
-#: dialogs.c:3900
+#: dialogs.c:3928
 msgid "Keep these settings."
 msgstr ""
 
-#: dialogs.c:3901
+#: dialogs.c:3929
 msgid "Close and put the old values back."
 msgstr ""
 
-#: dialogs.c:3993
+#: dialogs.c:4021
 msgid "Audio settings saved"
 msgstr ""
 
-#: dialogs.c:4012
+#: dialogs.c:4040
 msgid "Every keyboard shortcut. Change them in Input > Hotkeys."
 msgstr ""
 
-#: dialogs.c:4013
+#: dialogs.c:4041
 msgid "Close this window."
 msgstr ""
 
-#: dialogs.c:4029
+#: dialogs.c:4057
 msgid "Shortcut"
 msgstr ""
 
-#: dialogs.c:4058
+#: dialogs.c:4086
 msgid "Change any of these under Input > Hotkeys. Player 1 keyboard defaults: W A S D for the directions, the numeric keypad for the fire buttons (4 5 6 over 1 2 3; the Neo Geo picture uses 1 2 4 5 for A B C D), Enter = Start, Right Shift = Coin (Input > Controls). A connected gamepad works without setup."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "Every menu, the Settings, Controls, Volume and Latency, Game Options, Service Keys, Netplay, Cheat Search, Game Audit and Data Folders windows, and the command line, in one place. Keyboard shortcuts are in brackets (the default keys; Input > Hotkeys changes them). Hover over an option or a button in any window for a short description."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "FILE"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Open Game... (Ctrl+O):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Pick a game set to play: the zip FinalBurn Neo uses (goldnaxe.zip), or a 7z or a disc image the core can open. Leave the sets zipped: the core opens the zip itself. A clone set needs its parent's zip in the same folder, and a BIOS set (neogeo.zip and the like) goes in the System folder or beside the game."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game Folder... (Ctrl+R):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Shows the game list of your game folders. Double-click a game to play it; right-click for more choices (play with a saved state, cover image, edit cheats, clear the recently played list). The Refresh button on the toolbar reads every file again instead of using the saved game list."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Recent Files:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Your last games. If a game's file is gone, the program says so and asks whether to remove it from this list (and from Recently Played)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game Information...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The game's name, genre, whether it is a favorite, file size and location, the CRC32 of the file, the frame rate, the sound rate and picture size the core reports, what the game calls Player 1's buttons (A, B, C, X, Y, Z, Start, Select) and how many players it has. Right-click a row to copy its value."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Open FinalBurn Neo EX Folder:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Opens the program folder: the settings file, saves, states, screenshots, recordings, covers, Profiles and the System folder (the BIOS sets, the core's own data in System\\fbneo and the per-game option files in System\\fbneo\\DIPs). Settings > General > Data Folders changes where each one is."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Exit:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Quits."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "EMULATION"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Pause (F2 / Pause), Stop (F3):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Freeze the game, or end it."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Pause Menu (Ctrl+P, or a gamepad button chosen under Controls > Gamepad Hotkeys):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   While a game runs: pauses it and shows a small menu in the middle of the picture: Resume, Save State, Load State (the current slot), Save Screenshot, Sound Off / On, Fullscreen / Leave Fullscreen, Reset and Quit. Move with the arrow keys or the D-pad up and down, choose with Enter or the pad's A button, and leave with Esc or B (the game goes back to how it was before: paused or running). Not available in netplay. The key can be changed in Input > Hotkeys."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Reset (F4):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Reset is the board's reset. A DIP switch changed in Game Options is usually read when the game starts, so use Reset after changing one."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
+msgid "  Clean Reset:"
+msgstr ""
+
+#: dialogs.c:4122
+msgid "   For Atomiswave games only (grayed for the others and in netplay). Reset keeps the credits of such a game, because the Flycast core keeps what the game saves in a file (Saves\\reicast\\<set>.nvmem) and reads it back when the game restarts. This item asks first, then starts the game again with that file deleted: the credits, the game's own settings and its high scores start again."
+msgstr ""
+
+#: dialogs.c:4122
 msgid "  Load State:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Load State from Selected Slot (F8) restores the exact moment saved in the selected slot. Load State from Slot (keys 0-9) loads any of the slots 0-9 directly. Load State from File... loads a state file. Load Backup State loads one of the three rolling backups (Settings > Emulation > Backup State). Undo Load State (Ctrl+F8) puts the game back as it was before the last load."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Save State:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Save State to Selected Slot (F5) saves the exact moment into the selected slot. Save State to Slot (Shift+0 - Shift+9) saves into any slot. Save State to File... saves to a file you choose. Undo Save State (Ctrl+F5) puts the slot back as it was."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Select State Slot:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Choose slot 0-9 for F5 / F8 (F6 / F7 = previous / next). Each entry shows when the slot was last saved."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Manage States...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Thumbnails of all ten slots: left-click loads one, right-click saves to it, saves it to a file or deletes it."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Fast Forward (Tab), Rewind (Backspace):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Fast Forward runs the game faster while the key is held (how fast: Fast Forward Speed in Settings > Emulation, 2x to 16x, 4x by default). Rewind runs it backwards through the last stretch of play (Settings > Emulation > Enable Rewind; it needs memory for a whole state of the game at every frame, so heavy boards need a large Rewind History Size)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game Speed:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Slower, Normal and Faster change how fast the game runs (not in netplay)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Run-Ahead (Settings > Emulation > Input Lag):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Cuts the delay between pressing a button and seeing the result: the game runs one or two frames ahead with your input and is then put back. It needs a fast PC, is off in a netplay game, and is skipped for a game whose state cannot be saved. Turn it off if a game stutters or the sound crackles."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Auto Resume:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Saves the game when you close it and offers to carry on from there the next time."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Pause When Inactive:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Pauses while another window has focus."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "VIEW"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  View Mode, Style, Theme, Toolbars:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   How the game list and the windows look: list or grid of covers, the Classic or Modern style, the colors, and which bars (toolbar, search bar, filter bar, status bar) are shown."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game List:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   List Spacing, the columns (Favorite, Name, Hardware, Manufacturer, Genre, Region, File Size, File Type, Year), Show Favorites Only, Show Recently Played, Clean Game Names, Show Grid Lines, Group by Hardware and Show Letter Strip."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Hide Incomplete Sets leaves out the sets that are missing files. Group Clones Under Parent lists each parent set with its clones right under it."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The filter bar narrows the list by hardware, manufacturer, genre and region. Each drop-down lists only what the games in your folders have (a game that is only in the recently played list is not counted). Reset brings back the whole list."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  The game list:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The program knows the names FinalBurn Neo gives its sets: the list shows the full title, the hardware (System 16B, CPS1, Neo Geo MVS ...), the manufacturer and the year. A set that is missing files shows as \"[incomplete: N missing]\" (when Clean Game Names is off): every file the set needs (by its CRC-32) must be in its own zip or in the zips of its parent and BIOS sets. A zip the program does not know is listed by its file name as Unknown."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Always on Top, Reset Window Size:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Keep the window above the others, or put it back to the size Video > Window Size asks for."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "VIDEO"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Window Size, Fullscreen (Alt+Enter):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   1x to 10x the game's own picture, or fullscreen. Settings > Video has Fullscreen Mode (Borderless Window, or Exclusive Fullscreen that switches the screen to the Fullscreen Resolution), Fullscreen Monitor (which monitor the game goes fullscreen on) and Fullscreen Resolution."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Render Filter, Scaling Filter, Shaders:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Pixel-art scalers and CRT looks, how the picture is resized (Nearest to Bicubic), and librashader shader presets (64-bit only). Video > Shaders > Preset Browser lists the presets of the Shaders folder (every folder below it) in one window: type in the Search box to narrow the list (every word has to be in the name), and the preset you pick is used on the running game at once and kept (it is marked \"(in use)\" in the list); OK closes the window, Cancel puts back the preset that was in use when it opened. None switches shaders off, Parameters opens the preset's own settings (a list with a Search box and a slider; OK keeps the changes, Cancel puts the settings back) and Open Folder opens the Shaders folder."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Visual Effects:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Dither Smoothing, Integer Scaling, Flicker Blending, Brighten and Color Correction (the look of an arcade monitor: richer colors and a steeper tone curve)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Picture Adjustments and Scanlines:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Brightness, Contrast, Saturation, Gamma and Hue; dark lines between rows (25% to 100%)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Aspect Ratio, Rotation:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Core Provided is the shape the core asks for (4:3 for most games, 3:4 for vertical ones); also 1:1 (Square Pixels), 4:3 (Standard) and 16:9 (Widescreen). Rotation turns the picture by a quarter, half or three quarters of a turn."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Frameskip, Renderer, VSync, Variable Refresh Rate, Start Game in Fullscreen:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Speed and smoothness: skipping frames on a slow PC, GDI / Direct3D 9 / Direct3D 11 / Direct3D 12, waiting for the screen's refresh."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Adapter:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Which graphics card the Direct3D 9, 11 and 12 renderers use (Settings > Video). Auto lets Windows pick; the other choices are the cards Windows lists, without the software adapter. Changing it makes the renderer again. If the saved card is gone, Auto is used."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Settings > Video:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The same settings and more: Force 60 Hz Refresh Rate (the game runs at 60 Hz whatever its own rate is, which suits a 60 Hz screen but makes a game a little fast or slow) and Use 32-Bit Color Depth When Available (some games need it to look right). Both apply when the game starts."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "AUDIO"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Mute (Ctrl+M):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Silences all sound; choose it again to hear it."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Tone and Effects:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   LowPass Filter (FinalBurn Neo's own: it takes off the highs), Mono Output, Stereo Width, Bass Boost, Overdrive and Even Out Loudness."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Settings > Audio:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The same settings, plus Sample Rate (the game must be started again for it to apply) and Sample Interpolation and FM Interpolation (how the sound chips are smoothed to the output rate; the higher settings sound better and use more CPU)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Volume and Latency...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Master volume, how many frames of sound are buffered, and a live level meter (see the Volume and Latency window below). The game's own sound settings are in Tools > Game Options."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "INPUT"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Controls...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Keys and gamepad buttons for up to six players (see the Controls window below). Coin is Select and Start is Start; B1 to B8 are FinalBurn Neo's own fire buttons 1 to 8. The picture in the window shows them as the board has them: Standard has B4 B5 B6 B8 over B1 B2 B3 B7, Neo Geo has AB CD ABC BCD over A B C D, Capcom has LP MP HP 3P over LK MK HK 3K and Sega has X Y Z over A B C (B7 and B8 are L and R). The window shows the names the running game gives the buttons."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Hotkeys...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Change the keyboard shortcuts: double-click an action (or select it and press F2) and press the key you want, alone or with Ctrl, Shift or Alt; right-click an action for Restore Default, Clear and Clear All. A key can only be on one action (a clash asks first). Restore Defaults brings every original key back; OK keeps the changes and Cancel closes without them. The Disable Hotkeys box above the list switches every keyboard shortcut off (they stay in the list and work again when the box is cleared; the gamepad hotkeys are not affected)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Player Devices (Controls window, Extras tab): Player 1:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Gamepad / Keyboard, Light Gun (the mouse aims and shoots) or Mouse / Trackball (the pointer's movement is the ball). The choice is kept with the game in System\\fbneo\\DIPs\\<set>.cfg. FinalBurn Neo maps the aim of a gun game only when the port is a light gun. Settings > Input > Light Gun for Gun Games (off by default) makes Player 1 a light gun for a game the core describes as a light gun game, for that run only; a device chosen here is always kept."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Player Devices, Player 2:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The same choice for Player 2. There is only one mouse pointer, so the second gun or mouse is steered with the right stick of Player 2's gamepad: as a light gun the stick moves the aim over the picture (it stays where you leave it), B shoots, A and Y are the other buttons, and holding L aims off the picture so that a shot reloads (a crosshair is drawn into the picture in the shape, color and size chosen in Settings > Input); as a mouse / trackball the stick is the ball and B and A are its buttons. Kept with the game in System\\fbneo\\DIPs\\<set>.cfg. Not in netplay (there, the mouse of each PC is its first player's gun or mouse)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Two Mice (One for Each Player) (Settings > Input > Mouse):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Gives Player 1 and Player 2 a mouse each (both set to Light Gun or Mouse / Trackball under Player Devices). Switch it on, then move the mouse for Player 1 and then the one for Player 2: the program takes the first two mice that move, and a third is ignored. A gun's aim is the movement of its own mouse (the pointer is hidden over the picture; each gun has a crosshair drawn in the picture); a shot with the aim pushed to the edge of the picture is a shot off the screen (a reload). A mouse / trackball takes the movement and the buttons as they are. It starts off each time the program starts, and is not used in netplay. Settings > Input > Confine Mouse keeps the pointer in the picture."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Left Stick is Analog (Settings > Input):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The sticks and triggers of a gamepad go to the game as analog values (steering, flight sticks, pedals). The core still turns the left stick into directions for games that only have a joystick. Off: the left stick is a joystick (Stick Directions in Settings applies)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  4-Way Stick (No Diagonals) (Settings > Input):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   For games made for a 4-way stick (many maze and puzzle games). The joystick and the left stick never give a diagonal: if two directions at right angles are held, the one held first stays until it is let go, and opposite directions cancel. It applies to every player and every game until you switch it off, and the left stick is then a D-pad, not an analog stick."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Service Keys...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Keys for the service and test buttons some boards ask for (the core puts them on Player 1's R3, L3, L2 and R2); the window names what the running game calls each. The game's own test menu is opened by holding Start of Player 1 for a second (Settings > Input > Test Menu Buttons, or Game Options > Diagnostic Input for one game, changes it)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Per-Game Controls:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Gives the running game controls of its own, kept in Profiles\\<game name>.cfg (the full name of the game, such as Metal Slug - Super Vehicle-001.cfg; the same name is shared by sets that differ only in a tag in brackets). Changes made while it runs go back into the file when the game closes. Switch it off to delete the file and use the program's own controls again."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Enable Background Input:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Keep reading keys and pads while another window has focus."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Rumble (Settings > Input):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   When a game rumbles, an Xbox-style gamepad vibrates (XInput pads only). Most games do not rumble."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  SOCD (Controls window):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   What happens when two opposite directions are held at once: Off passes both, Neutral cancels both, Last Input lets the one pressed last win (4 or 8 way), First Input keeps the first, Up Over Down and Down Over Up let one direction always win. It is FinalBurn Neo's own setting, one for all players; the default is Last Input (8 Way). A netplay game always uses the default."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "TOOLS"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Cheats... (Ctrl+C):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The cheats FinalBurn Neo has for the running game, each with its values (Off, On, or several levels). Pick a row and change its value in the box under the list: the core is told at once. The cheats come from the game's cheat file, <set>.ini in System\\fbneo\\cheats in the System folder (take the files from the cheat pack of FinalBurn Neo, github.com/finalburnneo/FBNeo-cheats; right-click > Edit Cheats opens the same window without starting the game); a game without such a file shows an empty list. The core switches them off while a game starts or resets (a cheat can keep a game from booting) and the program puts your choices back a few seconds later. Your choices are kept with the game in System\\fbneo\\DIPs\\<set>.cfg. Not in netplay. FinalBurn Neo has no raw code entry (Game Genie, Action Replay): only its own cheat files. Save Cheats for Next Start (bottom of the Cheats window) keeps the cheats you chose and switches them on again when the game starts; clear it to start every time with all cheats off."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Cheat Search...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Finds where the running game keeps a value (lives, energy, credits), and freezes or changes it, or saves it as a cheat (see the Cheat Search window below)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game Options...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Every option the core offers for the running game: its DIP switches first (difficulty, lives, coinage, region ...), then its other settings. Pick a row and change its value in the box under the list; the core is told at once. The Show drop-down narrows the list to one group of options. Each game keeps its values in System\\fbneo\\DIPs\\<set>.cfg and they come back when it starts. Restore Defaults puts the game's options back to their defaults. OK keeps what you changed; Cancel (also Esc and the X) puts every option back as it was when the window opened."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Game Audit...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Checks every set of the game list: complete, incomplete (with the files that are missing, by name) or not recognized (see the Game Audit window below)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Netplay..., Stop Netplay:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Play a game with a friend over a network (see the Netplay window below)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Record:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Record Animated GIF, Video + Audio (MP4), Audio Only (WAV), Stop Recording, and Record Input... / Play Input Recording... / Stop Input Recording (the game's start and every frame of the buttons)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Save Screenshot (F12):"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   Saves the picture as it is on screen, with Settings > Video > Screenshot Output deciding what it contains."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "OPTIONS"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Settings...:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The options of the menus, and some more, on six tabs: General, Video, Audio, Input, Emulation and OSD. Hover over an option for a description. Settings > General > Data Folders opens the Data Folders window."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Language:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The language of the menus and windows (Languages folder)."
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "HELP"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "  Keyboard Shortcuts (F1), User Guide, About:"
 msgstr ""
 
-#: dialogs.c:4094
+#: dialogs.c:4122
 msgid "   The list of shortcuts, this guide, and the program's version and credits."
 msgstr ""
 
-#: dialogs.c:4094
-msgid "  Check for Core Update...:"
+#: dialogs.c:4122
+msgid "  Check for Core Updates...:"
 msgstr ""
 
-#: dialogs.c:4094
-msgid "   Looks on the libretro build server for a newer FinalBurn Neo core than the one in the Plugins folder (the item is grayed while a game runs: the core is in use then). If there is one it asks first, downloads it, checks that it is a core for this program and puts it in the Plugins folder; the old core is kept as fbneo_libretro-64.dll.bak (-32 in the 32-bit program), so you can put it back by renaming. When it is done it asks whether to restart the program. Nothing is replaced without your Yes, and a core update can change how games behave, so keep the .bak if you want to go back."
+#: dialogs.c:4122
+msgid "   Looks on the libretro build server for a newer FinalBurn Neo core than the one in the Plugins folder and for a newer Flycast core (the one of the Atomiswave games; it is offered for download too when the Plugins folder has none yet), and shows both in one dialog (the item is grayed while a game runs: the core is in use then). If a core is newer it asks once, downloads the newer ones, checks that it is a core for this program and puts it in the Plugins folder; the old core is kept as fbneo_libretro-64.dll.bak (-32 in the 32-bit program), so you can put it back by renaming. When it is done it asks whether to restart the program. Nothing is replaced without your Yes, and a core update can change how games behave, so keep the .bak if you want to go back."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "BIOS AND SET FILES"
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "Game sets stay zipped. FinalBurn Neo opens the zip itself and looks for what else it needs by name."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "Where:"
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "- The game's zip:\tin a folder of the game list."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "- A parent set:\tthe zip of a clone's parent, in the same folder as the clone."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "- A BIOS set:\tneogeo.zip, pgm.zip, decocass.zip and the like: in the System folder (File > Open FinalBurn Neo EX Folder, then System) or beside the game. The core's own data (hiscore.dat, cheats, IPS patches, samples, the per-game option files) is in System\\fbneo."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "- High scores, NVRAM:\tthe core writes the NVRAM and EEPROM files in the Saves folder. High scores also need FinalBurn Neo's hiscore.dat in System\\fbneo (Settings > Emulation > Save High Scores)."
 msgstr ""
 
-#: dialogs.c:4279
+#: dialogs.c:4309
 msgid "The list marks a set that is missing files as \"[incomplete: N missing]\" (when Clean Game Names is off; Game Audit always lists them). The check is by each file's CRC-32 against FinalBurn Neo's arcade list, so a set from another version of FinalBurn Neo counts as missing files too. A set that FinalBurn Neo cannot start shows its own error screen with what is wrong."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
+msgid "ATOMISWAVE GAMES"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  What They Are:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   The sets of the Sammy Atomiswave board: Metal Slug 6, The King of Fighters XI and NeoWave, Samurai Shodown VI, NeoGeo Battle Coliseum, The Rumble Fish 1 and 2, Guilty Gear Isuka and the others. FinalBurn Neo does not emulate that board, so the Flycast core runs them. They are in the game list under the hardware Sammy Atomiswave."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  What You Need:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   Plugins\\flycast_libretro-64.dll (flycast_libretro-32.dll for the 32-bit program), the BIOS set awbios.zip (zipped) in the System folder, the game's zip named as MAME names it (mslug6.zip), and Direct3D 11 as the renderer (Settings > Video). Flycast draws with the graphics card, so with another renderer the game does not start and a box says so."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  What Works:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   Render filters, shaders, scanlines, screenshots, recordings, save states, Rewind, Cheat Search and the cheats. The left stick works as the D-pad. Rewind keeps a state about four times a second, so letting go of it can take a moment while the game runs on to the picture that was shown. Run-Ahead is off. Netplay is allowed but has not been tried: both PCs need the same game, core, program and Game Options; the state of the game (37 MB) is compared between them about every two seconds."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Controls:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   The board has five buttons, A B C D E. The core names four (A, B, X, Y); the fifth, E (the special attack of KOF XI), is the R button of the pad, which it does not name. The Controls window shows its own 5 Buttons (Atomiswave) picture, A C E over B D (E is Numpad 3 and the Right Bumper by default). Free play is on at first (Flycast's own setting), so no coin is needed."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Service and Test Menu:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   It works only when Flycast's own Allow Service Buttons setting is on in Game Options (the service and test buttons are L3 and R3 of the pad). The program does not set it for you."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Light Gun Games:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   Ranger Mission, Extreme Hunting 1 and 2, Sports Shooting USA and Sega Clay Challenge: when one starts, Player 1 is made a light gun and the program's crosshair shows over the picture, for that run only (nothing is saved, the next game starts as before)."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Cheats:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   The Flycast core has no cheats of its own: the program applies them. Add Cheat in the Cheat Search window writes the address into the game's cheat file (System\\fbneo\\cheats\\<set>.ini); start the game again and switch the cheat on in Tools > Cheats. A cheat writes its bytes into the main RAM (addresses from 0C000000) after each frame, a few seconds after the game has started."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Grayed Settings:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   The settings that are options of the FinalBurn Neo core and do nothing for these games are grayed while one runs: Run-Ahead, Neo Geo Mode, Memory Card, Allow Patched Romsets, CPU Clock, Analog Speed, Diagnostic Input, the core's crosshair, Core Sample Rate, Sample and FM Interpolation, the low-pass filter, Save High Scores, Force 60 Hz, 32-Bit Color Depth, Frameskip, and SOCD in the Controls window. Your choice is kept for the next FinalBurn Neo game."
+msgstr ""
+
+#: dialogs.c:4326
+msgid "  Game Options:"
+msgstr ""
+
+#: dialogs.c:4326
+msgid "   Flycast's own settings (alpha sorting, anisotropic filtering, CPU clock and so on). The settings that belong to the Dreamcast (memory cards, cable, language, network) are left out, and so are the picture size, which is the game's own 640 x 480, and threaded rendering, which is kept off."
+msgstr ""
+
+#: dialogs.c:4326
 msgid "CONTROLS WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Where It Is:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Input > Controls... or the Controls button on the toolbar. It has a tab for each of the six players and an Extras tab. Players 3 and 4 start with gamepads 3 and 4 and no keyboard keys; Players 5 and 6 (a few games, such as the six-player X-Men, use them) start with no pad and no keys: choose a device and set their keys or buttons. A netplay game has four players."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Buttons of the Pad:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Click a button, then press the key or gamepad button you want. The same press works for keyboard and pad. Esc or a right click cancels. A pad button can have two keys (or two gamepad buttons): Shift+click it, or right-click it and choose Set Second Key (or Set Second Button), to add a second one, and either presses it (Player 1 starts with W A S D and the arrow keys for the directions). The row then shows both, like W / Up. Clear removes both. A key or button can only be on one place: giving it to another button takes it away from the first."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   B1 to B8 are FinalBurn Neo's fire buttons 1 to 8 (the Controls window and the Game Information window show the names the game gives them, or the usual ones of its hardware); Start is Start and Coin is Coin."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Input Devices:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Which gamepad (or the keyboard) the window shows and reads; the arrow next to it looks for pads again. Xbox pads (and others that Windows shows as one) are read as XInput pads; other pads and joysticks are read through DirectInput."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Turbo and Turbo Rate:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   The Turbo box beside each fire button (B1 to B8) makes that button fire again and again while it is held. Turbo Rate sets how fast: Slower, Slow, Medium (the default), Fast or Faster."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Deadzone:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   How far a stick has to move before it counts."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Profile:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Load, New, Save and Delete keep whole control setups (the keys and buttons of every player, deadzones, turbo rate and combos) in the Profiles folder."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Layout (under the picture):"
 msgstr ""
 
-#: dialogs.c:4296
-msgid "   Which picture of the pad is shown. Automatic follows the running game (four buttons for a Neo Geo game, six for a Capcom board, X Y Z over A B C for a Mega Drive) and is the Standard picture when no game runs; or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom) or 6 Buttons (Sega). The picture, the spots you click, and the names and order of the Buttons frame all follow the layout. A running game with fewer buttons than the picture (many arcade games have one to three) shows the unused buttons dimmed."
+#: dialogs.c:4326
+msgid "   Which picture of the pad is shown. Automatic follows the running game (four buttons for a Neo Geo game, six for a Capcom board, X Y Z over A B C for a Mega Drive, A C E over B D for an Atomiswave game) and is the Standard picture when no game runs; or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom), 6 Buttons (Sega) or 5 Buttons (Atomiswave). The picture, the spots you click, and the names and order of the Buttons frame all follow the layout. A running game with fewer buttons than the picture (many arcade games have one to three) shows the unused buttons dimmed."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Auto Assign...:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Goes through the buttons in turn so you only press the keys: the directions, Start and Coin, then the fire buttons (bottom row first, then the top row; the Neo Geo layout stops after D). Esc stops it."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Gamepad Hotkeys...:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Puts shortcuts (fast forward, rewind, states, pause, screenshot and more) on pad buttons; an optional hold button keeps the pad free for the game until it is held."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Test Keys:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Try your keys: while it is ticked the keyboard no longer moves around or presses buttons in this window, so you can press any key or pad button and see its spot light."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Extras Tab (Combos):"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Combos make one key press the buttons of several: a trigger (a key or pad button) and a list of actions, optionally held or with pauses between them. Click How It Works in the tab for an example. Player Devices, on the same tab, sets the device of Player 1 and Player 2 for the running game."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Restore Defaults:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   This Tab puts the player that shows (or the combos, on the Extras tab) back to its defaults; All Tabs does it for every player. It also puts the Layout back to Automatic and SOCD back to its default. The default keyboard keys of Player 1 are W A S D for the directions and the numeric keypad for the fire buttons, which follow the layout too: Standard, Capcom and Sega have 4 5 6 over 1 2 3 (Neo Geo: 1 2 4 5 for A B C D, the top row none; B7 and B8 have no key). The default gamepad buttons follow the layout: on an Xbox pad the Standard picture has B1 X, B2 A, B3 B, B4 Y, B5 RB and B6 RT, the Sega picture has the same places (A X, B A, C B, X Y, Y RB, Z RT), and Neo Geo and Capcom keep the buttons they always had. Other pads get the same places. Buttons you set yourself are never changed."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "GAME OPTIONS WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Tools > Game Options... while a game runs."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The List:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   One row for each option the core offers: the DIP switches of the board first, then the core's other settings (frame skip, hi-scores, diagnostic input and so on); the cheats are in their own window. The Value column is the one in use; the Default column shows the original value of anything you changed. The search box narrows the list (it also looks at the values), the Show drop-down shows one group of options, and Changed only shows just the options you changed; the title says how many are listed. The core's own help text for the picked row shows under the list."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Changing a Value:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Pick a row, then pick a value in the box under the list, or click its Value (or double-click the row) to choose from a list. Reset This One puts that option back to its default. The core is told at once; a DIP switch is usually read when the game starts, so use Emulation > Reset after changing one."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Puts every option of this game back to its default (it asks first)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Where They Are Kept:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   In System\\fbneo\\DIPs\\<set>.cfg, only the values that are not the default, together with the Player 1 device (pad, light gun or mouse). They are applied when the game starts. In netplay both PCs must have the same values."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "SERVICE KEYS WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Input > Service Keys..."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The Rows:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Four extra buttons of Player 1 (R3, L3, L2, R2) that boards use for service and test switches. While a game runs each row shows what the game calls it (\"Service 1\") or \"Not used by this game\". Click a box and press a key; Backspace or Delete clears it. The pad button next to it does the same for Player 1's gamepad: click it, then press the button (Esc cancels, Shift+click clears). Defaults: F9 for R3 and F11 for L3. Restore Defaults puts the defaults back."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The Game's Test Menu:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Hold Start of Player 1 for about a second (Settings > Input > Test Menu Buttons, or the core's Diagnostic Input option in Game Options for one game, changes the combination or turns it off)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "NETPLAY WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Tools > Netplay..."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Before You Start:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   All the PCs need the same game set (the same file), the same program and the same game options. The pads, and the light gun, mouse and analog sticks, are sent. The Player Devices of Player 1 and Player 2 (Controls > Extras) must be the same on all PCs (the connection is refused if not)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Host:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Pick a port (55455 by default), an input delay (1 to 4 frames), how many PCs play (2 to 4) and, if you like, a session code, then press Host. The game starts when all the PCs have joined (the status bar counts them). The host is Player 1 (and, with two PCs and a second pad, Player 3)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Join:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Press Find Hosts and choose the host (or type its address), enter the code and press Join. Guests join in turn: the first is Player 2 (and, with two PCs and a second pad, Player 4), the next Player 3, then Player 4."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Two, Three or Four PCs:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Every guest talks to the host, who puts the inputs of all the PCs together; the host's PC is the one that must stay connected. With two PCs each can have two players: its Player 1 controls (Controls window) are its first player and its Player 2 controls its second (the host's two are Players 1 and 3, the guest's Players 2 and 4). With three or four PCs each has one player, on its Player 1 controls (PC n is Player n). A lost connection is given a minute to come back in a session of two PCs; with more, a player who drops ends the session."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Guns, Mice and Sticks:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   A light gun or mouse works for the host's Player 1 and the first guest's Player 2, each with the PC's own mouse (set that PC's mouse by the device of that player). The sticks and triggers of every player are sent. The other players' guns are drawn as crosshairs in the picture."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  During a Session:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Both games start again from power-on together. The status bar shows the ping. Pause, reset, states, rewind, fast forward, Game Options and device changes are locked, and so are the Settings that change the game itself (Neo Geo Mode, Memory Card, Allow Patched Romsets, CPU Clock)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  If Something Differs:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   A setting that differs between the PCs refuses the connection and names it; the games are compared every second. Settings that only affect your own PC (SOCD, interpolation, LowPass, rumble, 32-bit color) are not compared; SOCD and Save High Scores are set the same for everyone."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Open the Port on My Router Automatically (UPnP):"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Lets friends outside your network join with your public address (UPnP). Otherwise forward the port yourself; Windows Firewall may ask to allow TCP 55455 and UDP 55456."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "CHEAT SEARCH WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Tools > Cheat Search... while a game runs (not during netplay). The window stays open while you play: the game goes on behind it, even with Pause When Inactive on."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The Idea:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   A game keeps a number such as your lives at some address of its memory. You look at all the memory once, play until the number changes, and keep only the addresses whose value changed the way you expect; after a few rounds one or two addresses are left."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  First Scan, Next Scan, Undo Scan:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   First Scan looks at all the memory the core shows and starts a search. Next Scan keeps the addresses whose value now fits the Find setting, compared with the last scan. Undo Scan takes the last Next Scan back (one step). The list shows up to 500 addresses with the area of memory, the value now and the value at the scan before."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Size and Find:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Size is how many bits the value has: 8, 16 or 32. Find is how Next Scan chooses: Equal to the Value, Not Equal to the Value (type the number in the Value box), Changed, Not Changed, Increased or Decreased."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Example:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   With 3 lives: First Scan. Lose a life. Find: Equal to the Value, Value 2, Next Scan. Repeat with 1 if many addresses are left. Select the address that is left."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Freeze / Unfreeze, Unfreeze All, Change Value:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   The Freeze button, under the table, writes the Value (or the address's own value when the box is empty) into the selected address after every frame, so it never changes; it then reads Unfreeze, and pressing it lets that address go. Unfreeze All lets every frozen address go. To write a number into an address once, double-click its Value in the list: a Change Value window asks for the number. Frozen values end when the game is closed."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Add Cheat:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Puts the selected address into the game's cheat file (System\\fbneo\\cheats\\<set>.ini, FinalBurn Neo's own format) under the name you type. The core does not say which CPU the memory belongs to nor how it orders the bytes: CPU is 0 (the main CPU) unless you type another number, and Swap Pairs is for boards that keep 16-bit words swapped. If the saved cheat does nothing in the game, change one of them and save it again. Start the game again, then switch the cheat on in Tools > Cheats."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  When It Does Not Work:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   A game whose core shows no memory cannot be searched (the window says so)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "GAME AUDIT WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Tools > Game Audit... (no game is needed)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Every set of the game list with its file, full name, hardware and state: Complete, Incomplete (how many files are missing) or Not recognized (not in FinalBurn Neo's arcade list). Type in the box to search; the Show drop-down above the list shows All, Complete, Incomplete or Not Recognized sets. Click a column title to sort by it (click again to reverse). The line under the list counts them."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  What Is Missing:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Pick a set to see below the list which files it lacks (by name and CRC-32) and which parent or BIOS zips it needs but cannot find: beside it, in the System folder, or in your other Game Folders (the program then links the parent for the core when the game starts)."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Scan Again, Save Report:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Scan Again reads every folder and zip anew. Save Report writes the incomplete and not recognized sets, with their missing files, to a text file."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  How It Checks:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Only the zip directories are read, and each file's CRC-32 is compared with FinalBurn Neo's arcade list, so a set from another version of FinalBurn Neo can count as incomplete."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "VOLUME AND LATENCY WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Audio > Volume and Latency..."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The Sliders:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Master Volume is the overall loudness. Buffered Frames is how many frames of sound are kept ready: fewer means less delay, more means less chance of crackle on a slow PC. Live Level shows what is playing. The changes are heard while you move a slider; Cancel puts the old values back and Restore Defaults sets the original ones."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "DATA FOLDERS WINDOW"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   Settings > General > Data Folders..."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  The Folders:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   One box for each folder: System, Images, Languages, Profiles, Recordings, Saves, Screenshots, Shaders and States. Type a path or use the button beside a box to choose a folder; .\\Name (or an empty box) means the folder beside the program. Files in the old place are not moved. System holds the BIOS sets and the core's own data (System\\fbneo). Restore Defaults puts every folder back beside the program. Hover over a box to see what its folder holds."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "COMMAND LINE"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Starting a Game:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   \"FinalBurn Neo EX.exe\" [options] <game set>. The game set is the first argument that is not an option, so a front end can start a game this way."
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "  Options:"
 msgstr ""
 
-#: dialogs.c:4296
+#: dialogs.c:4326
 msgid "   -f or --fullscreen: start the game in fullscreen. -w or --windowed: start it in a window. -x or --exit-on-close: quit the program when the game is closed. -s N or --state N: load state slot N when the game starts. --state-file FILE: load a state file. -m or --mute: start muted. --no-sound: do not open the sound device. --runahead N: Run-Ahead of 0, 1 or 2 frames. --fast-forward N (or --ff N): Fast Forward speed, 2 to 16 frames per shown frame. -p or --paused: start paused. --scale N: window size. --profile NAME: use a Controls profile. --config FILE: use another settings file. -h or --help: show this list. Options given on the command line apply to that launch only; they are not saved."
 msgstr ""
 
-#: dialogs.c:4498
+#: dialogs.c:4548
 msgid "Introduction"
 msgstr ""
 
-#: dialogs.c:4650
+#: dialogs.c:4700
 msgid "Bios"
 msgstr ""
 
-#: dialogs.c:4651
+#: dialogs.c:4701
 msgid "Ram "
 msgstr ""
 
-#: dialogs.c:4652
+#: dialogs.c:4702
 msgid "Rom "
 msgstr ""
 
-#: dialogs.c:4653
+#: dialogs.c:4703
 msgid " And "
 msgstr ""
 
-#: dialogs.c:4679
+#: dialogs.c:4729
 msgid "FinalBurn Neo EX v"
 msgstr ""
 
-#: dialogs.c:4908
+#: dialogs.c:4958
 msgid "&Copy"
 msgstr ""
 
-#: dialogs.c:4909
+#: dialogs.c:4959
 msgid "Select &All"
 msgstr ""
 
-#: dialogs.c:4953
+#: dialogs.c:5003
 msgid "Pick a menu or window to read about it."
 msgstr ""
 
-#: dialogs.c:4954
+#: dialogs.c:5004
 msgid "What each menu item and each window does."
 msgstr ""
 
-#: dialogs.c:5238
+#: dialogs.c:5288
 msgid "Copy"
 msgstr ""
 
-#: dialogs.c:5265
+#: dialogs.c:5315
 msgid "Details of the game. Right-click a row to copy its value."
 msgstr ""
 
-#: dialogs.c:5266
+#: dialogs.c:5316
 msgid "Copy the whole table to the clipboard."
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "%sFile:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Favorite:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "File Size:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "CRC32:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Location:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Emulator:\tFinalBurn Neo"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Frame Rate:\t%.3f fps"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Sound Rate:\t%d Hz"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Picture:\tup to %d x %d (shape %.3f)"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "CONTROLS (PLAYER 1, WHAT THE GAME CALLS THEM)"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Start:\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Select (coin):\t%s"
 msgstr ""
 
-#: dialogs.c:5295
+#: dialogs.c:5345
 msgid "Players:\t%d"
 msgstr ""
 
-#: dialogs.c:5345
+#: dialogs.c:5395
 msgid "Field"
 msgstr ""
 
-#: dialogs.c:5349
+#: dialogs.c:5399
 msgid "Value"
 msgstr ""
 
-#: dialogs.c:5372
+#: dialogs.c:5422
 msgid "Rom"
 msgstr ""
 
-#: dialogs.c:5424
+#: dialogs.c:5474
 msgid "Copied"
 msgstr ""
 
-#: dialogs.c:5565
+#: dialogs.c:5615
 msgid "[Cheat]["
 msgstr ""
 
-#: dialogs.c:5616
+#: dialogs.c:5666
 msgid "%s (%d of %d)"
 msgstr ""
 
-#: dialogs.c:5616
+#: dialogs.c:5666
 msgid "Cheats"
 msgstr ""
 
-#: dialogs.c:5616
+#: dialogs.c:5666
 msgid "Game Options"
 msgstr ""
 
-#: dialogs.c:5619
+#: dialogs.c:5669
 msgid "No cheats for this game: put <set>.ini (from github.com/finalburnneo/FBNeo-cheats) in System\\fbneo\\cheats (beside the program)."
 msgstr ""
 
-#: dialogs.c:5619
+#: dialogs.c:5669
 msgid "This game has no options."
 msgstr ""
 
-#: dialogs.c:5621
+#: dialogs.c:5671
 msgid "Nothing matches the search."
 msgstr ""
 
-#: dialogs.c:5673
+#: dialogs.c:5723
 msgid "Option"
 msgstr ""
 
-#: dialogs.c:5679
+#: dialogs.c:5729
 msgid "Default"
 msgstr ""
 
-#: dialogs.c:5683
+#: dialogs.c:5733
 msgid "Search the options"
 msgstr ""
 
-#: dialogs.c:5689
+#: dialogs.c:5739
 msgid "Search the list: type part of a name or of a value."
 msgstr ""
 
-#: dialogs.c:5690
+#: dialogs.c:5740
 msgid "Show:"
 msgstr ""
 
-#: dialogs.c:5690
+#: dialogs.c:5740
 msgid "All the settings, or only one group the core puts them in (Video, Audio, Input, DIP Switches ...)."
 msgstr ""
 
-#: dialogs.c:5691
+#: dialogs.c:5741
 msgid "Show only the ones that are not at their default."
 msgstr ""
 
-#: dialogs.c:5692
+#: dialogs.c:5742
 msgid "Name, value now and (when it was changed) the default value. Pick a row and change it in the box under the list, or click its Value (or double-click the row) to choose from a list."
 msgstr ""
 
-#: dialogs.c:5693
+#: dialogs.c:5743
 msgid "The value of the row that is picked. The core uses a change at once (a DIP switch is usually read when the game starts: Emulation > Reset)."
 msgstr ""
 
-#: dialogs.c:5694
+#: dialogs.c:5744
 msgid "Put the row that is picked back to its default."
 msgstr ""
 
-#: dialogs.c:5695
+#: dialogs.c:5745
 msgid "Put every option of this game back to its default (the cheats are not touched). In the Cheats window: switch every cheat off."
 msgstr ""
 
-#: dialogs.c:5696
+#: dialogs.c:5746
 msgid "Keep the cheats you switched on for this game and switch them on again the next time it starts. Off: the game always starts with every cheat off (cheats chosen now still work until you close the game)."
 msgstr ""
 
-#: dialogs.c:5697
+#: dialogs.c:5747
 msgid "Keep the changes and close this window. (The options are used and saved as you change them.)"
 msgstr ""
 
-#: dialogs.c:5698
+#: dialogs.c:5748
 msgid "Close the window and put every option back as it was when the window opened."
 msgstr ""
 
-#: dialogs.c:5703
+#: dialogs.c:5753
 msgid "A cheat takes effect at once. Click the Value of a row (or double-click the row) to pick Off, On or a level from a list. Each game keeps its own choices (DIPs folder)."
 msgstr ""
 
-#: dialogs.c:5704
+#: dialogs.c:5754
 msgid "The core uses a change at once; a DIP switch is usually read when the game starts, so use Emulation > Reset after changing one. Click the Value of a row (or double-click the row) to pick one from a list. Each game keeps its own values (DIPs folder)."
 msgstr ""
 
-#: dialogs.c:5824
+#: dialogs.c:5874
 msgid "Switch every cheat off?"
 msgstr ""
 
-#: dialogs.c:5824
+#: dialogs.c:5874
 msgid "Put every option of this game back to its default (the cheats are not touched)?"
 msgstr ""
 
-#: dialogs.c:5844
+#: dialogs.c:5894
 msgid "All Sets"
 msgstr ""
 
-#: dialogs.c:5844
+#: dialogs.c:5894
 msgid "Complete Sets"
 msgstr ""
 
-#: dialogs.c:5844
+#: dialogs.c:5894
 msgid "Incomplete Sets"
 msgstr ""
 
-#: dialogs.c:5844
+#: dialogs.c:5894
 msgid "Not Recognized"
 msgstr ""
 
-#: dialogs.c:5849
+#: dialogs.c:5899
 msgid "Incomplete: %d missing"
 msgstr ""
 
-#: dialogs.c:5850
+#: dialogs.c:5900
 msgid "Not recognized"
 msgstr ""
 
-#: dialogs.c:5948
+#: dialogs.c:5998
 msgid "%d sets: %d complete, %d incomplete, %d not recognized. Shown: %d."
 msgstr ""
 
-#: dialogs.c:5949
+#: dialogs.c:5999
 msgid "No sets were found: add a game folder first (File > Game Folder)."
 msgstr ""
 
-#: dialogs.c:5981
+#: dialogs.c:6031
 msgid "Save Report"
 msgstr ""
 
-#: dialogs.c:5981
+#: dialogs.c:6031
 msgid "Text File"
 msgstr ""
 
-#: dialogs.c:5983
+#: dialogs.c:6033
 msgid "The report could not be written."
 msgstr ""
 
-#: dialogs.c:5983
+#: dialogs.c:6033
 msgid "Game Audit"
 msgstr ""
 
-#: dialogs.c:5994
+#: dialogs.c:6044
 msgid "Report saved"
 msgstr ""
 
-#: dialogs.c:6005
+#: dialogs.c:6055
 msgid "Set"
 msgstr ""
 
-#: dialogs.c:6005
+#: dialogs.c:6055
 msgid "State"
 msgstr ""
 
-#: dialogs.c:6023
+#: dialogs.c:6073
 msgid "Search the sets"
 msgstr ""
 
-#: dialogs.c:6029
+#: dialogs.c:6079
 msgid "Search the sets by file name, game name or hardware."
 msgstr ""
 
-#: dialogs.c:6030
+#: dialogs.c:6080
 msgid "Which sets are listed: all, the incomplete ones, the complete ones or the ones that are not recognized."
 msgstr ""
 
-#: dialogs.c:6031
+#: dialogs.c:6081
 msgid "Every set of the game list with its state. Click a column title to sort by it (again: the other way round); pick a row to see what it is missing."
 msgstr ""
 
-#: dialogs.c:6032
+#: dialogs.c:6082
 msgid "The files the picked set is missing, by name, and the parent or BIOS sets it needs."
 msgstr ""
 
-#: dialogs.c:6033
+#: dialogs.c:6083
 msgid "Check the game folders again."
 msgstr ""
 
-#: dialogs.c:6034
+#: dialogs.c:6084
 msgid "Save this report as a text file."
 msgstr ""
 
-#: dialogs.c:6145
+#: dialogs.c:6195
 msgid "Not used by this game"
 msgstr ""
 
-#: dialogs.c:6145
+#: dialogs.c:6195
 msgid "Named by the game while it runs"
 msgstr ""
 
-#: dialogs.c:6148
+#: dialogs.c:6198
 msgid "Press a button on the pad..."
 msgstr ""
 
-#: dialogs.c:6148
+#: dialogs.c:6198
 msgid "Let go of every button..."
 msgstr ""
 
-#: dialogs.c:6149
+#: dialogs.c:6199
 msgid "(Player 1 has no gamepad)"
 msgstr ""
 
-#: dialogs.c:6151
+#: dialogs.c:6201
 msgid "Pad Button: None"
 msgstr ""
 
-#: dialogs.c:6219
+#: dialogs.c:6269
 msgid "The keyboard key for this service button. Click, then press the key (Backspace or Delete clears it). The row says what the game calls the button."
 msgstr ""
 
-#: dialogs.c:6223
+#: dialogs.c:6273
 msgid "The button of Player 1's gamepad for this service button. Click, then press the button on the pad (Esc cancels; Shift+click clears it)."
 msgstr ""
 
-#: dialogs.c:6227
+#: dialogs.c:6277
 msgid "Put the keys back to their defaults (F9 and F11) and clear the pad buttons."
 msgstr ""
 
-#: dialogs.c:6228
+#: dialogs.c:6278
 msgid "Keep these keys and buttons."
 msgstr ""
 
-#: dialogs.c:6237
+#: dialogs.c:6287
 msgid "To open a game's own test or service menu, hold Start of Player 1 for a second (Settings > Input > Test Menu Buttons changes that combination). The buttons above are for the ones a game's menu then asks for, such as Service 1 on a Sega System 24 or 32 board."
 msgstr ""
 
-#: dialogs.c:6424
+#: dialogs.c:6474
 msgid "@CORE@"
 msgstr ""
 
-#: dialogs.c:6424
+#: dialogs.c:6474
 msgid "A Windows front end for FinalBurn Neo, the arcade emulator: a game list with covers, save states, rewind, cheats, netplay and more."
 msgstr ""
 
-#: dialogs.c:6424
+#: dialogs.c:6474
 msgid "Front end by Hazem Abdelghani (2026), based on Genesis Plus EX."
 msgstr ""
 
-#: dialogs.c:6424
+#: dialogs.c:6474
 msgid "Emulation by FinalBurn Neo (the FBNeo team), which continues FinalBurn Alpha by Dave, FinalBurn by Dave and many others."
 msgstr ""
 
-#: dialogs.c:6424
-msgid "FinalBurn Neo has a non-commercial license: this program and the core may not be sold or used commercially."
+#: dialogs.c:6474
+msgid "FinalBurn Neo has a non-commercial license: this program and the core may not be sold or used commercially. The Atomiswave games are run by Flycast (flyinghead and the Flycast contributors), under the GNU GPL 2 or later."
 msgstr ""
 
-#: dialogs.c:6439
-msgid "Core:"
-msgstr ""
-
-#: dialogs.c:6440
+#: dialogs.c:6494
 msgid "No core found in the Plugins folder."
 msgstr ""
 
-#: dialogs.c:6448
+#: dialogs.c:6497
+msgid "Cores:"
+msgstr ""
+
+#: dialogs.c:6508
 msgid "Genesis Plus EX"
 msgstr ""
 
-#: dialogs.c:6454
+#: dialogs.c:6514
 msgid "<a href=\"https://github.com/hazem-abdelghani/Genesis-Plus-EX\">Genesis Plus EX</a>"
 msgstr ""
 
-#: dialogs.c:6461
+#: dialogs.c:6521
 msgid "<a href=\"https://github.com/hazem-abdelghani/finalburn-neo-ex\">FinalBurn Neo EX</a>"
 msgstr ""
 
-#: dialogs.c:7185
+#: dialogs.c:7245
 msgid "%d frame%s"
 msgstr ""
 
-#: dialogs.c:7191
+#: dialogs.c:7251
 msgid "%d PCs"
 msgstr ""
 
-#: dialogs.c:7197
+#: dialogs.c:7257
 msgid "Your address on this network: %s"
 msgstr ""
 
-#: dialogs.c:7199
+#: dialogs.c:7259
 msgid "Both players must load the same ROM and use the same FinalBurn Neo EX.exe."
 msgstr ""
 
-#: dialogs.c:7203
+#: dialogs.c:7263
 msgid "The port this game listens on. The other player joins this port."
 msgstr ""
 
-#: dialogs.c:7204
+#: dialogs.c:7264
 msgid "Input Delay:"
 msgstr ""
 
-#: dialogs.c:7204
+#: dialogs.c:7264
 msgid "Frames of input delay: more is smoother on a slow network, fewer feels more immediate."
 msgstr ""
 
-#: dialogs.c:7205
+#: dialogs.c:7265
 msgid "PCs:"
 msgstr ""
 
-#: dialogs.c:7205
+#: dialogs.c:7265
 msgid "How many PCs play: two (two players on each) to four (one player on each). The game starts when they have all joined."
 msgstr ""
 
-#: dialogs.c:7206
+#: dialogs.c:7266
 msgid "Session Code (Optional):"
 msgstr ""
 
-#: dialogs.c:7206
+#: dialogs.c:7266
 msgid "A code the other player has to type to join. Leave it empty to let anyone join."
 msgstr ""
 
-#: dialogs.c:7207
+#: dialogs.c:7267
 msgid "Ask your router (UPnP) to forward the port while you host, so friends outside your home network can join. The port is closed again when you stop. Needs UPnP switched on in the router; if it is not, forward the port by hand."
 msgstr ""
 
-#: dialogs.c:7208
+#: dialogs.c:7268
 msgid "Wait for another player to join this game."
 msgstr ""
 
-#: dialogs.c:7209
+#: dialogs.c:7269
 msgid "Hosts found on your network. Pick one to fill in its address."
 msgstr ""
 
-#: dialogs.c:7210
+#: dialogs.c:7270
 msgid "Look for hosts on your local network."
 msgstr ""
 
-#: dialogs.c:7211
+#: dialogs.c:7271
 msgid "Address:"
 msgstr ""
 
-#: dialogs.c:7211
+#: dialogs.c:7271
 msgid "The address of the host to join."
 msgstr ""
 
-#: dialogs.c:7212
+#: dialogs.c:7272
 msgid "The port the host is listening on."
 msgstr ""
 
-#: dialogs.c:7213
+#: dialogs.c:7273
 msgid "Code:"
 msgstr ""
 
-#: dialogs.c:7213
+#: dialogs.c:7273
 msgid "The session code, if the host set one."
 msgstr ""
 
-#: dialogs.c:7214
+#: dialogs.c:7274
 msgid "Join the host at this address."
 msgstr ""
 
-#: dialogs.c:7305
+#: dialogs.c:7365
 msgid "Looking for hosts on your network..."
 msgstr ""
 
-#: dialogs.c:7313
+#: dialogs.c:7373
 msgid "no game"
 msgstr ""
 
-#: dialogs.c:7314
+#: dialogs.c:7374
 msgid "  [code needed]"
 msgstr ""
 
-#: dialogs.c:7345
+#: dialogs.c:7405
 msgid "Found a host. Enter its session code, then Join."
 msgstr ""
 
-#: dialogs.c:7345
+#: dialogs.c:7405
 msgid "Found a host. Press Join."
 msgstr ""
 
-#: dialogs.c:7349
+#: dialogs.c:7409
 msgid "No hosts found. Type the host's address below, or ask them to Host first."
 msgstr ""
 
-#: dialogs.c:7374
+#: dialogs.c:7434
 msgid "Hosting: waiting for %d more PC%s (%s, port %d)"
 msgstr ""
 
-#: dialogs.c:7374
+#: dialogs.c:7434
 msgid "this PC"
 msgstr ""
 
-#: dialogs.c:7391
+#: dialogs.c:7451
 msgid "Connecting... (Cancel stops it)"
 msgstr ""
 
-#: dialogs.c:7495
+#: dialogs.c:7555
 msgid "Slot %d\n%s\n%s"
 msgstr ""
 
-#: dialogs.c:7499
+#: dialogs.c:7559
 msgid "Slot %d"
 msgstr ""
 
-#: dialogs.c:7504
+#: dialogs.c:7564
 msgid "Slot %d\nEmpty"
 msgstr ""
 
-#: dialogs.c:7527
+#: dialogs.c:7587
 msgid "Left-click loads this slot (double-click an empty one to save to it); right-click saves to it, saves it to a file, or deletes it."
 msgstr ""
 
-#: dialogs.c:7562
+#: dialogs.c:7622
 msgid "Save to This Slot"
 msgstr ""
 
-#: dialogs.c:7563
+#: dialogs.c:7623
 msgid "Save This Slot As..."
 msgstr ""
 
-#: dialogs.c:7564
+#: dialogs.c:7624
 msgid "Delete"
 msgstr ""
 
-#: dialogs.c:7598
+#: dialogs.c:7658
 msgid "%s slot %d.fbstate"
 msgstr ""
 
-#: dialogs.c:7599
+#: dialogs.c:7659
 msgid "Save This Slot As"
 msgstr ""
 
-#: dialogs.c:7599
+#: dialogs.c:7659
 msgid "FinalBurn Neo EX State"
 msgstr ""
 
-#: dialogs.c:7600
+#: dialogs.c:7660
 msgid "Slot %d saved to the file"
 msgstr ""
 
-#: dialogs.c:7600
+#: dialogs.c:7660
 msgid "Could not write the state file"
 msgstr ""
 
@@ -4071,156 +4379,168 @@ msgstr ""
 msgid "Close the window and put back the preset that was in use when it opened."
 msgstr ""
 
-#: fbcore.c:230
+#: fbcore.c:233
 msgid "Input"
 msgstr ""
 
-#: fbcore.c:230
+#: fbcore.c:233
 msgid "Frameskip"
 msgstr ""
 
-#: fbcore.c:231
+#: fbcore.c:234
 msgid "DIP Switches"
 msgstr ""
 
-#: fbcore.c:231
+#: fbcore.c:234
 msgid "IPS Patches"
 msgstr ""
 
-#: fbcore.c:231
+#: fbcore.c:234
 msgid "Debug"
 msgstr ""
 
-#: fbcore.c:398
+#: fbcore.c:401
 msgid "Auto"
 msgstr ""
 
-#: fbcore.c:399
+#: fbcore.c:402
 msgid "Manual"
 msgstr ""
 
-#: fbcore.c:401
+#: fbcore.c:404
 msgid "Fixed"
 msgstr ""
 
-#: fbcore.c:424
+#: fbcore.c:427
 msgid "2-point 1st order"
 msgstr ""
 
-#: fbcore.c:424
+#: fbcore.c:427
 msgid "4-point 3rd order"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Start"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Start + A + B"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Start + L + R"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Select"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Select + A + B"
 msgstr ""
 
-#: fbcore.c:436
+#: fbcore.c:439
 msgid "Hold Select + L + R"
 msgstr ""
 
-#: fbcore.c:444
+#: fbcore.c:447
 msgid "hide with lightgun device"
 msgstr ""
 
-#: fbcore.c:444
+#: fbcore.c:447
 msgid "always hide"
 msgstr ""
 
-#: fbcore.c:444
+#: fbcore.c:447
 msgid "always show"
 msgstr ""
 
-#: fbcore.c:601
+#: fbcore.c:604
 msgid "cheat \""
 msgstr ""
 
-#: fbcore.c:614
+#: fbcore.c:617
 msgid "[Cheat][%s] %s%s"
 msgstr ""
 
-#: fbcore.c:733
+#: fbcore.c:749
 msgid "%s\\backup %04d-%02d-%02d %02d-%02d"
 msgstr ""
 
-#: fbcore.c:880
+#: fbcore.c:896
 msgid "track ball"
 msgstr ""
 
-#: fbcore.c:882
+#: fbcore.c:898
 msgid "light gun"
 msgstr ""
 
-#: fbcore.c:985
+#: fbcore.c:1032
 msgid " Gun X"
 msgstr ""
 
-#: fbcore.c:1392
+#: fbcore.c:1483
 msgid "Video RAM"
 msgstr ""
 
-#: fbcore.c:1392
+#: fbcore.c:1483
 msgid "Save RAM"
 msgstr ""
 
-#: fbcore.c:1414
+#: fbcore.c:1505
 msgid "System RAM"
 msgstr ""
 
-#: fbcore.c:1520
+#: fbcore.c:1614
 msgid "Plugins"
 msgstr ""
 
-#: fbcore.c:1523
-msgid "The FinalBurn Neo library (%s) could not be loaded: Windows error %lu%s."
+#: fbcore.c:1617
+msgid "The %s library (%s) could not be loaded: Windows error %lu%s.\n\nIt may be the wrong kind (this is the %s-bit program: it needs %s), damaged, or blocked by Windows or a security program (right-click the file, choose Properties and tick Unblock if it is there). Put it again in the Plugins folder:\n%s"
 msgstr ""
 
-#: fbcore.c:1523
-msgid "It may be the wrong kind (this is the %s-bit program: it needs %s), damaged, or blocked by Windows or a security program (right-click the file, choose Properties and tick Unblock if it is there). Put it again in the Plugins folder:"
-msgstr ""
-
-#: fbcore.c:1526
+#: fbcore.c:1620
 msgid " (not a library for this kind of program)"
 msgstr ""
 
-#: fbcore.c:1529
-msgid "The file %s in the Plugins folder is not a libretro core this program can use.\n\nPut %s (the FinalBurn Neo libretro core) in the Plugins folder:\n%s"
+#: fbcore.c:1623
+msgid "The file %s in the Plugins folder is not a libretro core this program can use.\n\nPut %s (the %s libretro core) in the Plugins folder:\n%s"
 msgstr ""
 
-#: fbcore.c:1532
+#: fbcore.c:1626
+msgid "Atomiswave games are run by Flycast, and its library was not found.\n\nPut %s (the libretro build of Flycast, renamed; its name without -64 or -32 is also looked for) in the Plugins folder:\n%s\n\nThen open the game again."
+msgstr ""
+
+#: fbcore.c:1628
 msgid "The games are run by FinalBurn Neo, and its library was not found.\n\nPut %s (the libretro build of FinalBurn Neo, renamed) in the Plugins folder:\n%s\n\nThen open the game again."
 msgstr ""
 
-#: fbcore.c:1606
+#: fbcore.c:1798
+msgid "Atomiswave games need the Atomiswave BIOS.\n\nPut awbios.zip (not unpacked) in the System folder:\n%s\n\nThen open the game again."
+msgstr ""
+
+#: fbcore.c:1875
+msgid "Atomiswave games are drawn by the Flycast core with Direct3D 11.\n\nChoose Direct3D 11 as the renderer (Settings > Video > Renderer, or the Video menu), make sure it is working, and open the game again."
+msgstr ""
+
+#: fbcore.c:1923
+msgid "Flycast could not start this Atomiswave game.\n\nThe set may be incomplete or from another version of MAME / Flycast, awbios.zip may be missing or wrong (System\\dc), or the core did not accept the Direct3D 11 renderer. Turn on Enable Log and look at the log for what the core said."
+msgstr ""
+
+#: fbcore.c:1927
 msgid "FinalBurn Neo could not start this game."
 msgstr ""
 
-#: fbcore.c:1606
+#: fbcore.c:1927
 msgid "The set may be incomplete or from another version of FinalBurn Neo, its parent set (for a clone) may be missing from the same folder, or it may need a BIOS set (neogeo.zip and the like) in the System folder. Turn on Enable Log and look at the log for what the core said."
 msgstr ""
 
-#: fbcore.c:1622
-msgid "Light gun game: Player 1 is a light gun for this run"
+#: fbcore.c:1943
+msgid "Flycast did not accept the Direct3D 11 renderer (see the log), so this game cannot be drawn.\n\nIt may be a version of the core without Direct3D 11."
 msgstr ""
 
-#: fbcore.c:1705
-msgid "FinalBurn Neo"
+#: fbcore.c:1956
+msgid "Light gun game: Player 1 is a light gun for this run"
 msgstr ""
 
 #: filters.c:1991
@@ -4843,71 +5163,71 @@ msgstr ""
 msgid "Controller connected: %s"
 msgstr ""
 
-#: input.c:940
+#: input.c:943
 msgid "Rx / Ry"
 msgstr ""
 
-#: input.c:940
+#: input.c:943
 msgid "Z / Rz"
 msgstr ""
 
-#: input.c:940
+#: input.c:943
 msgid "no axes"
 msgstr ""
 
-#: input.c:1595
+#: input.c:1598
 msgid "PAD:"
 msgstr ""
 
-#: input.c:1819
+#: input.c:1822
 msgid "Two mice: Windows would not give the program the mice"
 msgstr ""
 
-#: input.c:1825
+#: input.c:1828
 msgid "Two mice: move the mouse for Player 1, then the mouse for Player 2"
 msgstr ""
 
-#: input.c:1826
+#: input.c:1829
 msgid "Two mice off"
 msgstr ""
 
-#: input.c:1844
+#: input.c:1847
 msgid "Player 1 has this mouse; now move the one for Player 2"
 msgstr ""
 
-#: input.c:1845
+#: input.c:1848
 msgid "Player 2 has this mouse"
 msgstr ""
 
-#: input.c:2780
+#: input.c:2783
 msgid "(Unassigned)"
 msgstr ""
 
-#: input.c:2841
+#: input.c:2844
 msgid "D-Pad/Stick Up"
 msgstr ""
 
-#: input.c:2842
+#: input.c:2845
 msgid "D-Pad/Stick Down"
 msgstr ""
 
-#: input.c:2843
+#: input.c:2846
 msgid "D-Pad/Stick Left"
 msgstr ""
 
-#: input.c:2844
+#: input.c:2847
 msgid "D-Pad/Stick Right"
 msgstr ""
 
-#: input.c:2854
+#: input.c:2857
 msgid "Button %d"
 msgstr ""
 
-#: input.c:2863
+#: input.c:2866
 msgid "Axis %s%c"
 msgstr ""
 
-#: input.c:2867
+#: input.c:2870
 msgid "Pad 0x%X%08X"
 msgstr ""
 
@@ -5019,651 +5339,663 @@ msgstr ""
 msgid "Slot &%d - Empty"
 msgstr ""
 
-#: main.c:1658
+#: main.c:1671
 msgid "Other"
 msgstr ""
 
-#: main.c:1916
+#: main.c:1929
 msgid "Save undone (slot %d)"
 msgstr ""
 
-#: main.c:1930
+#: main.c:1943
 msgid "Not enough memory to save the state"
 msgstr ""
 
-#: main.c:1964
+#: main.c:1977
 msgid "Saved to slot %d"
 msgstr ""
 
-#: main.c:1969
+#: main.c:1982
 msgid "Could not write slot %d"
 msgstr ""
 
-#: main.c:2003
+#: main.c:2016
 msgid "Load undone"
 msgstr ""
 
-#: main.c:2007
+#: main.c:2020
 msgid "Could not undo the load"
 msgstr ""
 
-#: main.c:2050
+#: main.c:2063
 msgid "This state was saved from a different game (checksum %08lX; this game's is %08lX).\n\nTwo files with the same name but different contents share their saves. Loading it will most likely crash the game.\n\nLoad it anyway?"
 msgstr ""
 
-#: main.c:2073
+#: main.c:2086
 msgid "Not available during netplay"
 msgstr ""
 
-#: main.c:2078
+#: main.c:2091
 msgid "Could not open that state file"
 msgstr ""
 
-#: main.c:2079
+#: main.c:2092
 msgid "Slot %d is empty"
 msgstr ""
 
-#: main.c:2084
+#: main.c:2097
 msgid "Not enough memory to load the state"
 msgstr ""
 
-#: main.c:2114
+#: main.c:2127
 msgid "State loaded from the file"
 msgstr ""
 
-#: main.c:2115
+#: main.c:2128
 msgid "Loaded slot %d"
 msgstr ""
 
-#: main.c:2122
+#: main.c:2135
 msgid "That state file could not be read"
 msgstr ""
 
-#: main.c:2122
+#: main.c:2135
 msgid "That state file was saved by a different version or another game"
 msgstr ""
 
-#: main.c:2126
+#: main.c:2139
 msgid "Slot %d could not be read"
 msgstr ""
 
-#: main.c:2126
+#: main.c:2139
 msgid "Slot %d was saved by a different version"
 msgstr ""
 
-#: main.c:2157
+#: main.c:2170
 msgid "State saved to the file"
 msgstr ""
 
-#: main.c:2265
+#: main.c:2278
 msgid "No audio device available, sound is off"
 msgstr ""
 
-#: main.c:2316
+#: main.c:2329
 msgid " (primary)"
 msgstr ""
 
-#: main.c:2392
+#: main.c:2405
 msgid " (paused)"
 msgstr ""
 
-#: main.c:2392
+#: main.c:2405
 msgid "in a window"
 msgstr ""
 
-#: main.c:2521
+#: main.c:2534
 msgid "Open a game to start, or drop one on this window"
 msgstr ""
 
-#: main.c:2566
+#: main.c:2579
 msgid "Stop Emulation"
 msgstr ""
 
-#: main.c:2566
+#: main.c:2579
 msgid "Exit"
 msgstr ""
 
-#: main.c:2584
+#: main.c:2597
 msgid "Resume this game next time"
 msgstr ""
 
-#: main.c:2587
+#: main.c:2600
 msgid "A game is running."
 msgstr ""
 
-#: main.c:2588
+#: main.c:2601
 msgid "Stop the emulation and go back to the game list, or exit the program?"
 msgstr ""
 
-#: main.c:2598
+#: main.c:2611
 msgid "A game is running.\n\nYes: Stop Emulation (back to the game list)\nNo: Exit\nCancel: carry on"
 msgstr ""
 
-#: main.c:2607
+#: main.c:2620
 msgid "Start Fresh"
 msgstr ""
 
-#: main.c:2626
+#: main.c:2639
 msgid "Resume where you left off?"
 msgstr ""
 
-#: main.c:2627
+#: main.c:2640
 msgid "Do not ask again"
 msgstr ""
 
-#: main.c:2673
+#: main.c:2686
 msgid "Could not find:\n\n%s"
 msgstr ""
 
-#: main.c:2678
+#: main.c:2691
 msgid "Could not find:\n\n%s\n\nRemove it from the %s?"
 msgstr ""
 
-#: main.c:2679
+#: main.c:2692
 msgid "recent files and the recently played list"
 msgstr ""
 
-#: main.c:2679
+#: main.c:2692
 msgid "recent files"
 msgstr ""
 
-#: main.c:2679
+#: main.c:2692
 msgid "recently played list"
 msgstr ""
 
-#: main.c:2718
+#: main.c:2731
 msgid "Loading failed"
 msgstr ""
 
-#: main.c:2731
+#: main.c:2744
 msgid "This set did not start: the screen says what is wrong with it"
 msgstr ""
 
-#: main.c:2775
+#: main.c:2788
 msgid "Running %s"
 msgstr ""
 
-#: main.c:2807
+#: main.c:2820
 msgid "The saved resume point was dropped (the program ended right after using it last time)"
 msgstr ""
 
-#: main.c:2824
+#: main.c:2837
 msgid "Skipping the intro (press a button to stop)"
 msgstr ""
 
-#: main.c:2873
+#: main.c:2857
+msgid "Start the game again and clear its saved memory?\n\nWhat the game keeps there is lost: its credits, its own settings and its high scores."
+msgstr ""
+
+#: main.c:2862
+msgid "The game could not be started again."
+msgstr ""
+
+#: main.c:2874
+msgid "Reset, saved memory cleared"
+msgstr ""
+
+#: main.c:2910
 msgid "ROMs"
 msgstr ""
 
-#: main.c:2876
+#: main.c:2913
 msgid "Game Sets"
 msgstr ""
 
-#: main.c:2896
+#: main.c:2933
 msgid "Load a game first."
 msgstr ""
 
-#: main.c:2927
+#: main.c:2964
 msgid "Sample Rate"
 msgstr ""
 
-#: main.c:2928
+#: main.c:2965
 msgid "Player 1 Device"
 msgstr ""
 
-#: main.c:2929
+#: main.c:2966
 msgid "Player 2 Device"
 msgstr ""
 
-#: main.c:2945
+#: main.c:2982
 msgid "Game Options (DIP switches)"
 msgstr ""
 
-#: main.c:2960
+#: main.c:2997
 msgid "The game could not be started again for netplay."
 msgstr ""
 
-#: main.c:3084
+#: main.c:3143
 msgid "Recording stopped: %s\n\nWhat was recorded up to that point was kept in:\n%s"
 msgstr ""
 
-#: main.c:3090
+#: main.c:3149
 msgid "Recording saved"
 msgstr ""
 
-#: main.c:3114
+#: main.c:3173
 msgid "Could not start recording:\n\n%s"
 msgstr ""
 
-#: main.c:3120
+#: main.c:3179
 msgid "Recording %s"
 msgstr ""
 
-#: main.c:3120
+#: main.c:3179
 msgid "video + audio"
 msgstr ""
 
-#: main.c:3120
+#: main.c:3179
 msgid "an animated GIF"
 msgstr ""
 
-#: main.c:3120
+#: main.c:3179
 msgid "audio only"
 msgstr ""
 
-#: main.c:3325
+#: main.c:3385
 msgid ", sound device lost"
 msgstr ""
 
-#: main.c:3553
+#: main.c:3613
 msgid "The sound device is not responding; running without it for now"
 msgstr ""
 
-#: main.c:3651
+#: main.c:3711
 msgid "Games"
 msgstr ""
 
-#: main.c:3812
+#: main.c:3872
 msgid "Windows Default"
 msgstr ""
 
-#: main.c:3853
+#: main.c:3913
 msgid "Current Monitor"
 msgstr ""
 
-#: main.c:3860
+#: main.c:3920
 msgid "Desktop Resolution"
 msgstr ""
 
-#: main.c:3958
+#: main.c:4018
 msgid "That sound output is not available; sound is off"
 msgstr ""
 
-#: main.c:3976
+#: main.c:4036
 msgid "Scaling Filter: %s"
 msgstr ""
 
-#: main.c:4000
+#: main.c:4060
 msgid "Sound On"
 msgstr ""
 
-#: main.c:4084
+#: main.c:4144
 msgid "Mouse released: click the picture to hold it again"
 msgstr ""
 
-#: main.c:4241
+#: main.c:4301
 msgid "Rewind limit reached"
 msgstr ""
 
-#: main.c:4323
+#: main.c:4384
 msgid "Fast forward"
 msgstr ""
 
-#: main.c:4323
+#: main.c:4384
 msgid "Normal speed"
 msgstr ""
 
-#: main.c:4427
+#: main.c:4488
 msgid "Shaders need the Direct3D 11 or Direct3D 12 renderer.\n\nPick one under Video > Renderer first."
 msgstr ""
 
-#: main.c:4466
+#: main.c:4527
 msgid "Could not load that shader preset:\n\n%s"
 msgstr ""
 
-#: main.c:4485
+#: main.c:4546
 msgid "librashader.dll is not available"
 msgstr ""
 
-#: main.c:4486
+#: main.c:4547
 msgid "shaders need the Direct3D 11 or Direct3D 12 renderer"
 msgstr ""
 
-#: main.c:4593
+#: main.c:4654
 msgid "On"
 msgstr ""
 
-#: main.c:4979
+#: main.c:5040
 msgid "FinalBurn Neo EX needs to restart for this to take effect.\n\nRestart now?"
 msgstr ""
 
-#: main.c:4979
+#: main.c:5040
 msgid "Language"
 msgstr ""
 
-#: main.c:4986
+#: main.c:5047
 msgid "Turn off High Contrast Mode (Settings > General) to change this"
 msgstr ""
 
-#: main.c:4997
+#: main.c:5058
 msgid "Set a hotkey for Hide / Show All Bars first (Options > Hotkeys): it is the way back"
 msgstr ""
 
-#: main.c:5018
+#: main.c:5079
 msgid "Clean up the option files of the games?"
 msgstr ""
 
-#: main.c:5018
+#: main.c:5079
 msgid "Older builds wrote the values of the program's own settings (CPU Clock, Neo Geo Mode, Memory Card, Analog Speed, Test Menu Buttons, Sample Rate, Low-Pass, Rumble, SOCD, Frameskip ...) into the option file of every game they ran, where they kept overriding Settings. This takes those lines out of every file in System\\fbneo\\DIPs. A game's DIP switches, cheats, devices and its other options stay. A copy of every file that changes is kept in a backup folder there."
 msgstr ""
 
-#: main.c:5018
+#: main.c:5079
 msgid "Continue?"
 msgstr ""
 
-#: main.c:5023
+#: main.c:5084
 msgid "Clean Up Game Option Files"
 msgstr ""
 
-#: main.c:5026
+#: main.c:5087
 msgid "%d line(s) were taken out of %d file(s).\n\nThe originals are in:\n%s"
 msgstr ""
 
-#: main.c:5027
+#: main.c:5088
 msgid "Nothing to clean up: no option file of a game holds a value of the program's own settings."
 msgstr ""
 
-#: main.c:5034
+#: main.c:5095
 msgid "Put EVERYTHING back as a new copy of the program starts?"
 msgstr ""
 
-#: main.c:5034
+#: main.c:5095
 msgid "This deletes the settings file and restarts the program. All settings, the controls, the hotkeys, the picture adjustments, the audio levels, the folders and game folders, the favorites and the lists of recent and played games are forgotten."
 msgstr ""
 
-#: main.c:5034
+#: main.c:5095
 msgid "Your games, saves, save states, covers, game options and saved controller profiles are not touched."
 msgstr ""
 
-#: main.c:5038
+#: main.c:5099
 msgid "Factory Reset"
 msgstr ""
 
-#: main.c:5045
+#: main.c:5106
 msgid "The settings file could not be deleted (is it read-only?)"
 msgstr ""
 
-#: main.c:5053
+#: main.c:5114
 msgid "The program could not be restarted"
 msgstr ""
 
-#: main.c:5099
+#: main.c:5160
 msgid "That sound device is not available; sound is off"
 msgstr ""
 
-#: main.c:5170
+#: main.c:5231
 msgid "Slot %d selected"
 msgstr ""
 
-#: main.c:5330
+#: main.c:5391
 msgid "Removed %d saved cover%s."
 msgstr ""
 
-#: main.c:5330
+#: main.c:5391
 msgid "There were no saved covers."
 msgstr ""
 
-#: main.c:5445
+#: main.c:5506
 msgid "Light gun for gun games %s (next game)"
 msgstr ""
 
-#: main.c:5454
+#: main.c:5515
 msgid "4-way stick %s"
 msgstr ""
 
-#: main.c:5603
+#: main.c:5664
 msgid "Interface Size"
 msgstr ""
 
-#: main.c:5655
+#: main.c:5716
 msgid "Load State from File"
 msgstr ""
 
-#: main.c:5667
+#: main.c:5728
 msgid "Save State to File"
 msgstr ""
 
-#: main.c:5676
+#: main.c:5737
 msgid "Mouse released: press the key again or click the picture to hold it"
 msgstr ""
 
-#: main.c:5676
+#: main.c:5737
 msgid "Mouse held"
 msgstr ""
 
-#: main.c:5710
+#: main.c:5771
 msgid "Open a game first"
 msgstr ""
 
-#: main.c:5715
+#: main.c:5776
 msgid "The recording could not be started."
 msgstr ""
 
-#: main.c:5716
+#: main.c:5777
 msgid "Recording the input"
 msgstr ""
 
-#: main.c:5721
+#: main.c:5782
 msgid "Play Input Recording"
 msgstr ""
 
-#: main.c:5721
+#: main.c:5782
 msgid "Input Recordings"
 msgstr ""
 
-#: main.c:5737
+#: main.c:5798
 msgid "Choose a Bezel Image"
 msgstr ""
 
-#: main.c:5780
+#: main.c:5841
 msgid "Load a game first"
 msgstr ""
 
-#: main.c:5790
+#: main.c:5851
 msgid "Netplay is already running"
 msgstr ""
 
-#: main.c:5795
+#: main.c:5856
 msgid "Netplay stopped"
 msgstr ""
 
-#: main.c:5807
+#: main.c:5868
 msgid "Saved %s"
 msgstr ""
 
-#: main.c:5811
+#: main.c:5872
 msgid "Could not save the screenshot"
 msgstr ""
 
-#: main.c:5821
+#: main.c:5882
 msgid "Turbo on (no button has Turbo set)"
 msgstr ""
 
-#: main.c:5822
+#: main.c:5883
 msgid "Turbo on"
 msgstr ""
 
-#: main.c:5822
+#: main.c:5883
 msgid "Turbo off"
 msgstr ""
 
-#: main.c:5840
+#: main.c:5901
 msgid "Rewinding"
 msgstr ""
 
-#: main.c:5840
+#: main.c:5901
 msgid "Rewind off"
 msgstr ""
 
-#: main.c:5861
+#: main.c:5922
 msgid "Speed %s"
 msgstr ""
 
-#: main.c:5909
+#: main.c:5970
 msgid "Resumed"
 msgstr ""
 
-#: main.c:5949
+#: main.c:6014
 msgid "Not enough memory for that rewind history: rewind is off"
 msgstr ""
 
-#: main.c:5961
+#: main.c:6026
 msgid "Not enough memory for the rewind history"
 msgstr ""
 
-#: main.c:6023
+#: main.c:6088
 msgid "%s is not available here: the classic renderer draws%s"
 msgstr ""
 
-#: main.c:6023
+#: main.c:6088
 msgid "Direct3D 9"
 msgstr ""
 
-#: main.c:6023
+#: main.c:6088
 msgid "Direct3D 11"
 msgstr ""
 
-#: main.c:6023
+#: main.c:6088
 msgid "Direct3D 12"
 msgstr ""
 
-#: main.c:6024
+#: main.c:6089
 msgid " (Direct3D 12 needs Windows 10)"
 msgstr ""
 
-#: main.c:6041
+#: main.c:6106
 msgid "Variable refresh is not available here (it needs Windows 10 and a driver that supports it)"
 msgstr ""
 
-#: main.c:6074
+#: main.c:6139
 msgid "Open Shader Preset"
 msgstr ""
 
-#: main.c:6075
+#: main.c:6140
 msgid "Slang Shader Presets"
 msgstr ""
 
-#: main.c:6100
+#: main.c:6165
 msgid "Sound unmuted"
 msgstr ""
 
-#: main.c:6100
+#: main.c:6165
 msgid "Sound muted"
 msgstr ""
 
-#: main.c:6156
+#: main.c:6221
 msgid "The core was updated. Restart the program now to use it?"
 msgstr ""
 
-#: main.c:6271
+#: main.c:6336
 msgid "Open a game first, then drop the file on it"
 msgstr ""
 
-#: main.c:6274
+#: main.c:6339
 msgid "Cheat files are not supported yet"
 msgstr ""
 
-#: main.c:6636
+#: main.c:6701
 msgid ", the focus goes to \""
 msgstr ""
 
-#: main.c:6636
+#: main.c:6701
 msgid ", paused"
 msgstr ""
 
-#: main.c:6794
+#: main.c:6859
 msgid "Only the first of %u dropped files was opened"
 msgstr ""
 
-#: main.c:7172
+#: main.c:7237
 msgid "%04d-%02d-%02d %02d:%02d:%02d  FinalBurn Neo EX crashed (%s)\r\nException %08lX at address %08lX%08lX\r\nModule %s + %08lX\r\nGame running: %s\r\n"
 msgstr ""
 
-#: main.c:7216
+#: main.c:7281
 msgid "Minidump not written (error %08lX)\r\n"
 msgstr ""
 
-#: main.c:7225
+#: main.c:7290
 msgid "Minidump not written (dbghelp.dll not found)\r\n"
 msgstr ""
 
-#: main.c:7382
+#: main.c:7447
 msgid "The main window could not be created."
 msgstr ""
 
-#: main.c:7392
+#: main.c:7457
 msgid "The video buffer could not be created."
 msgstr ""
 
-#: main.c:7408
+#: main.c:7473
 msgid "The render filter \"%s\" is not in this version: no filter is used"
 msgstr ""
 
-#: main.c:7439
+#: main.c:7504
 msgid "The program cannot write to its own folder or to the Local AppData folder:\n%s\n\nYour settings, hotkeys, saves and covers would not be kept. Move the program to a folder you can write to, such as Documents or the Desktop (not Program Files), and start it from there."
 msgstr ""
 
-#: main.c:7442
+#: main.c:7507
 msgid "Folder Not Writable"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "FinalBurn Neo EX [options] <game set>"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -f, --fullscreen     start the game in fullscreen"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -w, --windowed       start the game in a window"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -x, --exit-on-close  quit when the game is closed (for frontends)"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -s N, --state N      load save state slot N after starting"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --state-file FILE    load a state file after starting"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -m, --mute           start with the sound muted"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --no-sound           no sound at all (the sound device is not opened)"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --runahead N         Run-Ahead for this launch: 0 (off), 1 or 2 frames"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --fast-forward N     Fast Forward speed for this launch: 2 to 16 frames per shown frame"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -p, --paused         start the game paused"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --scale N            window size, 1 to 10 times the game's picture"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --config FILE        use another settings file"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  --profile NAME       use a controls profile (Profiles folder)"
 msgstr ""
 
-#: main.c:7480
+#: main.c:7545
 msgid "  -h, --help           show this list"
 msgstr ""
 
@@ -6321,6 +6653,10 @@ msgstr ""
 
 #: recorder.c:1037
 msgid "The encoder can't keep up."
+msgstr ""
+
+#: rewind.c:787
+msgid "Rewind needs more memory for this game (Settings > Emulation > Rewind History Size)"
 msgstr ""
 
 #: setcheck.c:411
@@ -8128,7 +8464,7 @@ msgid "When a game starts and FinalBurn Neo says it is a light gun game, Player 
 msgstr ""
 
 #: settings.c:273
-msgid "Pointer Over the Picture:"
+msgid "Pointer:"
 msgstr ""
 
 #: settings.c:273
@@ -8136,11 +8472,11 @@ msgid "What the mouse pointer looks like over the picture while a light gun is p
 msgstr ""
 
 #: settings.c:273
-msgid "Arrow (default): the normal arrow."
+msgid "Arrow: the normal arrow."
 msgstr ""
 
 #: settings.c:273
-msgid "Crosshair: the program's crosshair (the shape, color and size below); with a second gun, each one has its own crosshair in the picture."
+msgid "Crosshair (default): the program's crosshair (the shape, color and size below); with a second gun, each one has its own crosshair in the picture."
 msgstr ""
 
 #: settings.c:273
@@ -8403,135 +8739,135 @@ msgstr ""
 msgid "Emulation"
 msgstr ""
 
-#: settings.c:1006
+#: settings.c:1017
 msgid "Each direction is compared with the deadzone on its own, so a small push off a straight line already adds a second direction (up becomes up and left). The way the program has always worked."
 msgstr ""
 
-#: settings.c:1007
+#: settings.c:1018
 msgid "Up, down, left and right get wide zones and the diagonals narrow ones: a stick that drifts a little still runs straight (a fighting game does not crouch by accident)."
 msgstr ""
 
-#: settings.c:1008
+#: settings.c:1019
 msgid "All eight directions get the same share of the circle: a balanced choice for games that use diagonals as much as straight lines."
 msgstr ""
 
-#: settings.c:1009
+#: settings.c:1020
 msgid "The diagonals get wide zones and the straight directions narrow ones: up-right, down-left and so on are easy to hit, for games that need diagonals."
 msgstr ""
 
-#: settings.c:1450
+#: settings.c:1461
 msgid "Restore Dialog"
 msgstr ""
 
-#: settings.c:1453
+#: settings.c:1464
 msgid "Bring back the \"Resume where you left off?\" question if you ticked \"Do not ask again\". Grayed while the question is already switched on."
 msgstr ""
 
-#: settings.c:1484
+#: settings.c:1495
 msgid "Enable Shader"
 msgstr ""
 
-#: settings.c:1501
+#: settings.c:1512
 msgid "Clear the shader path (this turns the shader off)."
 msgstr ""
 
-#: settings.c:1502
+#: settings.c:1513
 msgid "The shader preset (.slangp) to run."
 msgstr ""
 
-#: settings.c:1503
+#: settings.c:1514
 msgid "Choose a shader preset file."
 msgstr ""
 
-#: settings.c:1610
+#: settings.c:1621
 msgid "Put every setting in this window back to its default?\n\nYour controls and game folders are kept."
 msgstr ""
 
-#: settings.c:1612
+#: settings.c:1623
 msgid "Put every setting on this tab back to its default?\n\nThe other tabs are left as they are."
 msgstr ""
 
-#: settings.c:1614
+#: settings.c:1625
 msgid "Restore Tab Defaults"
 msgstr ""
 
-#: settings.c:1756
+#: settings.c:1767
 msgid "SETTINGS WINDOW"
 msgstr ""
 
-#: settings.c:1757
+#: settings.c:1768
 msgid "  Where it is:"
 msgstr ""
 
-#: settings.c:1758
+#: settings.c:1769
 msgid "   Options > Settings... or the Settings button on the toolbar: the options of the menus, and some more, on tabs. Hover over an option for the same description. Changes show at once while the window is open, so you can see their effect; OK keeps them and Cancel (also the X and Esc) puts every setting back as it was. Alt and the underlined letter of a tab (shown once Alt is pressed) opens it. Restore Defaults (bottom left) puts the settings of this tab, or of all tabs, back to their defaults, keeping your controls, ROM folder and cheats."
 msgstr ""
 
-#: settings.c:1765
+#: settings.c:1776
 msgid " tab:"
 msgstr ""
 
-#: settings.c:1800
+#: settings.c:1811
 msgid " Choices: "
 msgstr ""
 
-#: settings.c:1989
+#: settings.c:2000
 msgid "Choose This Tab or All Tabs to put those settings back to their defaults. Controls and game folders are kept."
 msgstr ""
 
-#: settings.c:2321
+#: settings.c:2332
 msgid "Type a path or press ... to choose a folder. .\\Name (or an empty box) is the folder beside the program. Files in the old place are not moved. The languages use the new place after a restart. Images holds the Bezels and Covers folders."
 msgstr ""
 
-#: settings.c:2346
+#: settings.c:2357
 msgid "The System folder. Put the BIOS sets here (neogeo.zip, pgm.zip, decocass.zip and the like). It is also the folder the core is given: it keeps its own data in System\\fbneo (hiscore.dat, cheats, IPS patches, samples) and the per-game option files in System\\fbneo\\DIPs."
 msgstr ""
 
-#: settings.c:2347
+#: settings.c:2358
 msgid "The covers (Images\\Covers) and the bezels (Images\\Bezels) of the games."
 msgstr ""
 
-#: settings.c:2348
+#: settings.c:2359
 msgid "The translation files of the program."
 msgstr ""
 
-#: settings.c:2349
+#: settings.c:2360
 msgid "The saved controls profiles (Controls > Profile)."
 msgstr ""
 
-#: settings.c:2350
+#: settings.c:2361
 msgid "The videos, sounds and animated GIFs recorded with Tools > Record."
 msgstr ""
 
-#: settings.c:2351
+#: settings.c:2362
 msgid "What the core saves for a game: its NVRAM and EEPROM files."
 msgstr ""
 
-#: settings.c:2352
+#: settings.c:2363
 msgid "The screenshots."
 msgstr ""
 
-#: settings.c:2353
+#: settings.c:2364
 msgid "The shader presets (librashader, 64-bit program only)."
 msgstr ""
 
-#: settings.c:2354
+#: settings.c:2365
 msgid "The save states."
 msgstr ""
 
-#: settings.c:2360
+#: settings.c:2371
 msgid "The folder; .\\Name (or an empty box) is the folder beside the program."
 msgstr ""
 
-#: settings.c:2364
+#: settings.c:2375
 msgid "Choose the folder in a window."
 msgstr ""
 
-#: settings.c:2366
+#: settings.c:2377
 msgid "Put every folder back beside the program."
 msgstr ""
 
-#: settings.c:2406
+#: settings.c:2417
 msgid "Choose a folder"
 msgstr ""
 
@@ -8767,995 +9103,999 @@ msgstr ""
 msgid "the classic renderer"
 msgstr ""
 
-#: video.c:1607
+#: video.c:1622
 msgid "Rewind Limit Reached"
 msgstr ""
 
-#: video.c:1608
+#: video.c:1623
 msgid "Rewind  %d.%d s"
 msgstr ""
 
-#: video.c:2348
+#: video.c:2363
 msgid "Monitor %d: %d x %d%s"
 msgstr ""
 
-#: video.c:2350
+#: video.c:2365
 msgid " (main)"
 msgstr ""
 
-#: fbnex.rc:48
+#: fbnex.rc:49
 msgid "&File"
 msgstr ""
 
-#: fbnex.rc:50
+#: fbnex.rc:51
 msgid "&Open Game..."
 msgstr ""
 
-#: fbnex.rc:51
+#: fbnex.rc:52
 msgid "&Game Folder..."
 msgstr ""
 
-#: fbnex.rc:52
+#: fbnex.rc:53
 msgid "&Recent Files"
 msgstr ""
 
-#: fbnex.rc:54
+#: fbnex.rc:55
 msgid "(Empty)"
 msgstr ""
 
-#: fbnex.rc:56
+#: fbnex.rc:57
 msgid "Game &Information..."
 msgstr ""
 
-#: fbnex.rc:58
+#: fbnex.rc:59
 msgid "Open FinalBurn Neo EX &Folder"
 msgstr ""
 
-#: fbnex.rc:60
+#: fbnex.rc:61
 msgid "E&xit"
 msgstr ""
 
-#: fbnex.rc:63
+#: fbnex.rc:64
 msgid "&Emulation"
 msgstr ""
 
-#: fbnex.rc:65
+#: fbnex.rc:66
 msgid "&Pause"
 msgstr ""
 
-#: fbnex.rc:66
+#: fbnex.rc:67
 msgid "S&top"
 msgstr ""
 
-#: fbnex.rc:67
+#: fbnex.rc:68
 msgid "&Reset"
 msgstr ""
 
 #: fbnex.rc:69
-msgid "&Load State"
+msgid "&Clean Reset"
 msgstr ""
 
 #: fbnex.rc:71
+msgid "&Load State"
+msgstr ""
+
+#: fbnex.rc:73
 msgid "Load State from &Selected Slot"
 msgstr ""
 
-#: fbnex.rc:72
+#: fbnex.rc:74
 msgid "Load State from S&lot"
 msgstr ""
 
-#: fbnex.rc:75
+#: fbnex.rc:77
 msgid "Slot &1"
 msgstr ""
 
-#: fbnex.rc:76
+#: fbnex.rc:78
 msgid "Slot &2"
 msgstr ""
 
-#: fbnex.rc:77
+#: fbnex.rc:79
 msgid "Slot &3"
 msgstr ""
 
-#: fbnex.rc:78
+#: fbnex.rc:80
 msgid "Slot &4"
 msgstr ""
 
-#: fbnex.rc:79
+#: fbnex.rc:81
 msgid "Slot &5"
 msgstr ""
 
-#: fbnex.rc:80
+#: fbnex.rc:82
 msgid "Slot &6"
 msgstr ""
 
-#: fbnex.rc:81
+#: fbnex.rc:83
 msgid "Slot &7"
 msgstr ""
 
-#: fbnex.rc:82
+#: fbnex.rc:84
 msgid "Slot &8"
 msgstr ""
 
-#: fbnex.rc:83
+#: fbnex.rc:85
 msgid "Slot &9"
 msgstr ""
 
-#: fbnex.rc:85
+#: fbnex.rc:87
 msgid "Load State from &File..."
 msgstr ""
 
-#: fbnex.rc:86
+#: fbnex.rc:88
 msgid "Load &Backup State"
 msgstr ""
 
-#: fbnex.rc:88
+#: fbnex.rc:90
 msgid "&Newest"
 msgstr ""
 
-#: fbnex.rc:89
+#: fbnex.rc:91
 msgid "&Second Newest"
 msgstr ""
 
-#: fbnex.rc:90
+#: fbnex.rc:92
 msgid "&Third Newest"
 msgstr ""
 
-#: fbnex.rc:92
+#: fbnex.rc:94
 msgid "&Undo Load State"
 msgstr ""
 
-#: fbnex.rc:94
+#: fbnex.rc:96
 msgid "&Save State"
 msgstr ""
 
-#: fbnex.rc:96
+#: fbnex.rc:98
 msgid "Save State to &Selected Slot"
 msgstr ""
 
-#: fbnex.rc:97
+#: fbnex.rc:99
 msgid "Save State to S&lot"
 msgstr ""
 
-#: fbnex.rc:110
+#: fbnex.rc:112
 msgid "Save State to &File..."
 msgstr ""
 
-#: fbnex.rc:111
+#: fbnex.rc:113
 msgid "&Undo Save State"
 msgstr ""
 
-#: fbnex.rc:113
+#: fbnex.rc:115
 msgid "Select State Sl&ot"
 msgstr ""
 
-#: fbnex.rc:126
+#: fbnex.rc:128
 msgid "&Manage States..."
 msgstr ""
 
-#: fbnex.rc:128
+#: fbnex.rc:130
 msgid "&Fast Forward"
 msgstr ""
 
-#: fbnex.rc:129
+#: fbnex.rc:131
 msgid "Rewin&d"
 msgstr ""
 
-#: fbnex.rc:130
+#: fbnex.rc:132
 msgid "Game S&peed"
 msgstr ""
 
-#: fbnex.rc:132
+#: fbnex.rc:134
 msgid "&Slower"
 msgstr ""
 
-#: fbnex.rc:133
+#: fbnex.rc:135
 msgid "&Normal (100%)"
 msgstr ""
 
-#: fbnex.rc:134
+#: fbnex.rc:136
 msgid "&Faster"
 msgstr ""
 
-#: fbnex.rc:137
+#: fbnex.rc:139
 msgid "A&uto Resume"
 msgstr ""
 
-#: fbnex.rc:138
+#: fbnex.rc:140
 msgid "Pause When &Inactive"
 msgstr ""
 
-#: fbnex.rc:141
+#: fbnex.rc:143
 msgid "&View"
 msgstr ""
 
-#: fbnex.rc:143
+#: fbnex.rc:145
 msgid "&View Mode"
 msgstr ""
 
-#: fbnex.rc:145
+#: fbnex.rc:147
 msgid "&List View"
 msgstr ""
 
-#: fbnex.rc:146
+#: fbnex.rc:148
 msgid "&Grid View"
 msgstr ""
 
-#: fbnex.rc:148
+#: fbnex.rc:150
 msgid "Grid &Size"
 msgstr ""
 
-#: fbnex.rc:150
+#: fbnex.rc:152
 msgid "&Tiny"
 msgstr ""
 
-#: fbnex.rc:151
+#: fbnex.rc:153
 msgid "E&xtra Small"
 msgstr ""
 
-#: fbnex.rc:152
+#: fbnex.rc:154
 msgid "&Small"
 msgstr ""
 
-#: fbnex.rc:153
+#: fbnex.rc:155
 msgid "&Medium"
 msgstr ""
 
-#: fbnex.rc:154
+#: fbnex.rc:156
 msgid "Me&dium Large"
 msgstr ""
 
-#: fbnex.rc:155
+#: fbnex.rc:157
 msgid "&Large"
 msgstr ""
 
-#: fbnex.rc:156
+#: fbnex.rc:158
 msgid "Extra L&arge"
 msgstr ""
 
-#: fbnex.rc:159
+#: fbnex.rc:161
 msgid "St&yle"
 msgstr ""
 
-#: fbnex.rc:161
+#: fbnex.rc:163
 msgid "&Classic"
 msgstr ""
 
-#: fbnex.rc:162
+#: fbnex.rc:164
 msgid "&Modern"
 msgstr ""
 
-#: fbnex.rc:164
+#: fbnex.rc:166
 msgid "&Theme"
 msgstr ""
 
-#: fbnex.rc:166
+#: fbnex.rc:168
 msgid "&System"
 msgstr ""
 
-#: fbnex.rc:168
+#: fbnex.rc:170
 msgid "&Light"
 msgstr ""
 
-#: fbnex.rc:169
+#: fbnex.rc:171
 msgid "&Dark"
 msgstr ""
 
-#: fbnex.rc:170
+#: fbnex.rc:172
 msgid "Sapp&hire"
 msgstr ""
 
-#: fbnex.rc:171
+#: fbnex.rc:173
 msgid "&Ruby"
 msgstr ""
 
-#: fbnex.rc:172
+#: fbnex.rc:174
 msgid "&Emerald"
 msgstr ""
 
-#: fbnex.rc:173
+#: fbnex.rc:175
 msgid "Ameth&yst"
 msgstr ""
 
-#: fbnex.rc:174
+#: fbnex.rc:176
 msgid "&Amber"
 msgstr ""
 
-#: fbnex.rc:175
+#: fbnex.rc:177
 msgid "Aq&uamarine"
 msgstr ""
 
-#: fbnex.rc:176
+#: fbnex.rc:178
 msgid "Dia&mond"
 msgstr ""
 
-#: fbnex.rc:179
+#: fbnex.rc:181
 msgid "Tool&bars"
 msgstr ""
 
-#: fbnex.rc:181
+#: fbnex.rc:183
 msgid "&Hide All Bars"
 msgstr ""
 
-#: fbnex.rc:183
+#: fbnex.rc:185
 msgid "Show To&olbar"
 msgstr ""
 
-#: fbnex.rc:184
+#: fbnex.rc:186
 msgid "Show Toolbar &Labels"
 msgstr ""
 
-#: fbnex.rc:185
+#: fbnex.rc:187
 msgid "Toolbar Si&ze"
 msgstr ""
 
-#: fbnex.rc:188
+#: fbnex.rc:190
 msgid "&Normal"
 msgstr ""
 
-#: fbnex.rc:191
+#: fbnex.rc:193
 msgid "Toolbar in Full&screen"
 msgstr ""
 
-#: fbnex.rc:193
+#: fbnex.rc:195
 msgid "Show S&earch Bar"
 msgstr ""
 
-#: fbnex.rc:194
+#: fbnex.rc:196
 msgid "Show F&ilter Bar"
 msgstr ""
 
-#: fbnex.rc:195
+#: fbnex.rc:197
 msgid "Show Stat&us Bar"
 msgstr ""
 
-#: fbnex.rc:197
+#: fbnex.rc:199
 msgid "Game &List"
 msgstr ""
 
-#: fbnex.rc:199
+#: fbnex.rc:201
 msgid "&List Spacing"
 msgstr ""
 
-#: fbnex.rc:201
+#: fbnex.rc:203
 msgid "&Compact"
 msgstr ""
 
-#: fbnex.rc:203
+#: fbnex.rc:205
 msgid "&Expanded"
 msgstr ""
 
-#: fbnex.rc:205
+#: fbnex.rc:207
 msgid "List &Columns"
 msgstr ""
 
-#: fbnex.rc:207
+#: fbnex.rc:209
 msgid "&Favorite"
 msgstr ""
 
-#: fbnex.rc:208
+#: fbnex.rc:210
 msgid "&Name"
 msgstr ""
 
-#: fbnex.rc:209
+#: fbnex.rc:211
 msgid "&Hardware"
 msgstr ""
 
-#: fbnex.rc:210
+#: fbnex.rc:212
 msgid "&Manufacturer"
 msgstr ""
 
-#: fbnex.rc:211
+#: fbnex.rc:213
 msgid "&Genre"
 msgstr ""
 
-#: fbnex.rc:212
+#: fbnex.rc:214
 msgid "&Region"
 msgstr ""
 
-#: fbnex.rc:213
+#: fbnex.rc:215
 msgid "File &Size"
 msgstr ""
 
-#: fbnex.rc:214
+#: fbnex.rc:216
 msgid "File &Type"
 msgstr ""
 
-#: fbnex.rc:215
+#: fbnex.rc:217
 msgid "&Year"
 msgstr ""
 
-#: fbnex.rc:218
+#: fbnex.rc:220
 msgid "Show &Favorites Only"
 msgstr ""
 
-#: fbnex.rc:219
+#: fbnex.rc:221
 msgid "Show &Recently Played"
 msgstr ""
 
-#: fbnex.rc:220
+#: fbnex.rc:222
 msgid "Clean Game &Names"
 msgstr ""
 
-#: fbnex.rc:221
+#: fbnex.rc:223
 msgid "Hide &Incomplete Sets"
 msgstr ""
 
-#: fbnex.rc:222
+#: fbnex.rc:224
 msgid "Group Clones Under &Parent"
 msgstr ""
 
-#: fbnex.rc:223
+#: fbnex.rc:225
 msgid "Show &Grid Lines"
 msgstr ""
 
-#: fbnex.rc:224
+#: fbnex.rc:226
 msgid "Group by Hardwar&e"
 msgstr ""
 
-#: fbnex.rc:225
+#: fbnex.rc:227
 msgid "Show &Letter Strip"
 msgstr ""
 
-#: fbnex.rc:228
+#: fbnex.rc:230
 msgid "Always on &Top"
 msgstr ""
 
-#: fbnex.rc:229
+#: fbnex.rc:231
 msgid "Reset &Window Size"
 msgstr ""
 
-#: fbnex.rc:232
+#: fbnex.rc:234
 msgid "&Video"
 msgstr ""
 
-#: fbnex.rc:234
+#: fbnex.rc:236
 msgid "Window &Size"
 msgstr ""
 
-#: fbnex.rc:247
+#: fbnex.rc:249
 msgid "&Fullscreen"
 msgstr ""
 
-#: fbnex.rc:249
+#: fbnex.rc:251
 msgid "Render Fi&lter"
 msgstr ""
 
-#: fbnex.rc:253
+#: fbnex.rc:255
 msgid "S&caling Filter"
 msgstr ""
 
-#: fbnex.rc:255
+#: fbnex.rc:257
 msgid "&Nearest"
 msgstr ""
 
-#: fbnex.rc:256
+#: fbnex.rc:258
 msgid "Sharp Nea&rest"
 msgstr ""
 
-#: fbnex.rc:257
+#: fbnex.rc:259
 msgid "&Bilinear"
 msgstr ""
 
-#: fbnex.rc:258
+#: fbnex.rc:260
 msgid "&Sharp Bilinear"
 msgstr ""
 
-#: fbnex.rc:259
+#: fbnex.rc:261
 msgid "Bi&cubic"
 msgstr ""
 
-#: fbnex.rc:262
+#: fbnex.rc:264
 msgid "Sha&ders"
 msgstr ""
 
-#: fbnex.rc:265
+#: fbnex.rc:267
 msgid "Preset..."
 msgstr ""
 
-#: fbnex.rc:266
+#: fbnex.rc:268
 msgid "Preset &Browser..."
 msgstr ""
 
-#: fbnex.rc:268
+#: fbnex.rc:270
 msgid "Shader &Parameters..."
 msgstr ""
 
-#: fbnex.rc:269
+#: fbnex.rc:271
 msgid "&Skip Render Filter with Shaders"
 msgstr ""
 
-#: fbnex.rc:272
+#: fbnex.rc:274
 msgid "Visual &Effects"
 msgstr ""
 
-#: fbnex.rc:274
+#: fbnex.rc:276
 msgid "&Dither Smoothing"
 msgstr ""
 
-#: fbnex.rc:275
+#: fbnex.rc:277
 msgid "&Integer Scaling"
 msgstr ""
 
-#: fbnex.rc:276
+#: fbnex.rc:278
 msgid "&Flicker Blending"
 msgstr ""
 
-#: fbnex.rc:277
+#: fbnex.rc:279
 msgid "&Brighten"
 msgstr ""
 
-#: fbnex.rc:278
+#: fbnex.rc:280
 msgid "&Color Correction"
 msgstr ""
 
-#: fbnex.rc:282
+#: fbnex.rc:284
 msgid "Full"
 msgstr ""
 
-#: fbnex.rc:285
+#: fbnex.rc:287
 msgid "Picture Ad&justments..."
 msgstr ""
 
-#: fbnex.rc:286
+#: fbnex.rc:288
 msgid "Sc&anlines"
 msgstr ""
 
-#: fbnex.rc:294
+#: fbnex.rc:296
 msgid "As&pect Ratio"
 msgstr ""
 
-#: fbnex.rc:301
+#: fbnex.rc:303
 msgid "Ro&tation"
 msgstr ""
 
-#: fbnex.rc:308
+#: fbnex.rc:310
 msgid "Frames&kip"
 msgstr ""
 
-#: fbnex.rc:311
+#: fbnex.rc:313
 msgid "Auto (When the Frontend Advises)"
 msgstr ""
 
-#: fbnex.rc:323
+#: fbnex.rc:325
 msgid "Skip 1 Frame out of 2"
 msgstr ""
 
-#: fbnex.rc:324
+#: fbnex.rc:326
 msgid "Skip 2 Frames out of 3"
 msgstr ""
 
-#: fbnex.rc:325
+#: fbnex.rc:327
 msgid "Skip 3 Frames out of 4"
 msgstr ""
 
-#: fbnex.rc:326
+#: fbnex.rc:328
 msgid "Skip 4 Frames out of 5"
 msgstr ""
 
-#: fbnex.rc:327
+#: fbnex.rc:329
 msgid "Skip 5 Frames out of 6"
 msgstr ""
 
-#: fbnex.rc:331
+#: fbnex.rc:333
 msgid "&Renderer"
 msgstr ""
 
-#: fbnex.rc:338
+#: fbnex.rc:340
 msgid "&VSync"
 msgstr ""
 
-#: fbnex.rc:339
+#: fbnex.rc:341
 msgid "Variable Refresh &Rate"
 msgstr ""
 
-#: fbnex.rc:340
+#: fbnex.rc:342
 msgid "Start Game in F&ullscreen"
 msgstr ""
 
-#: fbnex.rc:343
+#: fbnex.rc:345
 msgid "&Audio"
 msgstr ""
 
-#: fbnex.rc:345
+#: fbnex.rc:347
 msgid "&Mute"
 msgstr ""
 
-#: fbnex.rc:346
+#: fbnex.rc:348
 msgid "Tone and &Effects"
 msgstr ""
 
-#: fbnex.rc:348
+#: fbnex.rc:350
 msgid "&LowPass Filter"
 msgstr ""
 
-#: fbnex.rc:350
+#: fbnex.rc:352
 msgid "&Mono Output"
 msgstr ""
 
-#: fbnex.rc:351
+#: fbnex.rc:353
 msgid "&Stereo Width"
 msgstr ""
 
-#: fbnex.rc:358
+#: fbnex.rc:360
 msgid "&Bass Boost"
 msgstr ""
 
-#: fbnex.rc:366
+#: fbnex.rc:368
 msgid "&Overdrive"
 msgstr ""
 
-#: fbnex.rc:367
+#: fbnex.rc:369
 msgid "&Even Out Loudness"
 msgstr ""
 
-#: fbnex.rc:370
+#: fbnex.rc:372
 msgid "&Volume and Latency..."
 msgstr ""
 
-#: fbnex.rc:373
+#: fbnex.rc:375
 msgid "&Input"
 msgstr ""
 
-#: fbnex.rc:375
+#: fbnex.rc:377
 msgid "&Controls..."
 msgstr ""
 
-#: fbnex.rc:376
+#: fbnex.rc:378
 msgid "&Hotkeys..."
 msgstr ""
 
-#: fbnex.rc:377
+#: fbnex.rc:379
 msgid "&Service Keys..."
 msgstr ""
 
-#: fbnex.rc:379
+#: fbnex.rc:381
 msgid "&Per-Game Controls"
 msgstr ""
 
-#: fbnex.rc:380
+#: fbnex.rc:382
 msgid "Enable Bac&kground Input"
 msgstr ""
 
-#: fbnex.rc:383
+#: fbnex.rc:385
 msgid "&Tools"
 msgstr ""
 
-#: fbnex.rc:385
+#: fbnex.rc:387
 msgid "&Cheats..."
 msgstr ""
 
-#: fbnex.rc:386
+#: fbnex.rc:388
 msgid "Chea&t Search..."
 msgstr ""
 
-#: fbnex.rc:388
+#: fbnex.rc:390
 msgid "&Game Options..."
 msgstr ""
 
-#: fbnex.rc:389
+#: fbnex.rc:391
 msgid "Game &Audit..."
 msgstr ""
 
-#: fbnex.rc:391
+#: fbnex.rc:393
 msgid "&Netplay..."
 msgstr ""
 
-#: fbnex.rc:392
+#: fbnex.rc:394
 msgid "Sto&p Netplay"
 msgstr ""
 
-#: fbnex.rc:394
+#: fbnex.rc:396
 msgid "&Record"
 msgstr ""
 
-#: fbnex.rc:396
+#: fbnex.rc:398
 msgid "Record Animated &GIF"
 msgstr ""
 
-#: fbnex.rc:397
+#: fbnex.rc:399
 msgid "Record &Video + Audio"
 msgstr ""
 
-#: fbnex.rc:398
+#: fbnex.rc:400
 msgid "Record &Audio Only"
 msgstr ""
 
-#: fbnex.rc:400
+#: fbnex.rc:402
 msgid "&Stop Recording"
 msgstr ""
 
-#: fbnex.rc:402
+#: fbnex.rc:404
 msgid "Record &Input..."
 msgstr ""
 
-#: fbnex.rc:403
+#: fbnex.rc:405
 msgid "&Play Input Recording..."
 msgstr ""
 
-#: fbnex.rc:404
+#: fbnex.rc:406
 msgid "Stop Input Recording / Playbac&k"
 msgstr ""
 
-#: fbnex.rc:406
+#: fbnex.rc:408
 msgid "&Save Screenshot"
 msgstr ""
 
-#: fbnex.rc:409
+#: fbnex.rc:411
 msgid "&Options"
 msgstr ""
 
-#: fbnex.rc:411
+#: fbnex.rc:413
 msgid "&Settings..."
 msgstr ""
 
-#: fbnex.rc:413
+#: fbnex.rc:415
 msgid "&Language"
 msgstr ""
 
-#: fbnex.rc:415
+#: fbnex.rc:417
 msgid "English"
 msgstr ""
 
-#: fbnex.rc:419
+#: fbnex.rc:421
 msgid "&Help"
 msgstr ""
 
-#: fbnex.rc:421
+#: fbnex.rc:423
 msgid "&Keyboard Shortcuts"
 msgstr ""
 
-#: fbnex.rc:422
+#: fbnex.rc:424
 msgid "&User Guide"
 msgstr ""
 
-#: fbnex.rc:423
-msgid "&Check for Core Update..."
+#: fbnex.rc:425
+msgid "&Check for Core Updates..."
 msgstr ""
 
-#: fbnex.rc:424
+#: fbnex.rc:426
 msgid "&About FinalBurn Neo EX"
 msgstr ""
 
-#: fbnex.rc:434
+#: fbnex.rc:436
 msgid "About FinalBurn Neo EX"
 msgstr ""
 
-#: fbnex.rc:445
+#: fbnex.rc:447
 msgid "Manage Save States"
 msgstr ""
 
-#: fbnex.rc:449
+#: fbnex.rc:451
 msgid "Slot 0 (Empty)"
 msgstr ""
 
-#: fbnex.rc:451
+#: fbnex.rc:453
 msgid "Slot 1 (Empty)"
 msgstr ""
 
-#: fbnex.rc:453
+#: fbnex.rc:455
 msgid "Slot 2 (Empty)"
 msgstr ""
 
-#: fbnex.rc:455
+#: fbnex.rc:457
 msgid "Slot 3 (Empty)"
 msgstr ""
 
-#: fbnex.rc:457
+#: fbnex.rc:459
 msgid "Slot 4 (Empty)"
 msgstr ""
 
-#: fbnex.rc:459
+#: fbnex.rc:461
 msgid "Slot 5 (Empty)"
 msgstr ""
 
-#: fbnex.rc:461
+#: fbnex.rc:463
 msgid "Slot 6 (Empty)"
 msgstr ""
 
-#: fbnex.rc:463
+#: fbnex.rc:465
 msgid "Slot 7 (Empty)"
 msgstr ""
 
-#: fbnex.rc:465
+#: fbnex.rc:467
 msgid "Slot 8 (Empty)"
 msgstr ""
 
-#: fbnex.rc:467
+#: fbnex.rc:469
 msgid "Slot 9 (Empty)"
 msgstr ""
 
-#: fbnex.rc:468
+#: fbnex.rc:470
 msgid "Left-click a slot to load it, double-click an empty one to save to it. Right-click for options."
 msgstr ""
 
-#: fbnex.rc:474
+#: fbnex.rc:476
 msgid "Netplay"
 msgstr ""
 
-#: fbnex.rc:477
+#: fbnex.rc:479
 msgid "Host a Game"
 msgstr ""
 
-#: fbnex.rc:478
+#: fbnex.rc:480
 msgid "Port:"
 msgstr ""
 
-#: fbnex.rc:486
+#: fbnex.rc:488
 msgid "&Host"
 msgstr ""
 
-#: fbnex.rc:488
+#: fbnex.rc:490
 msgid "Open the Port on My Router Automatically (UPnP)"
 msgstr ""
 
-#: fbnex.rc:489
+#: fbnex.rc:491
 msgid "Two PCs: two players on each (the host Players 1 and 3, the guest 2 and 4). Three or four PCs: one player on each, with their own Player 1 keys."
 msgstr ""
 
-#: fbnex.rc:491
+#: fbnex.rc:493
 msgid "Join a Game"
 msgstr ""
 
-#: fbnex.rc:492
+#: fbnex.rc:494
 msgid "&Find Hosts"
 msgstr ""
 
-#: fbnex.rc:500
+#: fbnex.rc:502
 msgid "&Join"
 msgstr ""
 
-#: fbnex.rc:516
+#: fbnex.rc:518
 msgid "Volume and Latency"
 msgstr ""
 
-#: fbnex.rc:519
+#: fbnex.rc:521
 msgid "Volume"
 msgstr ""
 
-#: fbnex.rc:527
+#: fbnex.rc:529
 msgid "Live Level"
 msgstr ""
 
-#: fbnex.rc:530
+#: fbnex.rc:532
 msgid "The game's own sound is made by FinalBurn Neo; its levels are in the game's options (Tools > Game Options)."
 msgstr ""
 
-#: fbnex.rc:534
+#: fbnex.rc:536
 msgid "OK"
 msgstr ""
 
-#: fbnex.rc:570
+#: fbnex.rc:572
 msgid "User Guide"
 msgstr ""
 
-#: fbnex.rc:585
+#: fbnex.rc:587
 msgid "Changed only"
 msgstr ""
 
-#: fbnex.rc:589
+#: fbnex.rc:591
 msgid "Reset This One"
 msgstr ""
 
-#: fbnex.rc:592
+#: fbnex.rc:594
 msgid "Save Cheats for Next Start"
 msgstr ""
 
-#: fbnex.rc:618
+#: fbnex.rc:620
 msgid "Change Value"
 msgstr ""
 
-#: fbnex.rc:621
+#: fbnex.rc:623
 msgid "Change value to:"
 msgstr ""
 
-#: fbnex.rc:649
+#: fbnex.rc:651
 msgid "Scan Again"
 msgstr ""
 
-#: fbnex.rc:650
+#: fbnex.rc:652
 msgid "Save Report..."
 msgstr ""
 
-#: fbnex.rc:672
+#: fbnex.rc:674
 msgid "Cheat Search"
 msgstr ""
 
-#: fbnex.rc:682
+#: fbnex.rc:684
 msgid "First Scan"
 msgstr ""
 
-#: fbnex.rc:683
+#: fbnex.rc:685
 msgid "Next Scan"
 msgstr ""
 
-#: fbnex.rc:684
+#: fbnex.rc:686
 msgid "Undo Scan"
 msgstr ""
 
-#: fbnex.rc:687
+#: fbnex.rc:689
 msgid "Unfreeze All"
 msgstr ""
 
-#: fbnex.rc:690
+#: fbnex.rc:692
 msgid "Swap Pairs"
 msgstr ""
 
-#: fbnex.rc:691
+#: fbnex.rc:693
 msgid "Add Cheat"
 msgstr ""
 
-#: fbnex.rc:724
+#: fbnex.rc:726
 msgid "Service Keys"
 msgstr ""
 
-#: fbnex.rc:727
+#: fbnex.rc:729
 msgid "Keys and gamepad buttons for the service and test buttons of a cabinet. A game that uses one of them names it here while it runs. Click a key box and press the key (Backspace or Delete clears it); click a pad button and press the button on Player 1's gamepad (Esc cancels; Shift+click clears it)."
 msgstr ""
 
-#: fbnex.rc:923
+#: fbnex.rc:925
 msgid "Picture Adjustments"
 msgstr ""
 
-#: fbnex.rc:983
+#: fbnex.rc:985
 msgid "Data Folders"
 msgstr ""
 
-#: fbnex.rc:1009
+#: fbnex.rc:1011
 msgid "Game Folders:"
 msgstr ""
 
-#: fbnex.rc:1011
+#: fbnex.rc:1013
 msgid "Add Directory..."
 msgstr ""
 
-#: fbnex.rc:1012
+#: fbnex.rc:1014
 msgid "Remove"
 msgstr ""
 
-#: fbnex.rc:1013
+#: fbnex.rc:1015
 msgid "Scan Subfolders"
 msgstr ""
 
-#: fbnex.rc:1014
+#: fbnex.rc:1016
 msgid "Exclude Directories:"
 msgstr ""
 
-#: fbnex.rc:1047
+#: fbnex.rc:1049
 msgid "Shader Parameters"
 msgstr ""
 
-#: fbnex.rc:1055
+#: fbnex.rc:1057
 msgid "Reset This"
 msgstr ""
 
-#: fbnex.rc:1056
+#: fbnex.rc:1058
 msgid "Reset All"
 msgstr ""
 
-#: fbnex.rc:1063
+#: fbnex.rc:1065
 msgid "Shader Preset Browser"
 msgstr ""
 
-#: fbnex.rc:1068
+#: fbnex.rc:1070
 msgid "Open Folder"
 msgstr ""
 
-#: fbnex.rc:1072
+#: fbnex.rc:1074
 msgid "Parameters..."
 msgstr ""
 
-#: fbnex.rc:1142
+#: fbnex.rc:1144
 msgid "Hotkeys"
 msgstr ""
 
-#: fbnex.rc:1145
+#: fbnex.rc:1147
 msgid "Disable Hotkeys"
 msgstr ""
 
-#: fbnex.rc:1173
+#: fbnex.rc:1175
 msgid "Gamepad hotkeys only work while the Hold Button (first row) is held"
 msgstr ""
 
-#: fbnex.rc:1175
+#: fbnex.rc:1177
 msgid "Assign..."
 msgstr ""
 

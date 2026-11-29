@@ -196,7 +196,7 @@ $(OBJDIR)/xbrz_glue.o: $(GUIDIR)/xbrz_glue.cpp $(GUIDIR)/xbrz_glue.h $(XBRZDIR)/
 $(OBJDIR)/mmpx_ex.o: $(GUIDIR)/mmpx_ex.cpp
 	$(CXX) -c $(CXXFLAGS) $< -o $@
 
-$(OBJDIR)/fbnex_res.o: $(GUIDIR)/fbnex.rc $(GUIDIR)/resource.h $(GUIDIR)/fbnex.manifest $(GUIDIR)/fbnex.ico $(GUIDIR)/logo_fbnex.png $(GUIDIR)/pac_png.png $(GUIDIR)/pac_gif.gif $(GUIDIR)/pad_standard.bin $(GUIDIR)/pad_neogeo.bin $(GUIDIR)/pad_capcom.bin $(GUIDIR)/pad_sega.bin $(GUIDIR)/games.bin $(GUIDIR)/crcs.bin $(GUIDIR)/controllerdb.bin
+$(OBJDIR)/fbnex_res.o: $(GUIDIR)/fbnex.rc $(GUIDIR)/resource.h $(GUIDIR)/fbnex.manifest $(GUIDIR)/fbnex.ico $(GUIDIR)/logo_fbnex.png $(GUIDIR)/pac_png.png $(GUIDIR)/pac_gif.gif $(GUIDIR)/pad_standard.bin $(GUIDIR)/pad_neogeo.bin $(GUIDIR)/pad_capcom.bin $(GUIDIR)/pad_sega.bin $(GUIDIR)/pad_atomiswave.bin $(GUIDIR)/games.bin $(GUIDIR)/crcs.bin $(GUIDIR)/controllerdb.bin
 	$(WINDRES) -I$(GUIDIR) $< -O coff -o $@
 
 # make pot: Languages/Template.pot again from the source (run it after the text of the program changed)

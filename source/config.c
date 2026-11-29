@@ -158,7 +158,8 @@ void set_config_defaults(void)
   gui.hiscores            = 1;
   gui.neogeo_mode         = 0;
   gui.memcard             = 0;
-  gui.patched = gui.cpu_clock = gui.analog_speed = gui.diag_input = gui.core_xhair = gui.gun_pointer = 0;
+  gui.patched = gui.cpu_clock = gui.analog_speed = gui.diag_input = gui.core_xhair = 0;
+  gui.gun_pointer = 1;                    /* over the picture with a light gun: the program's crosshair */
   gui.four_way            = 0;
   gui.auto_gun            = 0;
   gui.svc_key[0] = VK_F9; gui.svc_key[1] = VK_F11; gui.svc_key[2] = 0; gui.svc_key[3] = 0;
@@ -634,7 +635,7 @@ void config_load(void)
   gui.filter_genre_on = ini_get("general", "filter_genre_on", 0) ? 1 : 0;
   ini_get_str("general", "filter_gtype", gui.filter_gtype, sizeof(gui.filter_gtype));
   gui.pad_layout = ini_get("input", "pad_layout", 0);
-  if (gui.pad_layout < 0 || gui.pad_layout > 4) gui.pad_layout = 0;           /* (5 was the Nintendo picture: gone) */
+  if (gui.pad_layout < 0 || gui.pad_layout > 5) gui.pad_layout = 0;           /* (5 is the Atomiswave picture) */
   ini_get_str("general", "filter_region", gui.filter_region, sizeof(gui.filter_region));
   gui.browser_col_hidden = ini_get("video", "browser_col_hidden", gui.browser_col_hidden);
   gui.browser_col_extra = ini_get("video", "browser_col_extra", gui.browser_col_extra) & 63;   /* Genre, Region, File Size, File Type, Year, Developer, Publisher, Players */
@@ -914,6 +915,7 @@ void config_load(void)
   }
   config.gun_cursor[0] = config.gun_cursor[1] = (uint8)(ini_get("input", "gun_cursor", config.gun_cursor[0]) ? 1 : 0);
   gui.gun_pointer = clampi(ini_get("input", "gun_pointer", config.gun_cursor[0] ? 1 : 0), 0, 2);      /* (a setting of an earlier build had only the crosshair on or off) */
+  if (ini_get("general", "defaults_rev", 0) < 6 && gui.gun_pointer == 0) gui.gun_pointer = 1;          /* (the crosshair became the default: the arrow an earlier build saved as its default goes) */
   config.gun_cursor[0] = config.gun_cursor[1] = (uint8)(gui.gun_pointer == 1);
 
   /* --- behavior --- */
@@ -1249,7 +1251,7 @@ void config_save(void)
   ini_put("general", "osd", gui.osd);
   ini_put("video", "fullscreen", gui.fullscreen);
   ini_put("video", "fullscreen_on_load", gui.fullscreen_on_load);
-  ini_put("general", "defaults_rev", 5);
+  ini_put("general", "defaults_rev", 6);
 
   ini_put("window", "x", gui.window_x);
   ini_put("window", "y", gui.window_y);

@@ -210,6 +210,7 @@ static int input_layout(void)
   if (gui.pad_layout == 2) return 4;
   if (gui.pad_layout == 3) return 6;
   if (gui.pad_layout == 4) return 7;
+  if (gui.pad_layout == 5) return 8;
   static const char *const capcom[] = { "CPS" };
   static const char *const sega[] = { "Genesis", "Mega Drive", "Megadrive" };         /* (the pad of the Mega Drive only: the Sega arcade boards are on the standard picture, as every other board) */
   char path[GUI_PATH_LEN], hw[80];
@@ -218,6 +219,7 @@ static int input_layout(void)
   /* Only while a game runs: the hardware first (the names a game gives its buttons cannot tell it: a Neo Geo game also names B5 to B8
      "Buttons AB", "Buttons CD" and so on). Without a running game the picture is the standard one, whatever is picked in the list. */
   if (!emu_running) return 0;
+  if (fb_core_is_flycast()) return 8;               /* an Atomiswave game: its own picture, with the five buttons A B C D E */
   lstrcpynA(path, emu_rom_path(), sizeof(path));
   browser_hardware_for_path(path, hw, sizeof(hw));
   if (hw[0])
@@ -271,6 +273,15 @@ static void input_update_note(HWND dlg)
 static void input_update_names(HWND dlg)
 {
   input_update_note(dlg);
+  {                                                      /* SOCD is a setting of the FinalBurn Neo core: grayed for an Atomiswave game */
+    int on = !(emu_running && fb_core_is_flycast());
+
+    if (IsWindowEnabled(GetDlgItem(dlg, IDC_INPUT_SOCD)) != on)
+    {
+      EnableWindow(GetDlgItem(dlg, IDC_INPUT_SOCD), on);
+      EnableWindow(GetDlgItem(dlg, IDC_INPUT_SOCDLABEL), on);
+    }
+  }
   {
     int lay = input_layout();
 
@@ -348,10 +359,11 @@ static const short input_hotspot[PAD_KEYS][2] =
 static const int input_face_core[8] = { PAD_X, PAD_Y, PAD_Z, PAD_H, PAD_A, PAD_B, PAD_C, PAD_G };
 static const int input_face_std[8]  = { PAD_Y, PAD_C, PAD_Z, PAD_H, PAD_A, PAD_B, PAD_X, PAD_G };
 static const int input_face_neo[8]  = { PAD_C, PAD_Z, PAD_G, PAD_H, PAD_A, PAD_B, PAD_X, PAD_Y };
+static const int input_face_aw[8]   = { PAD_A, PAD_X, PAD_C, PAD_H, PAD_B, PAD_Y, PAD_Z, PAD_G };   /* Atomiswave: A C E over B D (the spots of the last three are empty) */
 
 static const int *input_face_ids(void)
 {
-  return inp.layout == 0 ? input_face_std : inp.layout == 4 ? input_face_neo : input_face_core;
+  return inp.layout == 0 ? input_face_std : inp.layout == 4 ? input_face_neo : inp.layout == 8 ? input_face_aw : input_face_core;
 }
 
 /* Where a button is on the picture, in thousandths of its width (axis 0) and height (axis 1). */
@@ -362,7 +374,7 @@ static int input_hot(int pad, int axis)
   int s;
 
   for (s = 0; s < 8; s++)
-    if (ids[s] == pad) return axis ? (s < 4 ? 389 : 611) : slot_x[s];
+    if (ids[s] == pad) return axis ? (s < 4 ? 389 : 611) : (inp.layout == 8 && s >= 4 ? slot_x[s - 4] : slot_x[s]);       /* (the Atomiswave picture has B under A and D under C) */
   return input_hotspot[pad][axis];
 }
 
@@ -383,7 +395,7 @@ static void input_redraw_picture(HWND dlg)
    compressed and premultiplied (pad_standard.bin), so it blends onto either theme. */
 static HBITMAP input_make_picture(int dw, int dh, int layout)      /* layout: 0 the plain one, 4 four buttons (Neo Geo), 6 six buttons (Capcom), 7 six buttons (Sega)*/
 {
-  HRSRC res = FindResourceA(NULL, MAKEINTRESOURCEA(layout == 4 ? IDR_PADIMG_NEOGEO : layout == 6 ? IDR_PADIMG_CAPCOM : layout == 7 ? IDR_PADIMG_SEGA : IDR_PADIMG_STANDARD), (LPCSTR)RT_RCDATA);
+  HRSRC res = FindResourceA(NULL, MAKEINTRESOURCEA(layout == 4 ? IDR_PADIMG_NEOGEO : layout == 6 ? IDR_PADIMG_CAPCOM : layout == 7 ? IDR_PADIMG_SEGA : layout == 8 ? IDR_PADIMG_ATOMISWAVE : IDR_PADIMG_STANDARD), (LPCSTR)RT_RCDATA);
   const unsigned char *src;
   unsigned char *raw, *dst;
   BITMAPINFO bi;
@@ -517,7 +529,8 @@ static void input_place_face(HWND dlg)
 {
   static const char *const neo_name[PAD_KEYS] = { "", "", "", "", "A", "B", "AB", "C", "D", "CD", "", "", "ABC", "BCD" };      /* (by button: B1 B2 B5 B3 B4 B6 ... B7 B8) */
   static const char *const cap_name[PAD_KEYS] = { "", "", "", "", "LK", "MK", "HK", "LP", "MP", "HP", "", "", "3K", "3P" };      /* (the Capcom picture: punches on the top row, kicks under them) */
-  static const char *const seg_name[PAD_KEYS] = { "", "", "", "", "A", "B", "C", "X", "Y", "Z", "", "", "L", "R" };            /* (the Sega pad: X Y Z over A B C; B7 and B8 are the L and R of a Saturn pad) */
+  static const char *const seg_name[PAD_KEYS] = { "", "", "", "", "A", "B", "C", "X", "Y", "Z", "", "", "L", "R" };
+  static const char *const aw_name[PAD_KEYS]  = { "", "", "", "", "A", "B", "E", "C", "D", "", "", "", "", "" };      /* (the Atomiswave board: A B C D E, E being the core's R: B5) */
   const int *ids = input_face_ids();
   int s, sx = dlg ? gui_scroll_x(dlg) : 0, sy = dlg ? gui_scroll_y(dlg) : 0;
 
@@ -531,11 +544,22 @@ static void input_place_face(HWND dlg)
     {
       SetRect(&inp.label[li].rc, x + IS(22) - (facegrid.fpitch - IS(24) - facegrid.fbw) - IS(22), by + (facegrid.bh - IS(16)) / 2, x + IS(22), by + (facegrid.bh - IS(16)) / 2 + IS(16));         /* (all the room between the button before and this one) */
       {
-        const char *const *names = inp.layout == 4 ? neo_name : inp.layout == 6 ? cap_name : inp.layout == 7 ? seg_name : NULL;
+        const char *const *names = inp.layout == 4 ? neo_name : inp.layout == 6 ? cap_name : inp.layout == 7 ? seg_name : inp.layout == 8 ? aw_name : NULL;
 
         const char *nm = names && names[id][0] ? names[id] : input_button_label(id);
 
-        gui_snprintf(inp.label[li].text, (int)sizeof(inp.label[li].text), "%s:", nm);          /* (a translation can be longer than the room: it is cut, not run over) */
+        if (inp.layout == 8 && (id == PAD_Z || id == PAD_G || id == PAD_H)) inp.label[li].text[0] = '\0';          /* (no button of the board there: no name either) */
+        else gui_snprintf(inp.label[li].text, (int)sizeof(inp.label[li].text), "%s:", nm);          /* (a translation can be longer than the room: it is cut, not run over) */
+      }
+    }
+    if (inp.ports == 0)                    /* (on the Extras tab these controls are hidden whatever the layout is: the tab puts them back as they were) */
+    {
+      int hide = inp.layout == 8 && (id == PAD_Z || id == PAD_G || id == PAD_H);      /* (the Atomiswave board has no button there) */
+
+      if (hide || IsWindowVisible(dlg))
+      {
+        ShowWindow(GetDlgItem(dlg, IDC_INPUT_LABEL_BASE + id), hide ? SW_HIDE : SW_SHOWNA);
+        ShowWindow(GetDlgItem(dlg, IDC_INPUT_TURBO_BASE + id), hide ? SW_HIDE : SW_SHOWNA);
       }
     }
     SetWindowPos(GetDlgItem(dlg, IDC_INPUT_LABEL_BASE + id), NULL, x + IS(24) - sx, by - sy, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);           /* (the window may be scrolled: the controls are where the scroll bars put them) */
@@ -779,7 +803,7 @@ static void input_paint(HWND dlg)
   }
 
   /* A running game that has fewer buttons than the picture (many arcade games have one, two or three) dims the buttons it does not name. */
-  if (inp.picture && emu_running)
+  if (inp.picture && emu_running && inp.layout != 8)        /* (the Atomiswave picture has only the buttons of the board) */
   {
     int k, named = 0, used[8], known = 0;
 
@@ -1056,10 +1080,11 @@ static void input_resolve_conflicts(int sel, int is_key, padmask_t value)
 static const int input_auto_core[] = { PAD_UP, PAD_DOWN, PAD_LEFT, PAD_RIGHT, PAD_START, PAD_MODE, PAD_A, PAD_B, PAD_X, PAD_Y, PAD_C, PAD_Z, -1 };
 static const int input_auto_rows[] = { PAD_UP, PAD_DOWN, PAD_LEFT, PAD_RIGHT, PAD_START, PAD_MODE, PAD_A, PAD_B, PAD_C, PAD_X, PAD_Y, PAD_Z, -1 };
 static const int input_auto_neo[]  = { PAD_UP, PAD_DOWN, PAD_LEFT, PAD_RIGHT, PAD_START, PAD_MODE, PAD_A, PAD_B, PAD_X, PAD_Y, -1 };
+static const int input_auto_aw[]   = { PAD_UP, PAD_DOWN, PAD_LEFT, PAD_RIGHT, PAD_START, PAD_MODE, PAD_A, PAD_B, PAD_X, PAD_Y, PAD_C, -1 };     /* Atomiswave: A B C D E */
 
 static const int *input_auto_order_now(void)
 {
-  return (inp.layout == 6 || inp.layout == 7) ? input_auto_rows : inp.layout == 4 ? input_auto_neo : input_auto_core;
+  return (inp.layout == 6 || inp.layout == 7) ? input_auto_rows : inp.layout == 4 ? input_auto_neo : inp.layout == 8 ? input_auto_aw : input_auto_core;
 }
 
 static int input_auto_next(int sel)
@@ -2518,30 +2543,32 @@ static int prof_load(HWND dlg, const char *name)
 static void input_follow_map(t_pad_map *m, int lay)
 {
   static const int face[6] = { PAD_A, PAD_B, PAD_C, PAD_X, PAD_Y, PAD_Z };
-  padmask_t set[3][PAD_KEYS], *target;
+  padmask_t set[5][PAD_KEYS], *target;
   int v, k, match = -1;
 
   gui_input_default_buttons(m->device, set[0]);                  /* the Standard layout's */
-  memcpy(set[1], set[0], sizeof(set[0])); gui_input_layout_buttons(4, set[1]);     /* Neo Geo, Capcom */
+  memcpy(set[1], set[0], sizeof(set[0])); gui_input_layout_buttons(4, set[1]);     /* Neo Geo (AB and CD with no button) */
   memcpy(set[2], set[0], sizeof(set[0])); gui_input_layout_buttons(7, set[2]);     /* Sega */
-  for (v = 0; v < 3 && match < 0; v++)
+  memcpy(set[3], set[0], sizeof(set[0])); gui_input_layout_buttons(6, set[3]);     /* Capcom */
+  memcpy(set[4], set[0], sizeof(set[0])); gui_input_layout_buttons(8, set[4]);     /* Atomiswave (A B C D as Neo Geo, E on the Right Bumper) */
+  for (v = 0; v < 5 && match < 0; v++)
   {
     for (k = 0; k < 6; k++) if (m->button[face[k]] != set[v][face[k]]) break;
     if (k == 6) match = v;
   }
   if (match >= 0)                                                /* (else set by hand) */
   {
-    target = (lay == 4 || lay == 6) ? set[1] : lay == 7 ? set[2] : set[0];
+    target = lay == 4 ? set[1] : lay == 8 ? set[4] : lay == 6 ? set[3] : lay == 7 ? set[2] : set[0];
     for (k = 0; k < 6; k++) m->button[face[k]] = target[face[k]];
   }
 
   /* The keyboard keys of the fire buttons (Player 1's defaults, the numeric keypad) follow the picture the same way. */
   {
-    static const int lays[3] = { 0, 4, 6 };                      /* (6 and 7 have the same keys) */
-    int keyset[3][PAD_KEYS], kmatch = -1, tl = lay == 4 ? 1 : (lay == 6 || lay == 7) ? 2 : 0;
+    static const int lays[4] = { 0, 4, 6, 8 };                   /* (6 and 7 have the same keys; 8 is the Atomiswave one: Neo Geo's and Numpad 3 for E) */
+    int keyset[4][PAD_KEYS], kmatch = -1, tl = lay == 8 ? 3 : lay == 4 ? 1 : (lay == 6 || lay == 7) ? 2 : 0;
 
-    for (v = 0; v < 3; v++) { memcpy(keyset[v], m->key, sizeof(keyset[v])); gui_input_default_keys(lays[v], keyset[v]); }
-    for (v = 0; v < 3 && kmatch < 0; v++)
+    for (v = 0; v < 4; v++) { memcpy(keyset[v], m->key, sizeof(keyset[v])); gui_input_default_keys(lays[v], keyset[v]); }
+    for (v = 0; v < 4 && kmatch < 0; v++)
     {
       for (k = PAD_A; k <= PAD_Z; k++) if (m->key[k] != keyset[v][k]) break;
       if (k > PAD_Z && m->key[PAD_G] == keyset[v][PAD_G] && m->key[PAD_H] == keyset[v][PAD_H]) kmatch = v;
@@ -2913,7 +2940,8 @@ static void input_build(HWND dlg)
     SendMessageA(lc, CB_ADDSTRING, 0, (LPARAM)"4 Buttons (Neo Geo)");
     SendMessageA(lc, CB_ADDSTRING, 0, (LPARAM)"6 Buttons (Capcom)");
     SendMessageA(lc, CB_ADDSTRING, 0, (LPARAM)"6 Buttons (Sega)");
-    SendMessage(lc, CB_SETCURSEL, (WPARAM)(gui.pad_layout < 0 || gui.pad_layout > 4 ? 0 : gui.pad_layout), 0);
+    SendMessageA(lc, CB_ADDSTRING, 0, (LPARAM)"5 Buttons (Atomiswave)");
+    SendMessage(lc, CB_SETCURSEL, (WPARAM)(gui.pad_layout < 0 || gui.pad_layout > 5 ? 0 : gui.pad_layout), 0);
   }
 
   y = yT + FH + IS(12);
@@ -2955,7 +2983,7 @@ static void input_build(HWND dlg)
       { IDC_INPUT_AUTOASSIGN, NULL, "Go through the pad buttons one after another, pressing a key or button for each." },
       { IDC_INPUT_TEST, NULL, "Try your keys: while ticked, the keyboard no longer moves around or presses buttons in this window, so you can press Enter, Tab, Esc and the arrows and see the pad spots light." },
       { IDC_INPUT_PADHK, NULL, "Choose which gamepad button runs each shortcut: fast forward, rewind, save and load state, previous and next slot." },
-      { IDC_INPUT_LAYOUT, "Layout:", "Which picture of the pad is shown (a running game with fewer buttons dims the ones it does not use): Automatic follows the running game, and is the standard picture when no game runs (four buttons for a Neo Geo game, six for a Capcom board, A B C X Y Z for a Mega Drive), or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom) or 6 Buttons (Sega). The colors and the names on the buttons of the picture change." },
+      { IDC_INPUT_LAYOUT, "Layout:", "Which picture of the pad is shown (a running game with fewer buttons dims the ones it does not use): Automatic follows the running game, and is the standard picture when no game runs (four buttons for a Neo Geo game, six for a Capcom board, A B C X Y Z for a Mega Drive, five A B C D E for an Atomiswave game), or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom), 6 Buttons (Sega) or 5 Buttons (Atomiswave). The colors and the names on the buttons of the picture change." },
       { IDC_INPUT_PROFILES, "Profile:", "A saved set of controls: both players' keys and buttons, deadzones, turbo buttons and rate, and the combos. Pick a saved profile from the list, or type a name for a new one. Restore Defaults puts the program's own controls back." },
       { IDC_INPUT_PROFLOAD, NULL, "Load the profile named in the box into this window (OK keeps it). Grayed when no profile is saved." },
       { IDC_INPUT_PROFNEW, NULL, "Make a new profile from this window's controls, under the name typed in the box." },
@@ -3344,7 +3372,7 @@ static INT_PTR CALLBACK input_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
       if (id == IDC_INPUT_LAYOUT && HIWORD(wp) == CBN_SELCHANGE)              /* the layout of the picture is chosen */
       {
         int c = (int)SendDlgItemMessage(dlg, IDC_INPUT_LAYOUT, CB_GETCURSEL, 0, 0);
-        if (c >= 0 && c <= 4)
+        if (c >= 0 && c <= 5)
         {
           int p;
 
@@ -4121,6 +4149,8 @@ static const char user_guide_text[] =
   "\r\n"
   "  Reset (F4):\r\n"
   "   Reset is the board's reset. A DIP switch changed in Game Options is usually read when the game starts, so use Reset after changing one.\r\n"
+  "  Clean Reset:\r\n"
+  "   For Atomiswave games only (grayed for the others and in netplay). Reset keeps the credits of such a game, because the Flycast core keeps what the game saves in a file (Saves\\reicast\\<set>.nvmem) and reads it back when the game restarts. This item asks first, then starts the game again with that file deleted: the credits, the game's own settings and its high scores start again.\r\n"
   "\r\n"
   "  Load State:\r\n"
   "   Load State from Selected Slot (F8) restores the exact moment saved in the selected slot. Load State from Slot (keys 0-9) loads any of the slots 0-9 directly. Load State from File... loads a state file. Load Backup State loads one of the three rolling backups (Settings > Emulation > Backup State). Undo Load State (Ctrl+F8) puts the game back as it was before the last load.\r\n"
@@ -4272,8 +4302,8 @@ static const char user_guide_text[] =
   "  Keyboard Shortcuts (F1), User Guide, About:\r\n"
   "   The list of shortcuts, this guide, and the program's version and credits.\r\n"
   "\r\n"
-  "  Check for Core Update...:\r\n"
-  "   Looks on the libretro build server for a newer FinalBurn Neo core than the one in the Plugins folder (the item is grayed while a game runs: the core is in use then). If there is one it asks first, downloads it, checks that it is a core for this program and puts it in the Plugins folder; the old core is kept as fbneo_libretro-64.dll.bak (-32 in the 32-bit program), so you can put it back by renaming. When it is done it asks whether to restart the program. Nothing is replaced without your Yes, and a core update can change how games behave, so keep the .bak if you want to go back.\r\n";
+  "  Check for Core Updates...:\r\n"
+  "   Looks on the libretro build server for a newer FinalBurn Neo core than the one in the Plugins folder and for a newer Flycast core (the one of the Atomiswave games; it is offered for download too when the Plugins folder has none yet), and shows both in one dialog (the item is grayed while a game runs: the core is in use then). If a core is newer it asks once, downloads the newer ones, checks that it is a core for this program and puts it in the Plugins folder; the old core is kept as fbneo_libretro-64.dll.bak (-32 in the 32-bit program), so you can put it back by renaming. When it is done it asks whether to restart the program. Nothing is replaced without your Yes, and a core update can change how games behave, so keep the .bak if you want to go back.\r\n";
 
 static const char guide_bios_text[] =
   "BIOS AND SET FILES\r\n"
@@ -4293,6 +4323,26 @@ static const char guide_bios_text[] =
 #define GUIDE_MAX_SECTIONS 24
 
 static const char guide_extra_text[] =
+  "ATOMISWAVE GAMES\r\n"
+  "  What They Are:\r\n"
+  "   The sets of the Sammy Atomiswave board: Metal Slug 6, The King of Fighters XI and NeoWave, Samurai Shodown VI, NeoGeo Battle Coliseum, The Rumble Fish 1 and 2, Guilty Gear Isuka and the others. FinalBurn Neo does not emulate that board, so the Flycast core runs them. They are in the game list under the hardware Sammy Atomiswave.\r\n"
+  "  What You Need:\r\n"
+  "   Plugins\\flycast_libretro-64.dll (flycast_libretro-32.dll for the 32-bit program), the BIOS set awbios.zip (zipped) in the System folder, the game's zip named as MAME names it (mslug6.zip), and Direct3D 11 as the renderer (Settings > Video). Flycast draws with the graphics card, so with another renderer the game does not start and a box says so.\r\n"
+  "  What Works:\r\n"
+  "   Render filters, shaders, scanlines, screenshots, recordings, save states, Rewind, Cheat Search and the cheats. The left stick works as the D-pad. Rewind keeps a state about four times a second, so letting go of it can take a moment while the game runs on to the picture that was shown. Run-Ahead is off. Netplay is allowed but has not been tried: both PCs need the same game, core, program and Game Options; the state of the game (37 MB) is compared between them about every two seconds.\r\n"
+  "  Controls:\r\n"
+  "   The board has five buttons, A B C D E. The core names four (A, B, X, Y); the fifth, E (the special attack of KOF XI), is the R button of the pad, which it does not name. The Controls window shows its own 5 Buttons (Atomiswave) picture, A C E over B D (E is Numpad 3 and the Right Bumper by default). Free play is on at first (Flycast's own setting), so no coin is needed.\r\n"
+  "  Service and Test Menu:\r\n"
+  "   It works only when Flycast's own Allow Service Buttons setting is on in Game Options (the service and test buttons are L3 and R3 of the pad). The program does not set it for you.\r\n"
+  "  Light Gun Games:\r\n"
+  "   Ranger Mission, Extreme Hunting 1 and 2, Sports Shooting USA and Sega Clay Challenge: when one starts, Player 1 is made a light gun and the program's crosshair shows over the picture, for that run only (nothing is saved, the next game starts as before).\r\n"
+  "  Cheats:\r\n"
+  "   The Flycast core has no cheats of its own: the program applies them. Add Cheat in the Cheat Search window writes the address into the game's cheat file (System\\fbneo\\cheats\\<set>.ini); start the game again and switch the cheat on in Tools > Cheats. A cheat writes its bytes into the main RAM (addresses from 0C000000) after each frame, a few seconds after the game has started.\r\n"
+  "  Grayed Settings:\r\n"
+  "   The settings that are options of the FinalBurn Neo core and do nothing for these games are grayed while one runs: Run-Ahead, Neo Geo Mode, Memory Card, Allow Patched Romsets, CPU Clock, Analog Speed, Diagnostic Input, the core's crosshair, Core Sample Rate, Sample and FM Interpolation, the low-pass filter, Save High Scores, Force 60 Hz, 32-Bit Color Depth, Frameskip, and SOCD in the Controls window. Your choice is kept for the next FinalBurn Neo game.\r\n"
+  "  Game Options:\r\n"
+  "   Flycast's own settings (alpha sorting, anisotropic filtering, CPU clock and so on). The settings that belong to the Dreamcast (memory cards, cable, language, network) are left out, and so are the picture size, which is the game's own 640 x 480, and threaded rendering, which is kept off.\r\n"
+  "\r\n"
   "CONTROLS WINDOW\r\n"
   "  Where It Is:\r\n"
   "   Input > Controls... or the Controls button on the toolbar. It has a tab for each of the six players and an Extras tab. Players 3 and 4 start with gamepads 3 and 4 and no keyboard keys; Players 5 and 6 (a few games, such as the six-player X-Men, use them) start with no pad and no keys: choose a device and set their keys or buttons. A netplay game has four players.\r\n"
@@ -4308,7 +4358,7 @@ static const char guide_extra_text[] =
   "  Profile:\r\n"
   "   Load, New, Save and Delete keep whole control setups (the keys and buttons of every player, deadzones, turbo rate and combos) in the Profiles folder.\r\n"
   "  Layout (under the picture):\r\n"
-  "   Which picture of the pad is shown. Automatic follows the running game (four buttons for a Neo Geo game, six for a Capcom board, X Y Z over A B C for a Mega Drive) and is the Standard picture when no game runs; or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom) or 6 Buttons (Sega). The picture, the spots you click, and the names and order of the Buttons frame all follow the layout. A running game with fewer buttons than the picture (many arcade games have one to three) shows the unused buttons dimmed.\r\n"
+  "   Which picture of the pad is shown. Automatic follows the running game (four buttons for a Neo Geo game, six for a Capcom board, X Y Z over A B C for a Mega Drive, A C E over B D for an Atomiswave game) and is the Standard picture when no game runs; or choose Standard, 4 Buttons (Neo Geo), 6 Buttons (Capcom), 6 Buttons (Sega) or 5 Buttons (Atomiswave). The picture, the spots you click, and the names and order of the Buttons frame all follow the layout. A running game with fewer buttons than the picture (many arcade games have one to three) shows the unused buttons dimmed.\r\n"
   "  Auto Assign...:\r\n"
   "   Goes through the buttons in turn so you only press the keys: the directions, Start and Coin, then the fire buttons (bottom row first, then the top row; the Neo Geo layout stops after D). Esc stops it.\r\n"
   "  Gamepad Hotkeys...:\r\n"
@@ -5715,7 +5765,7 @@ static INT_PTR CALLBACK gameopt_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
         {
           used = 0;
           for (i = 0; i < fb_option_count() && !used; i++)
-            if (!fb_option_is_cheat(i) && !strcmp(fb_option_cat(i), fb_category_key(k))) used = 1;
+            if (!fb_option_is_cheat(i) && !fb_option_hidden(i) && !strcmp(fb_option_cat(i), fb_category_key(k))) used = 1;      /* (a group whose options are all left out is not offered) */
           if (!used) continue;
           lstrcpynA(gopt_catkey[gopt_ncat], fb_category_key(k), sizeof(gopt_catkey[0]));
           gopt_ncat++;
@@ -6430,14 +6480,24 @@ static INT_PTR CALLBACK about_proc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp)
           "Front end by Hazem Abdelghani (2026), based on Genesis Plus EX.\n"
           "Emulation by FinalBurn Neo (the FBNeo team), which continues FinalBurn Alpha by Dave, FinalBurn by Dave and many others.\n"
           "\n"
-          "FinalBurn Neo has a non-commercial license: this program and the core may not be sold or used commercially.");
+          "FinalBurn Neo has a non-commercial license: this program and the core may not be sold or used commercially. The Atomiswave games are run by Flycast (flyinghead and the Flycast contributors), under the GNU GPL 2 or later.");
         at = strstr(about, "@CORE@");
         if (at)                                 /* the core's own version, read from the library in the Plugins folder */
         {
           char core[200], line[260], tail[1400];
 
-          if (fb_core_info(core, sizeof(core))) _snprintf(line, sizeof(line) - 1, "%s %s\n", tr("Core:"), core);
-          else _snprintf(line, sizeof(line) - 1, "%s\n", tr("No core found in the Plugins folder."));
+          int have_fb = fb_core_info(core, sizeof(core)), have_fc;
+          char fc[200];
+
+          line[0] = '\0';
+          have_fc = fb_core_info_flycast(fc, sizeof(fc));
+          if (!have_fb && !have_fc) _snprintf(line, sizeof(line) - 1, "%s\n", tr("No core found in the Plugins folder."));
+          else
+          {
+            _snprintf(line, sizeof(line) - 1, "%s\n", tr("Cores:"));
+            if (have_fb && strlen(line) + strlen(core) + 2 < sizeof(line)) { strcat(line, core); strcat(line, "\n"); }
+            if (have_fc && strlen(line) + strlen(fc) + 2 < sizeof(line)) { strcat(line, fc); strcat(line, "\n"); }
+          }
           line[sizeof(line) - 1] = '\0';
           FBN_CPY(tail, at + 6);
           lstrcpyA(at, line);

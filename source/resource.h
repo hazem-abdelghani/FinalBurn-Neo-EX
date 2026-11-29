@@ -37,6 +37,7 @@
 #define IDM_EMU_PAUSE             200
 #define IDM_EMU_STOP              203
 #define IDM_EMU_RESET             201
+#define IDM_EMU_RESET_CLEAR       2699  /* Emulation > Reset and Clear Saved Memory (an Atomiswave game: restarts it with the memory it keeps in a file cleared) */
 #define IDM_EMU_REWINDMEM_BASE    2570  /* .. 2574: rewind history size 128, 256, 512, 768 MB, 1 GB */
 #define IDM_EMU_REWIND            259   /* rewind on / off */
 #define IDM_EMU_UNDOLOAD          260   /* put back the game as it was before the last state load */
@@ -170,6 +171,7 @@
 #define IDR_PADIMG_NEOGEO              7007   /* pad_neogeo.bin: the picture for a four-button board (Neo Geo) */
 #define IDR_PADIMG_CAPCOM              7008   /* pad_capcom.bin: the picture for a six-button Capcom board */
 #define IDR_PADIMG_SEGA              7009   /* pad_sega.bin: the picture for a six-button Sega pad (A B C X Y Z) */
+#define IDR_PADIMG_ATOMISWAVE        7010   /* pad_atomiswave.bin: the picture for the five buttons A B C D E of an Atomiswave board */
 #define IDR_RING                 7004
 #define IDR_RINGBLINK            7005
 #define IDR_LOGO                 7006

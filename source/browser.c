@@ -4322,7 +4322,7 @@ static const char *const badge_short[][2] = {
   { "Sega Megadrive", "MD" }, { "Modular System", "Modular" }, { "Atari Gauntlet", "Gauntlet" }, { "TurboGrafx 16", "TG16" },
   { "Test Hardware", "Test" }, { "NeoGeo Pocket", "NGP" }, { "Midway T-Unit", "T-Unit" }, { "MegaSystem 32", "MS32" },
   { "Mega System 1", "MS1" }, { "CPS1 / QSound", "CPS1 QSound" }, { "Sega SG-1000", "SG-1000" }, { "ColecoVision", "Coleco" },
-  { "EPOS Tristar", "EPOS" }, { "Tonkin House", "Tonkin" }
+  { "EPOS Tristar", "EPOS" }, { "Tonkin House", "Tonkin" }, { "Sammy Atomiswave", "Atomiswave" }
 };
 
 static void badge_text(const char *hw, char *out, int out_len)

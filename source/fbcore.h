@@ -23,6 +23,9 @@ void fb_unload(void);
 
 /* 1 while a game is running. */
 int  fb_active(void);
+int  fb_aw_gun_run(void);                 /* an Atomiswave light gun game runs with Player 1 made a light gun by the program (this run only) */
+int  fb_core_is_flycast(void);           /* the game that runs is an Atomiswave set: the Flycast core runs it (it draws with Direct3D 11) */
+int  fb_core_info_flycast(char *out, int len);    /* the same for the Flycast core of the Atomiswave games (0 when it is not in the Plugins folder) */
 int  fb_core_info(char *out, int len);    /* the core in the Plugins folder: its name and version (for the About window); 0 when there is none */
 
 /* 1 when what runs is the core's own error screen (the set is incomplete, unknown or from another version): it says what is wrong, and has no state. */
@@ -30,6 +33,7 @@ int  fb_no_machine(void);
 
 /* Starts the game again from power-on (netplay). 0 when that did not work. */
 int  fb_restart(void);
+int  fb_restart_clear(void);            /* the same, with the saved memory of an Atomiswave game (its credits, settings and high scores: Saves\reicast\<set>.*) deleted between the two */
 
 /* A fingerprint of the machine, to compare the two PCs of a netplay game. */
 unsigned long long fb_state_hash(void);
