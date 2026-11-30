@@ -1426,13 +1426,13 @@ static HWND input_make(HWND dlg, const char *cls, const char *text, DWORD style,
 /* A combo as the window holds it: its trigger and the steps in the order they were clicked -- an action (one of the game buttons,
    perhaps Held for some time) or a pause before the next action. Saved as text: "Pad:Y = Down:H1000+P500+A". */
 typedef struct { int pause, idx, hold, ms; } CBSTEP;     /* pause: a pause of ms; else the action idx (index into cb_game), Held (hold) for ms (0: until you let go of it) */
-typedef struct { char trig[12]; int n; CBSTEP s[24]; } COMBOITEM;
+typedef struct { char trig[12]; int n; CBSTEP s[24]; int player; } COMBOITEM;     /* player: 0 Player 1 (saved with no prefix), 1 Player 2 ("P2:Num7") */
 static const int cb_holds[]  = { 250, 500, 1000, 1500, 2000, 3000, 5000, 10000 };       /* the Hold menu, after "Off" and "Until I Let Go" */
 static const int cb_pauses[] = { 70, 150, 250, 500, 1000, 2000 };                        /* the Pause menu, after "None" */
 #define CB_NHOLDS  ((int)(sizeof(cb_holds) / sizeof(cb_holds[0])))
 #define CB_NPAUSES ((int)(sizeof(cb_pauses) / sizeof(cb_pauses[0])))
 /* The Combos tab's controls outside the 1620-1639 run: Hold, Pause and How It Works (IDs 1649 to 1653). */
-#define CB_EXTRA_ID(id) ((id) >= IDC_CB_HOLDTIME && (id) <= IDC_CB_HELP)
+#define CB_EXTRA_ID(id) (((id) >= IDC_CB_HOLDTIME && (id) <= IDC_CB_HELP) || (id) == IDC_CB_PLAYER)
 static int input_start_page;                 /* which tab Controls opens on: 3 = Combos */
 static COMBOITEM cb_items[12];
 static int       cb_n;
@@ -1459,6 +1459,11 @@ static int cb_key_trig(int vk, char *out)
   if ((vk >= 'A' && vk <= 'Z') || (vk >= '0' && vk <= '9')) { out[0] = (char)vk; out[1] = '\0'; return 1; }
   if (vk >= VK_F1 && vk <= VK_F12) { wsprintfA(out, "F%d", vk - VK_F1 + 1); return 1; }
   if (vk >= VK_NUMPAD0 && vk <= VK_NUMPAD9) { wsprintfA(out, "Num%d", vk - VK_NUMPAD0); return 1; }
+  if (vk == VK_ADD) { lstrcpyA(out, "Num+"); return 1; }
+  if (vk == VK_SUBTRACT) { lstrcpyA(out, "Num-"); return 1; }
+  if (vk == VK_MULTIPLY) { lstrcpyA(out, "Num*"); return 1; }
+  if (vk == VK_DIVIDE) { lstrcpyA(out, "Num/"); return 1; }
+  if (vk == VK_DECIMAL) { lstrcpyA(out, "Num."); return 1; }
   if (vk == VK_SPACE) { lstrcpyA(out, "Space"); return 1; }
   if (vk == VK_UP) { lstrcpyA(out, "Up"); return 1; }
   if (vk == VK_DOWN) { lstrcpyA(out, "Down"); return 1; }
@@ -1481,6 +1486,15 @@ static void cb_label(const char *trig, char *out)
 {
   if (!strncmp(trig, "Pad:", 4)) wsprintfA(out, "Gamepad %s", trig + 4);
   else wsprintfA(out, "Key %s", trig);
+}
+
+/* The trigger as the list shows it, with the player in front when it is not Player 1: "P2 Key Num7". */
+static void cb_row_label(const COMBOITEM *c, char *out)
+{
+  char t[32];
+  cb_label(c->trig, t);
+  if (c->player > 0) wsprintfA(out, "P%d %s", c->player + 1, t);
+  else lstrcpyA(out, t);
 }
 
 /* "1.0", "0.5", "0.25": a time in ms as seconds. */
@@ -1555,10 +1569,15 @@ static void cb_parse(const char *text)
     *eq++ = '\0';
     while (*line == ' ') line++;
     { char *e = line + lstrlenA(line); while (e > line && e[-1] == ' ') *--e = '\0'; }
+    ZeroMemory(&c, sizeof(c));
+    if ((line[0] == 'P' || line[0] == 'p') && line[1] >= '1' && line[1] <= '6' && line[2] == ':')   /* "P2:Num7": Player 2's combo */
+    {
+      c.player = line[1] - '1';
+      line += 3;
+    }
     if (!cb_trig_ok(line)) continue;
     for (j = 0; j < row && lstrcmpiA(cb_items[j].trig, line); j++) { }
     if (j < row) continue;                                      /* a trigger another row has already: ignored */
-    ZeroMemory(&c, sizeof(c));
     lstrcpynA(c.trig, line, sizeof(c.trig));
     for (t = strtok(eq, "+ "); t && c.n < 24; t = strtok(NULL, "+ "))
     {
@@ -1601,6 +1620,7 @@ static int cb_serialize(char *out, int len)
     if (!cb_items[i].trig[0]) continue;
     cb_steps_text(&cb_items[i], 0, m, sizeof(m));
     if (lstrlenA(tmp) + lstrlenA(m) + 20 >= (int)sizeof(tmp)) return 0;
+    if (cb_items[i].player > 0) { char pp[8]; wsprintfA(pp, "P%d:", cb_items[i].player + 1); FBN_CAT(tmp, pp); }
     FBN_CAT(tmp, cb_items[i].trig); FBN_CAT(tmp, " = "); FBN_CAT(tmp, m);
   }
   for (i = lstrlenA(tmp); i > 0 && tmp[i - 1] == ';'; i--) tmp[i - 1] = '\0';
@@ -1641,7 +1661,7 @@ static void cb_fill_list(HWND dlg, int select)
   {
     char lab[40], m[640];
 
-    if (cb_items[i].trig[0]) cb_label(cb_items[i].trig, lab); else lab[0] = '\0';      /* an empty row has only its number */
+    if (cb_items[i].trig[0]) cb_row_label(&cb_items[i], lab); else lab[0] = '\0';      /* an empty row has only its number */
     cb_steps_text(&cb_items[i], 1, m, sizeof(m));
     ListView_SetItemText(l, i, 1, lab);
     ListView_SetItemText(l, i, 2, m);
@@ -1663,6 +1683,8 @@ static void cb_update_buttons(HWND dlg)
   int i, at = cb_work(), acts = (at >= 0) ? cb_actions(&cb_items[at]) : 0;
 
   EnableWindow(GetDlgItem(dlg, IDC_CB_BIND), at >= 0);
+  EnableWindow(GetDlgItem(dlg, IDC_CB_PLAYER), at >= 0);
+  SetDlgItemTextA(dlg, IDC_CB_PLAYER, (at >= 0 && cb_items[at].player > 0) ? "Player 2" : "Player 1");
   for (i = 0; i < CB_ACTIONS; i++) EnableWindow(GetDlgItem(dlg, CB_ACTION_ID(i)), at >= 0 && cb_items[at].trig[0] != 0);
   EnableWindow(GetDlgItem(dlg, IDC_CB_HOLDTIME), acts > 0);
   EnableWindow(GetDlgItem(dlg, IDC_CB_PAUSE), acts > 0);
@@ -1882,7 +1904,8 @@ static int cb_command(HWND dlg, int id, int code)
         MessageBoxA(dlg,
           "1.  Click a row in the list (an empty one for a new combo).\n"
           "2.  Click the Trigger button, then press the key or gamepad button that should set the combo off.\n"
-          "3.  Click the game buttons the combo should press, one after the other. Each click adds a button to the row.\n\n"
+          "3.  Click the game buttons the combo should press, one after the other. Each click adds a button to the row.\n"
+          "4.  The Player button beside the Trigger switches the row between Player 1 and Player 2: whose buttons it presses.\n\n"
           "Hold: opens a menu that makes the button you just added Held. It stays down by itself after the trigger is pressed, for the time you choose, or until you press that button yourself.\n"
           "Pause: opens a menu to wait before the next button starts.\n"
           "Remove Last takes the last button off the row. Delete Combo empties the row.\n\n"
@@ -1893,6 +1916,16 @@ static int cb_command(HWND dlg, int id, int code)
       return 1;
     case IDC_CB_BIND:
       if (code == BN_CLICKED) cb_listen(dlg, !cbl.listen);
+      return 1;
+    case IDC_CB_PLAYER:                                         /* Player 1 / Player 2: whose buttons the selected combo presses */
+      if (code == BN_CLICKED)
+      {
+        int at = cb_work();
+        if (at < 0) return 1;
+        cb_items[at].player = cb_items[at].player ? 0 : 1;
+        if (!cb_changed(dlg, at)) { cb_items[at].player = cb_items[at].player ? 0 : 1; cb_say(dlg, "The saved combos list is full. Remove an action or a combo to make room."); }
+        cb_update_buttons(dlg);
+      }
       return 1;
     case IDC_CB_HOLDTIME:
       if (code == BN_CLICKED) cb_hold_menu(dlg);
@@ -1977,7 +2010,9 @@ static void cb_build(HWND dlg, int M, int cy, int cw)
       ShowWindow(lab, SW_HIDE);
     }
   }
-  h = input_make(dlg, "BUTTON", "", WS_TABSTOP | BS_PUSHBUTTON, fx, cy + IS(18), lw, IS(26), IDC_CB_BIND);
+  h = input_make(dlg, "BUTTON", "", WS_TABSTOP | BS_PUSHBUTTON, fx, cy + IS(18), lw - IS(78), IS(26), IDC_CB_BIND);
+  ShowWindow(h, SW_HIDE);
+  h = input_make(dlg, "BUTTON", "Player 1", WS_TABSTOP | BS_PUSHBUTTON, fx + lw - IS(74), cy + IS(18), IS(74), IS(26), IDC_CB_PLAYER);   /* whose buttons the selected combo presses */
   ShowWindow(h, SW_HIDE);
   for (i = 0; i < CB_ACTIONS; i++)
   {
@@ -2048,6 +2083,7 @@ static void input_ports_view(HWND dlg, int page)     /* 0 the pad, 1 Extras (the
   {
     for (i = IDC_INPUT_CB_FIRST; i <= IDC_INPUT_CB_LAST; i++) ShowWindow(GetDlgItem(dlg, i), SW_HIDE);
     for (i = IDC_CB_HOLDTIME; i <= IDC_CB_HELP; i++) ShowWindow(GetDlgItem(dlg, i), SW_HIDE);
+    ShowWindow(GetDlgItem(dlg, IDC_CB_PLAYER), SW_HIDE);
   }
 
   inp.ports = page;
@@ -2061,6 +2097,7 @@ static void input_ports_view(HWND dlg, int page)     /* 0 the pad, 1 Extras (the
   {
     for (i = IDC_INPUT_CB_FIRST; i <= IDC_INPUT_CB_LAST; i++) ShowWindow(GetDlgItem(dlg, i), SW_SHOW);
     for (i = IDC_CB_HOLDTIME; i <= IDC_CB_HELP; i++) ShowWindow(GetDlgItem(dlg, i), SW_SHOW);
+    ShowWindow(GetDlgItem(dlg, IDC_CB_PLAYER), SW_SHOW);
     if (cb_n) cb_show(dlg, 0); else cb_fill_list(dlg, -1);
   }
   else
@@ -2990,7 +3027,8 @@ static void input_build(HWND dlg)
       { IDC_INPUT_PROFSAVE, NULL, "Save this window's controls into the loaded profile. If you typed another name in the box, it renames the loaded profile to it (it asks)." },
       { IDC_INPUT_PROFDELETE, NULL, "Delete the profile named in the box (it asks first)." },
       { IDC_CB_HELP,        NULL, "A short explanation of how to make a combo, with an example." },
-      { IDC_CB_BIND,        "Trigger:", "The key or gamepad button that sets the combo off. Click here, then press it (Esc or a right click cancels). A letter or digit, F1-F12, Num0-Num9, Space, an arrow key or an XInput pad button can be used." },
+      { IDC_CB_BIND,        "Trigger:", "The key or gamepad button that sets the combo off. Click here, then press it (Esc or a right click cancels). A letter or digit, F1-F12, Num0-Num9, Num+ Num- Num* Num/ Num., Space, an arrow key or an XInput pad button can be used." },
+      { IDC_CB_PLAYER,      "Player:", "Whose buttons the selected combo presses: Player 1 or Player 2. Click to switch. A Player 2 combo shows as P2 in the list." },
       { IDC_CB_HOLDTIME,    "Hold:", "Click it after an action button to make that action Held: it stays down by itself once the trigger has been pressed, for the time you choose in the menu (or until you press that button yourself). Shown as Down(Hold 1.0s)." },
       { IDC_CB_PAUSE,       "Pause:", "Click it between two action buttons to wait before the next action starts, for the time you choose in the menu. Shown as Pause 0.5s. Without one, the action after a Held one starts 70 ms later (Down, then A)." },
       { IDC_CB_UNDO,        NULL, "Take the last action (and the pause before it) off the end of the combo." },
