@@ -18,6 +18,7 @@ IDR_PADIMG_STANDARD RCDATA "pad_standard.bin"
 IDR_PADIMG_NEOGEO RCDATA "pad_neogeo.bin"
 IDR_PADIMG_CAPCOM RCDATA "pad_capcom.bin"
 IDR_PADIMG_SEGA RCDATA "pad_sega.bin"
+IDR_PADIMG_ATOMISWAVE RCDATA "pad_atomiswave.bin"
 IDR_RING RCDATA "pac_png.png"
 IDR_RINGBLINK RCDATA "pac_gif.gif"
 IDR_LOGO RCDATA "logo_fbnex.png"
@@ -65,6 +66,7 @@ BEGIN
     MENUITEM "&Pause\tF2 / Pause",              IDM_EMU_PAUSE
     MENUITEM "S&top\tF3",                       IDM_EMU_STOP
     MENUITEM "&Reset\tF4",                  IDM_EMU_RESET
+    MENUITEM "&Clean Reset",                    IDM_EMU_RESET_CLEAR
     MENUITEM SEPARATOR
     POPUP "&Load State"
     BEGIN
@@ -420,7 +422,7 @@ BEGIN
   BEGIN
     MENUITEM "&Keyboard Shortcuts\tF1",         IDM_HELP_SHORTCUTS
     MENUITEM "&User Guide",                       IDM_HELP_USERGUIDE
-    MENUITEM "&Check for Core Update...",         IDM_HELP_COREUPDATE
+    MENUITEM "&Check for Core Updates...",         IDM_HELP_COREUPDATE
     MENUITEM "&About FinalBurn Neo EX",          IDM_HELP_ABOUT
   END
 END
@@ -1113,8 +1115,8 @@ END
  ****************************************************************************/
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     1,0,0,0
-PRODUCTVERSION  1,0,0,0
+FILEVERSION     1,1,0,0
+PRODUCTVERSION  1,1,0,0
 FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_APP
 BEGIN
@@ -1123,11 +1125,11 @@ BEGIN
     BLOCK "040904E4"
     BEGIN
       VALUE "FileDescription", "FinalBurn Neo EX"
-      VALUE "FileVersion",     "1.0.0"
+      VALUE "FileVersion",     "1.1.0"
       VALUE "InternalName",    "FinalBurn Neo EX"
       VALUE "OriginalFilename","FinalBurn Neo EX.exe"
       VALUE "ProductName",     "FinalBurn Neo EX"
-      VALUE "ProductVersion",  "1.0.0"
+      VALUE "ProductVersion",  "1.1.0"
       VALUE "LegalCopyright",  "Copyright (C) 2026 Hazem Abdelghani"
     END
   END

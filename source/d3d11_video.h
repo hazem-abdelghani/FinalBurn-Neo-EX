@@ -95,4 +95,10 @@ void d3d11_present(void);
    respectively. */
 int  d3d11_get_frame_resources(void **device, void **context, void **frame_srv);
 
+/* For a libretro core that draws with Direct3D 11 itself (Flycast, for the Atomiswave sets; see fbcore.c). The types are the same as above, void * here. */
+int  d3d11_core_interface(void **device, void **context, int *feature_level, void **d3dcompile);    /* 0 when the device is not up */
+int  d3d11_core_capture(void);        /* the core drew a frame: take the picture it left bound at pixel shader slot 0 (1 when there is one) */
+void d3d11_core_release(void);        /* let go of that picture */
+int  d3d11_core_read565(unsigned short *dst, int w, int h);          /* that picture read back into dst (RGB565, w x h; what the core drew is cut or filled with black to that size) */
+
 #endif

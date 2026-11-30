@@ -7,7 +7,9 @@ games.bin is a 4-byte little-endian length followed by the zlib-compressed table
 sorted by name, fields separated by TAB: name, full name, parent, year, manufacturer, hardware, status, and (from drvinfo.tsv, made by
 make_drvinfo.py from the core) genre flags (hex), players, family flags (hex), board ROM set, sample set, comment.
 """
-import struct, sys, zlib
+import os, struct, sys, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import add_atomiswave
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
@@ -27,6 +29,7 @@ def main():
         clean = lambda s: s.replace('\\\'', "'").replace('\t', ' ')      # (the list writes an apostrophe as \' in a C string: Mr. Do's Castle)
         extra = info.get(name.lower(), ['0', '0', '0', '', '', ''])
         rows[name.lower()] = '\t'.join([name.lower(), clean(title), parent.lower(), year, clean(maker), clean(hw), status.replace(' ', '')] + extra)
+    add_atomiswave.add_rows(rows, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'atomiswave.h'))      # the Atomiswave sets (the Flycast core runs them)
     text = '\n'.join(rows[k] for k in sorted(rows)) + '\n'
     raw = text.encode('utf-8')
     open(dst, 'wb').write(struct.pack('<i', len(raw)) + zlib.compress(raw, 9))

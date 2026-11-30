@@ -26,7 +26,7 @@ def vgrad(w, h, top, bot):
         g.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
     return g.resize((w, h), Image.BILINEAR)
 
-def render(out_name, COL, LAB):
+def render(out_name, COL, LAB, SKIP=(), MOVE={}):
     w, h = W * S, H * S
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
@@ -75,7 +75,8 @@ def render(out_name, COL, LAB):
     # six buttons: X Y Z in blue, A B C in red, each with its letter
     font = ImageFont.truetype(FONT, 21 * S)
     for name in ("X", "Y", "Z", "H", "A", "B", "C", "G"):
-        x, y = POS[name]
+        if name in SKIP: continue                           # a spot this board has no button at
+        x, y = MOVE.get(name, POS[name])                     # (or put somewhere else)
         r = 25
         base = COL[name]
         light = tuple(min(255, c + 60) for c in base)
@@ -127,6 +128,8 @@ def main():
     # the buttons are named A B C X Y Z G H here: B1 B2 B5 B3 B4 B6 B7 B8
     render("pad_standard.bin", {"A": RED, "B": RED, "C": RED, "X": BLUE, "Y": BLUE, "Z": BLUE, "G": (52, 140, 90), "H": (52, 140, 90)}, STD)      # no game / a layout not known: as it was
     render("pad_neogeo.bin", {"A": RED, "B": YELLOW, "C": GREEN, "G": BLUE, "X": PURPLE, "Y": PURPLE, "Z": PURPLE, "H": PURPLE}, NEO)         # four buttons (Neo Geo): A red, B yellow, C green, D blue (bottom row), the four macros purple (top row)
+    # Atomiswave: five buttons A B C D E (KOF XI shows them as A C E over B D): drawn at the spots X Y Z over A B, the rest left out
+    render("pad_atomiswave.bin", {"X": RED, "Y": GREEN, "Z": PURPLE, "A": YELLOW, "B": BLUE}, {"X": "A", "Y": "C", "Z": "E", "A": "B", "B": "D"}, SKIP=("H", "C", "G"), MOVE={"A": (POS["X"][0], POS["A"][1]), "B": (POS["Y"][0], POS["B"][1])})      # B under A, D under C
     SIX = {"A": RED, "X": RED, "B": GREEN, "Y": GREEN, "C": BLUE, "Z": BLUE, "G": PURPLE, "H": PURPLE}
     render("pad_capcom.bin", SIX, CAP)
     SANWA_GREEN = (0x00, 0xD3, 0x36)                             # the green of the Sanwa OBSF-30 button (#00d336)

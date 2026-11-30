@@ -293,25 +293,36 @@ static int raw_decompress(const void *patch, size_t patch_len, void *data, size_
  * Ring buffer around the compressor -- also a close port of
  * state_manager.c's approach: a byte ring holding variable-length
  * compressed records, oldest evicted first when a new one won't fit.
+ * One ring_t is one such history; the game's own history is one of them
+ * (the blobs of a state, a picture and the sound of each frame), and a
+ * game whose state is very large (Atomiswave, 37 MB) has two: one with
+ * the picture and the sound of every frame, one with a state every few
+ * frames (see the part about it below).
  * ========================================================================== */
 
-static uint8 *ring_data;         /* ring_capacity bytes */
-static uint8 *ring_head;         /* next record gets written here */
-static uint8 *ring_tail;         /* oldest record still held starts here */
-static size_t ring_maxcompsize;  /* raw_maxsize(BLOB_SIZE) + 2*sizeof(size_t) */
-static unsigned ring_entries;
+typedef struct
+{
+  uint8 *data;           /* capacity bytes */
+  uint8 *head;           /* next record gets written here */
+  uint8 *tail;           /* oldest record still held starts here */
+  size_t capacity;
+  size_t blob_size;      /* the full blob this history holds */
+  size_t maxcomp;        /* raw_maxsize(blob_size) + 2*sizeof(size_t) */
+  unsigned entries;
+  uint8 *block_alloc;    /* single allocation backing both blocks below */
+  uint8 *thisblock;      /* the newest full blob pushed/popped so far */
+  uint8 *nextblock;      /* scratch: the blob being built for the next push */
+  int    thisblock_valid;
+} ring_t;
 
-static uint8 *block_alloc;       /* single allocation backing both blocks below */
-static uint8 *thisblock;         /* the newest full blob pushed/popped so far */
-static uint8 *nextblock;         /* scratch: the blob being built for the next push */
-static size_t block_alloc_size;  /* per-block allocation, incl. sentinel + pad */
-static int    thisblock_valid;
+static ring_t R;         /* the game's own history */
 
 static int    ring_ok;
 
 static int    suppress_next_capture;
 
-static int16  reversed_audio[REWIND_AUDIO_FRAMES * 2];
+#define REWIND_AUDIO_MAX 4096          /* the most sound frames of one run of a core that is stored for a step (Flycast hands over 2048 or more at a time) */
+static int16  reversed_audio[REWIND_AUDIO_MAX * 2];
 static int    reversed_audio_frames;
 
 static void write_size_t(void *ptr, size_t val) { memcpy(ptr, &val, sizeof(val)); }
@@ -320,6 +331,173 @@ static size_t read_size_t(const void *ptr)
   size_t v;
   memcpy(&v, ptr, sizeof(v));
   return v;
+}
+
+static int ring_make(ring_t *r, size_t capacity, size_t blob_size)
+{
+  size_t single_block;
+
+  memset(r, 0, sizeof(*r));
+  r->capacity = capacity;
+  r->blob_size = blob_size;
+  r->maxcomp = raw_maxsize(blob_size) + sizeof(size_t) * 2;
+
+  /* ring_push_do()'s eviction loop assumes capacity can always
+     eventually hold at least one full record once enough is evicted --
+     true with room to spare at any realistic capacity, but checked
+     explicitly rather than left as an unstated assumption a future
+     change to the blob size or the capacity could silently break
+     into an infinite loop. */
+  if (r->capacity < r->maxcomp * 4) return 0;
+
+  r->data = (uint8 *)malloc(r->capacity);
+  if (!r->data) return 0;
+
+  /* Each block: the blob size rounded to uint16_t alignment, a sentinel
+     uint16_t just past that (compare loops terminate here if nothing
+     real ever differs first -- thisblock's sentinel is 0, nextblock's
+     is 1, so they can never compare equal to each other), then scan
+     pad so the scalar readahead never leaves memory this file owns. */
+  single_block = ((r->blob_size + 1) & ~(size_t)1) + sizeof(uint16_t) + BLOCK_SCAN_PAD;
+  r->block_alloc = (uint8 *)calloc(single_block * 2, 1);
+  if (!r->block_alloc)
+  {
+    free(r->data);
+    r->data = NULL;
+    return 0;
+  }
+
+  r->thisblock = r->block_alloc;
+  r->nextblock = r->block_alloc + single_block;
+  *(uint16_t *)(r->thisblock + (single_block - BLOCK_SCAN_PAD - sizeof(uint16_t))) = 0;
+  *(uint16_t *)(r->nextblock + (single_block - BLOCK_SCAN_PAD - sizeof(uint16_t))) = 1;
+
+  r->head = r->data + sizeof(size_t);
+  r->tail = r->data + sizeof(size_t);
+  r->entries = 0;
+  r->thisblock_valid = 0;
+  return 1;
+}
+
+static void ring_release(ring_t *r)
+{
+  free(r->data);        r->data = NULL;
+  free(r->block_alloc); r->block_alloc = NULL;
+  r->thisblock = r->nextblock = NULL;
+  r->head = r->tail = NULL;
+  r->entries = 0;
+  r->thisblock_valid = 0;
+}
+
+static void ring_empty(ring_t *r)
+{
+  r->head = r->data + sizeof(size_t);
+  r->tail = r->data + sizeof(size_t);
+  r->entries = 0;
+  r->thisblock_valid = 0;
+}
+
+/* Returns the oldest still-held blob, decompressing it into thisblock in
+   place. Mirrors state_manager_pop(): the very first pop after a push
+   just hands back the full blob that push already had on hand (no
+   decompression needed yet), same as RetroArch's thisblock_valid path. */
+static int ring_pop(ring_t *r, uint8 **out)
+{
+  size_t start;
+  const uint8 *compressed;
+
+  *out = r->thisblock;
+
+  if (r->thisblock_valid)
+  {
+    r->thisblock_valid = 0;
+    r->entries--;
+    return 1;
+  }
+
+  if (r->head == r->tail) return 0;
+
+  start = read_size_t(r->head - sizeof(size_t));
+  if (start + sizeof(size_t) > r->capacity) return 0;
+  compressed = r->data + start + sizeof(size_t);
+
+  if (!raw_decompress(compressed,
+        (size_t)(r->head - sizeof(size_t) - compressed), r->thisblock, r->blob_size))
+    return 0;
+
+  r->head = r->data + start;
+  r->entries--;
+  return 1;
+}
+
+/* Returns the scratch buffer the caller should build the next blob into. */
+static uint8 *ring_push_where(ring_t *r)
+{
+  if (!r->thisblock_valid)
+  {
+    uint8 *ignored;
+    if (ring_pop(r, &ignored))
+    {
+      r->thisblock_valid = 1;
+      r->entries++;
+    }
+  }
+  return r->nextblock;
+}
+
+/* Commits the blob ring_push_where()'s caller just built into nextblock:
+   compresses it against thisblock (the previous full blob) and appends
+   the patch to the ring, evicting the oldest record(s) if needed to fit,
+   then swaps thisblock/nextblock so the just-pushed blob becomes the
+   reference point for the next push. */
+static void ring_push_do(ring_t *r)
+{
+  uint8 *swap;
+
+  if (r->thisblock_valid)
+  {
+    uint8 *compressed;
+    size_t headpos, tailpos, remaining;
+
+    for (;;)
+    {
+      headpos = r->head - r->data;
+      tailpos = r->tail - r->data;
+      remaining = (tailpos + r->capacity - sizeof(size_t) - headpos - 1)
+                  % r->capacity + 1;
+
+      if (remaining > r->maxcomp) break;
+
+      r->tail = r->data + read_size_t(r->tail);
+      r->entries--;
+    }
+
+    compressed = r->head + sizeof(size_t);
+    compressed += raw_compress(r->thisblock, r->nextblock, r->blob_size, compressed);
+
+    if ((size_t)(compressed - r->data) + r->maxcomp > r->capacity)
+    {
+      compressed = r->data;
+      if (r->tail == r->data + sizeof(size_t))
+      {
+        r->tail = r->data + read_size_t(r->tail);
+        r->entries--;
+      }
+    }
+
+    write_size_t(compressed, r->head - r->data);
+    compressed += sizeof(size_t);
+    write_size_t(r->head, compressed - r->data);
+    r->head = compressed;
+  }
+  else
+    r->thisblock_valid = 1;
+
+  swap = r->thisblock;
+  r->thisblock = r->nextblock;
+  r->nextblock = swap;
+
+  r->entries++;
 }
 
 /* The room for the state in each block: FinalBurn Neo's state differs from board to board, so it is asked of the core. */
@@ -333,168 +511,218 @@ static size_t rw_wanted_cap(void)
 
 static int ring_init(void)
 {
-  size_t single_block;
-
   rw_state_cap = rw_wanted_cap();
-  ring_maxcompsize = raw_maxsize(BLOB_SIZE) + sizeof(size_t) * 2;
+  return ring_make(&R, ring_capacity, BLOB_SIZE);
+}
 
-  /* ring_push_do()'s eviction loop assumes capacity can always
-     eventually hold at least one full record once enough is evicted --
-     true with room to spare at any realistic capacity, but checked
-     explicitly rather than left as an unstated assumption a future
-     change to BLOB_SIZE or the capacity constant could silently break
-     into an infinite loop. */
-  if (ring_capacity < ring_maxcompsize * 4) return 0;
+/* ==========================================================================
+ * A game with a very large state (the Atomiswave sets, run by Flycast: 37 MB)
+ *
+ * A copy of such a state at every frame costs more than a frame takes, so
+ * the history is in two parts:
+ *   - RF, for every run of the core: the picture and the sound (and the
+ *     number of the run). They are small, and they are what the rewind
+ *     shows and plays backwards, run after run.
+ *   - RK, every FLY_KEY_EVERY runs: the core's state.
+ * While the rewind key is held only RF is used: the pictures go back one
+ * after the other and the sound plays backwards, and the game itself is not
+ * touched. When the key is let go (the next frame about to run) the newest
+ * state that is not later than the picture on show is loaded, and the core
+ * runs on from there to the run that was shown (a few runs, with the pad as
+ * it is now), so the game goes on from what the player saw.
+ * ========================================================================== */
 
-  ring_data = (uint8 *)malloc(ring_capacity);
-  if (!ring_data) return 0;
+#define FLY_KEY_EVERY   8                 /* a state every 8 runs of the core (about every quarter of a second) */
+#define KF_MAX          8192
 
-  /* Each block: BLOB_SIZE rounded to uint16_t alignment, a sentinel
-     uint16_t just past that (compare loops terminate here if nothing
-     real ever differs first -- thisblock's sentinel is 0, nextblock's
-     is 1, so they can never compare equal to each other), then scan
-     pad so the scalar readahead never leaves memory this file owns. */
-  single_block = ((BLOB_SIZE + 1) & ~(size_t)1) + sizeof(uint16_t) + BLOCK_SCAN_PAD;
-  block_alloc_size = single_block;
-  block_alloc = (uint8 *)calloc(single_block * 2, 1);
-  if (!block_alloc)
-  {
-    free(ring_data);
-    ring_data = NULL;
-    return 0;
-  }
+#define FB_FN_OFF        (0)
+#define FB_VP_OFF        (FB_FN_OFF + sizeof(unsigned))
+#define FB_AUDCOUNT_OFF  (FB_VP_OFF + sizeof(saved_viewport_t))
+#define FB_PIXEL_OFF     (FB_AUDCOUNT_OFF + sizeof(int))
+#define FB_AUDIO_OFF     (FB_PIXEL_OFF + REWIND_PIXEL_SIZE)
+#define FB_SIZE          (FB_AUDIO_OFF + REWIND_AUDIO_MAX * 2 * sizeof(int16))
 
-  thisblock = block_alloc;
-  nextblock = block_alloc + single_block;
-  *(uint16_t *)(thisblock + (single_block - BLOCK_SCAN_PAD - sizeof(uint16_t))) = 0;
-  *(uint16_t *)(nextblock + (single_block - BLOCK_SCAN_PAD - sizeof(uint16_t))) = 1;
+#define KS_FN_OFF        (0)
+#define KS_LEN_OFF       (KS_FN_OFF + sizeof(unsigned))
+#define KS_STATE_OFF     (KS_LEN_OFF + sizeof(int))
 
-  ring_head = ring_data + sizeof(size_t);
-  ring_tail = ring_data + sizeof(size_t);
-  ring_entries = 0;
-  thisblock_valid = 0;
+static ring_t   RF, RK;
+static int      fly_mode;                 /* the history in use is the two-part one */
+static unsigned fly_fn;                   /* the number of the newest run of the core that was captured */
+static unsigned fly_cur;                  /* the run whose picture is on show while rewinding */
+static int      fly_pending;              /* rewound: the game has not been put back to the picture on show yet */
+static unsigned kf_fn[KF_MAX];            /* the run each state of RK is from, oldest first */
+static int      kf_n;
+static int      fly_last_audio;           /* the sound frames of the last run (how long a run is) */
+static int16    fly_scratch[REWIND_AUDIO_MAX * 2];
+static int      rw_internal;              /* the rewind itself is loading a state */
 
+static int fly_init(void)
+{
+  size_t cap = rw_wanted_cap(), kb, krcap, frcap;
+
+  rw_state_cap = cap;
+  kb = KS_STATE_OFF + cap;
+  krcap = ring_capacity;
+  if (krcap < (raw_maxsize(kb) + 64) * 5) krcap = (raw_maxsize(kb) + 64) * 5;
+  frcap = ring_capacity / 2;
+  if (frcap < 48u * 1024u * 1024u) frcap = 48u * 1024u * 1024u;
+  if (!ring_make(&RK, krcap, kb)) return 0;
+  if (!ring_make(&RF, frcap, FB_SIZE)) { ring_release(&RK); return 0; }
+  fly_fn = fly_cur = 0;
+  fly_pending = 0;
+  kf_n = 0;
+  fly_last_audio = 0;
   return 1;
 }
 
-/* Returns the oldest still-held blob, decompressing it into thisblock in
-   place. Mirrors state_manager_pop(): the very first pop after a push
-   just hands back the full blob that push already had on hand (no
-   decompression needed yet), same as RetroArch's thisblock_valid path. */
-static int ring_pop(uint8 **out)
+static void fly_release(void)
 {
-  size_t start;
-  const uint8 *compressed;
-
-  *out = thisblock;
-
-  if (thisblock_valid)
-  {
-    thisblock_valid = 0;
-    ring_entries--;
-    return 1;
-  }
-
-  if (ring_head == ring_tail) return 0;
-
-  start = read_size_t(ring_head - sizeof(size_t));
-  if (start + sizeof(size_t) > ring_capacity) return 0;
-  compressed = ring_data + start + sizeof(size_t);
-
-  if (!raw_decompress(compressed,
-        (size_t)(ring_head - sizeof(size_t) - compressed), thisblock, BLOB_SIZE))
-    return 0;
-
-  ring_head = ring_data + start;
-  ring_entries--;
-  return 1;
+  ring_release(&RF);
+  ring_release(&RK);
+  fly_pending = 0;
+  kf_n = 0;
 }
 
-/* Returns the scratch buffer the caller should build the next blob into. */
-static uint8 *ring_push_where(void)
+static void fly_empty(void)
 {
-  if (!thisblock_valid)
-  {
-    uint8 *ignored;
-    if (ring_pop(&ignored))
-    {
-      thisblock_valid = 1;
-      ring_entries++;
-    }
-  }
-  return nextblock;
+  ring_empty(&RF);
+  ring_empty(&RK);
+  fly_fn = fly_cur = 0;
+  fly_pending = 0;
+  kf_n = 0;
 }
 
-/* Commits the blob ring_push_where()'s caller just built into nextblock:
-   compresses it against thisblock (the previous full blob) and appends
-   the patch to the ring, evicting the oldest record(s) if needed to fit,
-   then swaps thisblock/nextblock so the just-pushed blob becomes the
-   reference point for the next push. */
-static void ring_push_do(void)
+static void fly_capture(const int16 *audio_samples, int audio_frames)
 {
-  uint8 *swap;
+  uint8 *b;
+  int count = audio_frames;
 
-  if (thisblock_valid)
+  if (count > REWIND_AUDIO_MAX) count = REWIND_AUDIO_MAX;
+  if (count < 0) count = 0;
+  fly_last_audio = count;
+  fly_fn++;
+
+  b = ring_push_where(&RF);
+  memcpy(b + FB_FN_OFF, &fly_fn, sizeof(unsigned));
+  memcpy(b + FB_VP_OFF, &bitmap.viewport, sizeof(saved_viewport_t));
+  memcpy(b + FB_AUDCOUNT_OFF, &count, sizeof(int));
+  memcpy(b + FB_PIXEL_OFF, bitmap.data, REWIND_PIXEL_SIZE);
+  if (count > 0 && audio_samples) memcpy(b + FB_AUDIO_OFF, audio_samples, (size_t)count * 2 * sizeof(int16));
+  ring_push_do(&RF);
+
+  if (fly_fn % FLY_KEY_EVERY == 0)
   {
-    uint8 *compressed;
-    size_t headpos, tailpos, remaining;
+    int n;
 
-    for (;;)
+    b = ring_push_where(&RK);
+    fb_state_quiet(1);
+    n = fb_state_save(b + KS_STATE_OFF, rw_state_cap);
+    fb_state_quiet(0);
+    if (n > 0)
     {
-      headpos = ring_head - ring_data;
-      tailpos = ring_tail - ring_data;
-      remaining = (tailpos + ring_capacity - sizeof(size_t) - headpos - 1)
-                  % ring_capacity + 1;
-
-      if (remaining > ring_maxcompsize) break;
-
-      ring_tail = ring_data + read_size_t(ring_tail);
-      ring_entries--;
-    }
-
-    compressed = ring_head + sizeof(size_t);
-    compressed += raw_compress(thisblock, nextblock, BLOB_SIZE, compressed);
-
-    if ((size_t)(compressed - ring_data) + ring_maxcompsize > ring_capacity)
-    {
-      compressed = ring_data;
-      if (ring_tail == ring_data + sizeof(size_t))
+      memcpy(b + KS_FN_OFF, &fly_fn, sizeof(unsigned));
+      memcpy(b + KS_LEN_OFF, &n, sizeof(int));
+      ring_push_do(&RK);
+      if (kf_n < KF_MAX) kf_fn[kf_n++] = fly_fn;
+      while (kf_n > (int)RK.entries && kf_n > 0)            /* (the oldest states were pushed out of the ring) */
       {
-        ring_tail = ring_data + read_size_t(ring_tail);
-        ring_entries--;
+        memmove(kf_fn, kf_fn + 1, (size_t)(kf_n - 1) * sizeof(unsigned));
+        kf_n--;
       }
     }
-
-    write_size_t(compressed, ring_head - ring_data);
-    compressed += sizeof(size_t);
-    write_size_t(ring_head, compressed - ring_data);
-    ring_head = compressed;
   }
-  else
-    thisblock_valid = 1;
+}
 
-  swap = thisblock;
-  thisblock = nextblock;
-  nextblock = swap;
+static int fly_step(void)
+{
+  uint8 *b;
+  unsigned cur, fn;
+  int count, i;
+  const int16 *src;
 
-  ring_entries++;
+  cur = fly_pending ? fly_cur : fly_fn;
+  if (kf_n <= 0 || cur < kf_fn[0] + 3) return 0;              /* (back as far as the oldest state: the game could not be put back further) */
+  if (!ring_pop(&RF, &b)) return 0;
+  memcpy(&fn, b + FB_FN_OFF, sizeof(unsigned));
+  if (fn < kf_fn[0]) return 0;
+
+  memcpy(&bitmap.viewport, b + FB_VP_OFF, sizeof(saved_viewport_t));
+  memcpy(bitmap.data, b + FB_PIXEL_OFF, REWIND_PIXEL_SIZE);
+  memcpy(&count, b + FB_AUDCOUNT_OFF, sizeof(int));
+  if (count > REWIND_AUDIO_MAX) count = REWIND_AUDIO_MAX;
+  if (count < 0) count = 0;
+  src = (const int16 *)(b + FB_AUDIO_OFF);
+  for (i = 0; i < count; i++)
+  {
+    reversed_audio[i * 2]     = src[(count - 1 - i) * 2];
+    reversed_audio[i * 2 + 1] = src[(count - 1 - i) * 2 + 1];
+  }
+  reversed_audio_frames = count;
+  waveout_flush();
+
+  fly_cur = fn;
+  fly_pending = 1;
+  return 1;
+}
+
+/* The rewind key was let go and the next frame is about to run: the game is put back to the picture that was on show. */
+static void fly_resume(void)
+{
+  uint8 *b = NULL;
+  unsigned t = fly_cur, k0 = 0;
+  int found = 0, n = 0;
+
+  fly_pending = 0;
+  while (kf_n > 0)
+  {
+    unsigned fn;
+
+    if (!ring_pop(&RK, &b)) break;
+    memcpy(&fn, b + KS_FN_OFF, sizeof(unsigned));
+    if (fn <= t) { found = 1; k0 = fn; break; }
+    kf_n--;
+  }
+  if (!found)
+  {
+    gui_log("Rewind: no saved state at or before run %u: the game goes on from where it was", t);
+    fly_empty();
+    return;
+  }
+  memcpy(&n, b + KS_LEN_OFF, sizeof(int));
+  rw_internal = 1;
+  fb_state_quiet(1);
+  n = n > 0 && fb_state_load(b + KS_STATE_OFF, (size_t)n);
+  fb_state_quiet(0);
+  rw_internal = 0;
+  if (!n)
+  {
+    gui_log("Rewind: the saved state at run %u was not accepted", k0);
+    fly_empty();
+    return;
+  }
+  /* The state used goes back into its history (it was taken out by the pop), then the core runs on to the run that was on show. */
+  memcpy(RK.nextblock, RK.thisblock, RK.blob_size);
+  ring_push_where(&RK);
+  ring_push_do(&RK);
+  for (; k0 < t; k0++) fb_run_frame(fly_scratch, REWIND_AUDIO_MAX);
+  fly_fn = t;
 }
 
 /* ==========================================================================
  * Public API -- unchanged from the previous version, so main.c needs no
- * changes at all.
+ * changes at all (but the two calls it makes for the two-part history).
  * ========================================================================== */
+
+static int rw_enabled;            /* the player has Rewind on */
 
 /* The history is only allocated while rewind is switched on: it is about
    200 MB and every frame costs a state save plus a delta pass. */
-static void ring_free(void)
+static void ring_free_all(void)
 {
-  free(ring_data);   ring_data = NULL;
-  free(block_alloc); block_alloc = NULL;
-  thisblock = nextblock = NULL;
-  ring_head = ring_tail = NULL;
-  ring_entries = 0;
-  thisblock_valid = 0;
+  ring_release(&R);
+  fly_release();
+  fly_mode = 0;
 }
 
 void rewind_init(void)
@@ -512,8 +740,9 @@ int rewind_set_memory(int mb)
   if (was_on)
   {
     ring_ok = 0;
-    ring_free();
-    ring_ok = ring_init();
+    ring_free_all();
+    fly_mode = fb_core_is_flycast();
+    ring_ok = fly_mode ? fly_init() : ring_init();
     suppress_next_capture = 0;
     return ring_ok;
   }
@@ -522,15 +751,17 @@ int rewind_set_memory(int mb)
 
 void rewind_enable(int on)
 {
+  rw_enabled = on ? 1 : 0;
   if (on && !ring_ok)
   {
-    ring_ok = ring_init();
+    fly_mode = fb_core_is_flycast();
+    ring_ok = fly_mode ? fly_init() : ring_init();
     suppress_next_capture = 0;
   }
   else if (!on && ring_ok)
   {
     ring_ok = 0;
-    ring_free();
+    ring_free_all();
   }
 }
 
@@ -541,27 +772,57 @@ int rewind_ready(void)
 
 void rewind_reset(void)
 {
-  if (!ring_ok) return;
-  if (rw_wanted_cap() != rw_state_cap)               /* a game that needs another room for its state: the blocks are made again */
+  int want_fly = fb_core_is_flycast();
+
+  if (!rw_enabled) return;
+  if (ring_ok && (want_fly != fly_mode || (want_fly ? 0 : rw_wanted_cap() != rw_state_cap)))   /* another kind of history, or a game that needs another room for its state: made again */
   {
     ring_ok = 0;
-    ring_free();
-    ring_ok = ring_init();
+    ring_free_all();
+  }
+  if (!ring_ok)
+  {
+    fly_mode = want_fly;
+    ring_ok = fly_mode ? fly_init() : ring_init();
+    if (!ring_ok) { fly_mode = 0; gui_notify("Rewind needs more memory for this game (Settings > Emulation > Rewind History Size)"); }
     suppress_next_capture = 0;
     return;
   }
+  if (fly_mode) { fly_empty(); suppress_next_capture = 0; return; }
 
-  ring_head = ring_data + sizeof(size_t);
-  ring_tail = ring_data + sizeof(size_t);
-  ring_entries = 0;
-  thisblock_valid = 0;
+  ring_empty(&R);
   suppress_next_capture = 0;
 }
 
-/* How much history is left: entries are one per frame. */
+/* How much history is left: entries are one per frame (for a game with the two-part history, one per run of the core: counted in frames). */
 int rewind_status(void)
 {
-  return (int)ring_entries;
+  if (fly_mode)
+  {
+    int per = (int)(fly_last_audio * fb_fps() / (double)(fb_sample_rate() > 0 ? fb_sample_rate() : 44100) + 0.5);
+
+    return (int)RF.entries * (per < 1 ? 1 : per);
+  }
+  return (int)R.entries;
+}
+
+/* The seconds the step that was just made covers (a run of Flycast is two or three frames long): the rewind pace follows it. 0: one frame, as usual. */
+double rewind_step_seconds(void)
+{
+  if (!fly_mode || reversed_audio_frames <= 0 || fb_sample_rate() <= 0) return 0.0;
+  return (double)reversed_audio_frames / (double)fb_sample_rate();
+}
+
+/* Called before a frame runs: a game that was rewound is put back to the picture that was shown. */
+void rewind_resume(void)
+{
+  if (ring_ok && fly_mode && fly_pending) fly_resume();
+}
+
+/* A state was loaded by something other than the rewind (a save slot, the resume point): what was on show is not what the game is at any more. */
+void rewind_external_load(void)
+{
+  if (!rw_internal) fly_pending = 0;
 }
 
 /* Called once per emulated frame that actually ran forward, whether or not
@@ -577,13 +838,19 @@ void rewind_capture_tick(const int16 *audio_samples, int audio_frames)
   if (!ring_ok || !emu_running) return;
   if (netplay_active()) return;      /* rewind is not available during netplay */
 
+  if (fly_mode)
+  {
+    if (!fly_pending) fly_capture(audio_samples, audio_frames);
+    return;
+  }
+
   if (suppress_next_capture)
   {
     suppress_next_capture = 0;
     return;
   }
 
-  blob = ring_push_where();
+  blob = ring_push_where(&R);
 
   {
     int n;
@@ -602,7 +869,7 @@ void rewind_capture_tick(const int16 *audio_samples, int audio_frames)
   if (count > 0 && audio_samples)
     memcpy(blob + BLOB_AUDIO_OFF, audio_samples, (size_t)count * 2 * sizeof(int16));
 
-  ring_push_do();
+  ring_push_do(&R);
 }
 
 /* Pops and loads the most recent snapshot. Returns 0 with nothing changed
@@ -617,9 +884,11 @@ int rewind_step(void)
   int count, i;
   const int16 *src;
 
-  if (!ring_ok || ring_entries == 0) return 0;
+  if (!ring_ok) return 0;
+  if (fly_mode) return fly_step();
+  if (R.entries == 0) return 0;
 
-  if (!ring_pop(&blob)) return 0;
+  if (!ring_pop(&R, &blob)) return 0;
 
   {
     int ok, n;

@@ -1232,6 +1232,7 @@ void gui_update_menu(void)
                  MF_BYCOMMAND | (netplay_state() != NP_IDLE ? MF_ENABLED : (MF_GRAYED | MF_DISABLED)));
   EnableMenuItem(g_menu, IDM_EMU_PAUSE, MF_BYCOMMAND | rom_state);
   EnableMenuItem(g_menu, IDM_EMU_RESET, MF_BYCOMMAND | rom_state);
+  EnableMenuItem(g_menu, IDM_EMU_RESET_CLEAR, MF_BYCOMMAND | ((emu_running && fb_core_is_flycast() && !netplay_active()) ? MF_ENABLED : (MF_GRAYED | MF_DISABLED)));      /* (an Atomiswave game only) */
   EnableMenuItem(g_menu, IDM_EMU_CHEATS, MF_BYCOMMAND | ((!emu_running && browser_has_selection()) ? MF_ENABLED : rom_state));
   EnableMenuItem(g_menu, IDM_VIDEO_FULLSCREEN, MF_BYCOMMAND | rom_state);
 
@@ -1390,6 +1391,18 @@ void gui_update_menu(void)
       HMENU sub = GetSubMenu(g_menu, top);
       if (sub) menu_autogray(sub);          /* the menus themselves stay as they are */
     }
+  }
+  {                                                     /* what does not work with an Atomiswave game is grayed (and put back for the next game) */
+    static int was_aw;
+    static const struct { int base, n; } aw_items[] = { { IDM_VIDEO_FRAMESKIP_BASE, 13 }, { IDM_SET_SAMPLEINT_BASE, 3 }, { IDM_SET_FMINT_BASE, 2 }, { IDM_SET_CORERATE_BASE, 2 }, { IDM_AUDIO_LOWPASS, 1 },
+                                                        { IDM_OPT_HISCORES, 1 }, { IDM_OPT_FORCE60, 1 }, { IDM_OPT_DEPTH32, 1 }, { IDM_SET_RUNAHEAD_BASE, 3 } };
+    int aw = emu_running && fb_core_is_flycast(), k, j;
+
+    if (aw || was_aw)
+      for (k = 0; k < (int)(sizeof(aw_items) / sizeof(aw_items[0])); k++)
+        for (j = 0; j < aw_items[k].n; j++)
+          EnableMenuItem(g_menu, (UINT)(aw_items[k].base + j), MF_BYCOMMAND | (aw ? (MF_GRAYED | MF_DISABLED) : MF_ENABLED));
+    was_aw = aw;
   }
   theme_menu_icon_marks(g_menu);
   status_set_slot();
@@ -2349,7 +2362,7 @@ static void log_game_report(void)
 
   if (rom_crc_pending) gui_log("Game: %s (CRC32 of the file is read when it is first needed: a big file)", rom_path);
   else gui_log("Game: %s (CRC32 of the file %08lX)", rom_path, rom_crc);
-  gui_log("Core: FinalBurn Neo, %d.%03d fps, sound rate %d Hz", (int)fb_fps(), (int)(fb_fps() * 1000.0 + 0.5) % 1000, fb_sample_rate());
+  gui_log("Core: %s, %d.%03d fps, sound rate %d Hz", fb_core_is_flycast() ? "Flycast" : "FinalBurn Neo", (int)fb_fps(), (int)(fb_fps() * 1000.0 + 0.5) % 1000, fb_sample_rate());
   gui_log("Video: renderer %d, filter '%s', window scale %d, fullscreen %d, vsync %d, variable refresh %d (in use %d)", gui.renderer, gui.render_filter[0] ? gui.render_filter : "none",
           gui.scale, gui.fullscreen, gui.vsync, gui.vrr, video_dx_vrr_active());
   gui_log("Sound: backend %d, latency %d, volume %d%%, queue %d", gui.audio_backend, gui.latency, gui.volume, gui.sound_enabled ? waveout_pending() : -1);
@@ -2837,6 +2850,30 @@ const char *emu_rom_path(void)
   return rom_path;
 }
 
+/* Emulation > Clean Reset (Reset and Clear Saved Memory): an Atomiswave game is started again with what it keeps in its saved memory (credits, its own settings, high scores) cleared. */
+void emu_reset_clear(void)
+{
+  if (!emu_running || !fb_core_is_flycast() || netplay_active()) return;
+  if (MessageBoxA(g_hwnd, "Start the game again and clear its saved memory?\n\nWhat the game keeps there is lost: its credits, its own settings and its high scores.",
+                  APP_NAME, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return;
+  gui_log("Game reset, with its saved memory cleared");
+  if (!fb_restart_clear())
+  {
+    MessageBoxA(g_hwnd, "The game could not be started again.", APP_NAME, MB_OK | MB_ICONWARNING);
+    emu_close_rom();
+    return;
+  }
+  undo_valid = 0;
+  waveout_flush();
+  emu_paused = 0;
+  rewind_reset();
+  next_frame_time = 0.0;
+  emu_apply_audio_settings();
+  video_viewport_changed();
+  gui_update_menu();
+  gui_notify("Reset, saved memory cleared");
+}
+
 void emu_reset(void)
 {
   if (!emu_running) return;
@@ -3025,11 +3062,33 @@ static const np_host_t np_iface =
 
 /* Things that would change the game's state on one PC only. Blocked while a
    session is running. */
+/* The settings that are options of the FinalBurn Neo core (or need its machine) and do nothing for an Atomiswave game, which the Flycast core runs: grayed in the
+   menus and in Settings while one runs (the choice stays as it is, and counts again for the next FinalBurn Neo game). */
+int gui_aw_inapplicable(int id)
+{
+  if (!emu_running || !fb_core_is_flycast()) return 0;
+  if (id >= IDM_SET_RUNAHEAD_BASE && id < IDM_SET_RUNAHEAD_BASE + 3) return 1;          /* Run-Ahead (off for these games) */
+  if (id >= IDM_SET_NEOMODE_BASE && id < IDM_SET_NEOMODE_BASE + 7) return 1;            /* Neo Geo mode, memory card */
+  if (id >= IDM_SET_MEMCARD_BASE && id < IDM_SET_MEMCARD_BASE + 3) return 1;
+  if (id >= IDM_SET_PATCHED_BASE && id < IDM_SET_PATCHED_BASE + 3) return 1;            /* patched romsets, CPU clock */
+  if (id >= IDM_SET_CPUCLOCK_BASE && id < IDM_SET_CPUCLOCK_BASE + 9) return 1;
+  if (id >= IDM_SET_ANALOGSPD_BASE && id < IDM_SET_ANALOGSPD_BASE + 7) return 1;        /* analog speed, diagnostic input, the core's crosshair */
+  if (id >= IDM_SET_DIAGINPUT_BASE && id < IDM_SET_DIAGINPUT_BASE + 8) return 1;
+  if (id >= IDM_SET_COREXH_BASE && id < IDM_SET_COREXH_BASE + 4) return 1;
+  if (id >= IDM_SET_CORERATE_BASE && id < IDM_SET_CORERATE_BASE + 2) return 1;          /* the core's sample rate, sample and FM interpolation, low-pass filter */
+  if (id >= IDM_SET_SAMPLEINT_BASE && id < IDM_SET_SAMPLEINT_BASE + 3) return 1;
+  if (id >= IDM_SET_FMINT_BASE && id < IDM_SET_FMINT_BASE + 2) return 1;
+  if (id == IDM_AUDIO_LOWPASS) return 1;
+  if (id == IDM_OPT_HISCORES || id == IDM_OPT_FORCE60 || id == IDM_OPT_DEPTH32) return 1;       /* high scores, 60 Hz, 32-bit color: options of the FinalBurn Neo core */
+  if (id >= IDM_VIDEO_FRAMESKIP_BASE && id < IDM_VIDEO_FRAMESKIP_BASE + 13) return 1;   /* Frameskip (FinalBurn Neo's own) */
+  return 0;
+}
+
 static int np_command_locked(int id)
 {
   if (!netplay_active()) return 0;
 
-  if (id == IDM_EMU_PAUSE || id == IDM_EMU_RESET) return 1;
+  if (id == IDM_EMU_PAUSE || id == IDM_EMU_RESET || id == IDM_EMU_RESET_CLEAR) return 1;
   if (id == IDM_FILE_SAVESTATE || id == IDM_FILE_LOADSTATE || id == IDM_FILE_STATEMGR || id == IDM_FILE_LOADSTATEFILE || id == IDM_FILE_SAVESTATEFILE) return 1;
   if (id == IDM_INPUT_PAUSEMENU || id == IDM_TOOLS_GAMEOPT || id == IDM_EMU_CHEATS) return 1;
   if (id == IDM_EMU_SPEEDUP || id == IDM_EMU_SPEEDDOWN || id == IDM_EMU_SPEEDRESET) return 1;
@@ -3162,6 +3221,7 @@ static void run_one_frame(int present_video, int record)
 {
   int samples;
 
+  rewind_resume();      /* (a game that was rewound goes back to the picture that was shown before it runs on) */
   /* FinalBurn Neo runs the frame and hands over the picture (into the frame buffer) and the sound. A change
      of the picture setting is dealt with first: clearing the buffer afterwards would blank the frame just drawn. */
   if (bitmap.viewport.changed & 1)
@@ -4253,7 +4313,8 @@ static void emulation_step(void)
        every single frame (see rewind.c), so popping one every 60th of a
        second reads as real-time-speed reverse motion instead of jumping. */
     double now = now_seconds();
-    double period = (gui.rewind_speed == 0 ? 2.0 : 1.0) / 60.0;         /* slow: a step every other 60th of a second */
+    double base = rewind_step_seconds();                                   /* (a run of Flycast is two or three frames long: the step takes as long as the sound it holds) */
+    double period = (gui.rewind_speed == 0 ? 2.0 : 1.0) * (base > 0.004 ? base : 1.0 / 60.0);         /* slow: a step every other 60th of a second */
     int steps = gui.rewind_speed == 2 ? 2 : gui.rewind_speed == 3 ? 4 : 1;      /* fast: two steps at a time, very fast: four */
     int rewind_ok, k;
 
@@ -4664,7 +4725,7 @@ static void p2_crosshair_draw_one(int pl)
   COLORREF cc;
 
   p2xh_w[pl] = p2xh_h[pl] = 0;
-  if (!bitmap.data || !emu_running || !config.gun_cursor[1] || fb_device(pl) != FB_DEV_GUN || g->offscreen || pw < 16 || ph < 16) return;
+  if (!bitmap.data || !emu_running || !(config.gun_cursor[1] || (fb_aw_gun_run() && gui.gun_pointer != 2)) || fb_device(pl) != FB_DEV_GUN || g->offscreen || pw < 16 || ph < 16) return;
   if (netplay_active())
   {
     if (pl == netplay_node()) return;                            /* (this PC's own gun is the pointer: only the others' are drawn) */
@@ -5913,6 +5974,10 @@ static void on_command_inner(int id)
       emu_reset();
       break;
 
+    case IDM_EMU_RESET_CLEAR:
+      emu_reset_clear();
+      break;
+
     case IDM_INPUT_GUNCURSOR:
       gui.gun_pointer = gui.gun_pointer == 1 ? 0 : 1;
       config.gun_cursor[0] = config.gun_cursor[1] = (uint8)(gui.gun_pointer == 1);
@@ -6153,7 +6218,7 @@ static void on_command_inner(int id)
 
     case IDM_HELP_COREUPDATE:
       if (gui_check_core_update(g_hwnd) &&
-          MessageBoxA(g_hwnd, tr("The core was updated. Restart the program now to use it?"), tr("Check for Core Update"), MB_YESNO | MB_ICONQUESTION) == IDYES)
+          MessageBoxA(g_hwnd, tr("The core was updated. Restart the program now to use it?"), tr("Check for Core Updates"), MB_YESNO | MB_ICONQUESTION) == IDYES)
         restart_program();
       break;
 

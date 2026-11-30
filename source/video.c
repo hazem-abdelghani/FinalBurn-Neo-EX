@@ -824,6 +824,21 @@ void video_core_frame(const void *src, int w, int h, int pitch)
     memcpy(bitmap.data + (size_t)y * bitmap.pitch, (const uint8 *)src + (size_t)y * (size_t)pitch, (size_t)w * FRAME_BPP);
 }
 
+/* The picture a hardware core (Flycast) has just drawn on the graphics card, read back into dst (RGB565, w x h): it then goes through video_core_frame() like
+   any other picture, so the render filters, shaders, scanlines, screenshots, recordings and the save-state pictures all work on it. 1 when it was read. */
+int video_core_hw_read(unsigned short *dst, int w, int h)
+{
+  return d3d11_core_capture() && d3d11_core_read565(dst, w, h);
+}
+
+void video_core_hw_release(void) { d3d11_core_release(); }
+
+/* The Direct3D 11 device and context for a core that draws with them (see fbcore.c): only while that renderer is the one in use and working. */
+int video_d3d11_core_ready(void **device, void **context, int *feature_level, void **d3dcompile)
+{
+  return gui.renderer == RENDERER_D3D11 && d3d11_available() && d3d11_core_interface(device, context, feature_level, d3dcompile);
+}
+
 /* Forces the next present() to redraw fully, without zeroing the frame
    buffer first the way video_viewport_changed() does. That zero-fill is
    correct when the output resolution/mapping itself changed (a new picture size) -- there's no reason the old pixels would still

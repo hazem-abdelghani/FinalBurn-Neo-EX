@@ -2,7 +2,7 @@
  *  FinalBurn Neo EX -- Win32 GUI frontend
  *  Copyright (c) 2026 Hazem Abdelghani
  *
- *  coreupdate.c -- Help > Check for Core Update.
+ *  coreupdate.c -- Help > Check for Core Updates.
  *
  *  Asks the libretro build server for the date of the newest FinalBurn Neo
  *  core (fbneo_libretro.dll.zip for this program's size), compares it with the
@@ -10,6 +10,9 @@
  *  checks it and puts it in the Plugins folder. The old core is kept as
  *  <name>.bak. Nothing is done without asking, and never while a game runs
  *  (the core is then in use). FinalBurn Neo is (c) its authors, non-commercial.
+ *  The Flycast core of the Atomiswave games (flycast_libretro.dll.zip) is
+ *  checked the same way, after it, also when it is not in the Plugins folder yet
+ *  (Flycast is (c) its authors, GNU GPL 2 or later).
  ****************************************************************************/
 
 #include <windows.h>
@@ -27,13 +30,22 @@
 #include "safecopy.h"
 extern int gui_dpi;
 
+/* The cores that can be updated: FinalBurn Neo always, Flycast when its library is in the Plugins folder. */
+typedef struct { const char *url, *file, *name; } cu_core;
+
 #ifdef _WIN64
-#define CU_URL  "https://buildbot.libretro.com/nightly/windows/x86_64/latest/fbneo_libretro.dll.zip"
-#define CU_NAME "fbneo_libretro-64.dll"
+static const cu_core cu_cores[2] =
+{
+  { "https://buildbot.libretro.com/nightly/windows/x86_64/latest/fbneo_libretro.dll.zip",   "fbneo_libretro-64.dll",   "FinalBurn Neo" },
+  { "https://buildbot.libretro.com/nightly/windows/x86_64/latest/flycast_libretro.dll.zip", "flycast_libretro-64.dll", "Flycast" }
+};
 #define CU_MACHINE 0x8664
 #else
-#define CU_URL  "https://buildbot.libretro.com/nightly/windows/x86/latest/fbneo_libretro.dll.zip"
-#define CU_NAME "fbneo_libretro-32.dll"
+static const cu_core cu_cores[2] =
+{
+  { "https://buildbot.libretro.com/nightly/windows/x86/latest/fbneo_libretro.dll.zip",      "fbneo_libretro-32.dll",   "FinalBurn Neo" },
+  { "https://buildbot.libretro.com/nightly/windows/x86/latest/flycast_libretro.dll.zip",    "flycast_libretro-32.dll", "Flycast" }
+};
 #define CU_MACHINE 0x014c
 #endif
 
@@ -44,14 +56,14 @@ static unsigned short rd16(const unsigned char *p) { return (unsigned short)(p[0
 static unsigned long  rd32(const unsigned char *p) { return (unsigned long)p[0] | ((unsigned long)p[1] << 8) | ((unsigned long)p[2] << 16) | ((unsigned long)p[3] << 24); }
 
 /* Opens the URL; the date the server gives the file goes to *lm (when it is given). Returns the open handle, or NULL. */
-static HINTERNET cu_open(HINTERNET net, FILETIME *lm, int *have_lm)
+static HINTERNET cu_open(HINTERNET net, const char *address, FILETIME *lm, int *have_lm)
 {
   HINTERNET url;
   DWORD code = 0, len = sizeof(code);
   SYSTEMTIME st;
 
   *have_lm = 0;
-  url = InternetOpenUrlA(net, CU_URL, "Accept: */*\r\n", (DWORD)-1, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_NO_UI | INTERNET_FLAG_KEEP_CONNECTION, 0);
+  url = InternetOpenUrlA(net, address, "Accept: */*\r\n", (DWORD)-1, INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_NO_UI | INTERNET_FLAG_KEEP_CONNECTION, 0);
   if (!url) return NULL;
   if (!HttpQueryInfoA(url, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &code, &len, NULL) || code != 200) { InternetCloseHandle(url); return NULL; }
   len = sizeof(st);
@@ -150,6 +162,7 @@ static int cu_valid(const char *path, const unsigned char *d, size_t n)
 typedef struct
 {
   int mode;                              /* 0: ask the server for the date, 1: download the zip */
+  const char *address;                   /* the zip of the core on the server */
   HINTERNET net;
   FILETIME lm;
   int have_lm;
@@ -162,7 +175,7 @@ typedef struct
 static DWORD WINAPI cu_thread(LPVOID arg)
 {
   cu_job *j = (cu_job *)arg;
-  HINTERNET url = cu_open(j->net, &j->lm, &j->have_lm);
+  HINTERNET url = cu_open(j->net, j->address, &j->lm, &j->have_lm);
 
   j->url = url;
   if (j->cancel && url) { HINTERNET u = (HINTERNET)InterlockedExchangePointer((PVOID volatile *)&j->url, NULL); if (u) InternetCloseHandle(u); url = NULL; }
@@ -321,34 +334,19 @@ static void cu_run(HWND owner, cu_job *j, const char *text, const char *title)
   if (font) DeleteObject(font);
 }
 
-int gui_check_core_update(HWND owner)
+/* What the check learned about one core. */
+typedef struct
 {
-  char exe[MAX_PATH], dir[MAX_PATH + 16], dll[MAX_PATH + 16], tmp[MAX_PATH + 16], bak[MAX_PATH + 16], msg[700], d1[16], d2[16];
-  char *slash;
-  HINTERNET net;
+  const cu_core *core;
+  char dll[MAX_PATH + 16], tmp[MAX_PATH + 16], bak[MAX_PATH + 16], d1[16], d2[16];
   FILETIME lm, local;
-  int have_lm = 0, have_local = 0;
-  HANDLE h;
-  unsigned char *zip = NULL, *dllbuf = NULL;
-  size_t zn = 0, dn = 0;
-  DWORD got;
-  cu_job job;
-  const char *title = tr("Check for Core Update");
+  int have_lm, have_local, ok, newer;
+} cu_state;
 
-  if (fb_active()) return 0;                      /* (the menu item is grayed while a game runs: this is only a guard) */
-  GetModuleFileNameA(NULL, exe, sizeof(exe));
-  slash = strrchr(exe, '\\');
-  if (slash) slash[1] = '\0'; else exe[0] = '\0';
-  _snprintf(dir, sizeof(dir) - 1, "%sPlugins\\", exe);
-  _snprintf(dll, sizeof(dll) - 1, "%s%s", dir, CU_NAME);
-  _snprintf(tmp, sizeof(tmp) - 1, "%s%s.new", dir, CU_NAME);
-  _snprintf(bak, sizeof(bak) - 1, "%s%s.bak", dir, CU_NAME);
-  dir[sizeof(dir) - 1] = dll[sizeof(dll) - 1] = tmp[sizeof(tmp) - 1] = bak[sizeof(bak) - 1] = '\0';
+static HINTERNET cu_net_open(void)
+{
+  HINTERNET net = InternetOpenA("FinalBurn Neo EX", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
 
-  h = CreateFileA(dll, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
-  if (h != INVALID_HANDLE_VALUE) { have_local = GetFileTime(h, NULL, NULL, &local); CloseHandle(h); }
-
-  net = InternetOpenA("FinalBurn Neo EX", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
   if (net)
   {
     DWORD tmo = 12000;                              /* (a dead link gives up after 12 seconds, whatever Cancel does) */
@@ -356,35 +354,66 @@ int gui_check_core_update(HWND owner)
     InternetSetOptionA(net, INTERNET_OPTION_CONNECT_TIMEOUT, &tmo, sizeof(tmo));
     InternetSetOptionA(net, INTERNET_OPTION_SEND_TIMEOUT, &tmo, sizeof(tmo));
     InternetSetOptionA(net, INTERNET_OPTION_RECEIVE_TIMEOUT, &tmo, sizeof(tmo));
-    memset(&job, 0, sizeof(job));
-    job.mode = 0; job.net = net;
-    cu_run(owner, &job, tr("Checking for a newer core..."), title);
-    lm = job.lm; have_lm = job.have_lm;
   }
-  if (!net || !job.ok)
-  {
-    if (net) InternetCloseHandle(net);
-    MessageBoxA(owner, tr("The libretro build server could not be reached. Check your internet connection and try again."), title, MB_OK | MB_ICONWARNING);
-    return 0;
-  }
+  return net;
+}
 
-  if (have_lm && have_local && ft64(&lm) <= ft64(&local) + 12ull * 3600ull * 10000000ull)
-  {
-    ft_text(&local, d1, sizeof(d1));
-    _snprintf(msg, sizeof(msg) - 1, tr("The core (%s) is up to date."), d1);
-    msg[sizeof(msg) - 1] = '\0';
-    InternetCloseHandle(net);
-    MessageBoxA(owner, msg, title, MB_OK | MB_ICONINFORMATION);
-    return 0;
-  }
-  if (have_lm) ft_text(&lm, d2, sizeof(d2)); else FBN_CPY(d2, "?");
-  if (have_local) ft_text(&local, d1, sizeof(d1)); else FBN_CPY(d1, tr("none"));
-  _snprintf(msg, sizeof(msg) - 1, tr("A core from %s is available (current: %s).\n\nDownload it from the libretro build server and put it in the Plugins folder? The old core is kept as %s.bak.\n\nNote: save states made with the old core may not work with the new version."), d2, d1, CU_NAME);
-  msg[sizeof(msg) - 1] = '\0';
-  if (MessageBoxA(owner, msg, title, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) { InternetCloseHandle(net); return 0; }
+/* The core in the Plugins folder and the one on the server: their dates, and whether the server's is newer. */
+static void cu_query(HWND owner, const cu_core *core, cu_state *st)
+{
+  char exe[MAX_PATH], dir[MAX_PATH + 16];
+  char *slash;
+  HINTERNET net;
+  HANDLE h;
+  cu_job job;
 
+  memset(st, 0, sizeof(*st));
+  st->core = core;
+  GetModuleFileNameA(NULL, exe, sizeof(exe));
+  slash = strrchr(exe, '\\');
+  if (slash) slash[1] = '\0'; else exe[0] = '\0';
+  _snprintf(dir, sizeof(dir) - 1, "%sPlugins\\", exe);
+  _snprintf(st->dll, sizeof(st->dll) - 1, "%s%s", dir, core->file);
+  _snprintf(st->tmp, sizeof(st->tmp) - 1, "%s%s.new", dir, core->file);
+  _snprintf(st->bak, sizeof(st->bak) - 1, "%s%s.bak", dir, core->file);
+  dir[sizeof(dir) - 1] = st->dll[sizeof(st->dll) - 1] = st->tmp[sizeof(st->tmp) - 1] = st->bak[sizeof(st->bak) - 1] = '\0';
+
+  h = CreateFileA(st->dll, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
+  if (h != INVALID_HANDLE_VALUE) { st->have_local = GetFileTime(h, NULL, NULL, &st->local); CloseHandle(h); }
+
+  net = cu_net_open();
+  if (!net) return;
   memset(&job, 0, sizeof(job));
-  job.mode = 1; job.net = net;
+  job.mode = 0; job.net = net; job.address = core->url;
+  cu_run(owner, &job, tr("Checking for a newer core..."), tr("Check for Core Updates"));
+  st->lm = job.lm; st->have_lm = job.have_lm;
+  st->ok = job.ok;
+  InternetCloseHandle(net);
+  if (!st->ok) return;
+  st->newer = !(st->have_lm && st->have_local && ft64(&st->lm) <= ft64(&st->local) + 12ull * 3600ull * 10000000ull);
+  if (st->have_lm) ft_text(&st->lm, st->d2, sizeof(st->d2)); else FBN_CPY(st->d2, "?");
+  if (st->have_local) ft_text(&st->local, st->d1, sizeof(st->d1)); else FBN_CPY(st->d1, tr("none"));
+}
+
+/* Downloads the core and puts it in the Plugins folder (the old one is kept as .bak): 1 when it was replaced. */
+static int cu_install(HWND owner, const cu_state *st)
+{
+  HINTERNET net;
+  HANDLE h;
+  unsigned char *zip = NULL, *dllbuf = NULL;
+  size_t zn = 0, dn = 0;
+  DWORD got;
+  cu_job job;
+  const char *title = tr("Check for Core Updates");
+
+  net = cu_net_open();
+  if (!net)
+  {
+    MessageBoxA(owner, tr("The download failed or the file is not a core zip. Nothing was changed."), title, MB_OK | MB_ICONWARNING);
+    return 0;
+  }
+  memset(&job, 0, sizeof(job));
+  job.mode = 1; job.net = net; job.address = st->core->url;
   cu_run(owner, &job, tr("Downloading the core..."), title);
   InternetCloseHandle(net);
   zip = job.ok ? job.zip : NULL; zn = job.zn;
@@ -398,38 +427,82 @@ int gui_check_core_update(HWND owner)
     return 0;
   }
 
-  h = CreateFileA(tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+  h = CreateFileA(st->tmp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
   if (h == INVALID_HANDLE_VALUE || !WriteFile(h, dllbuf, (DWORD)dn, &got, NULL) || got != (DWORD)dn)
   {
     if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
-    DeleteFileA(tmp);
+    DeleteFileA(st->tmp);
     free(dllbuf);
     MessageBoxA(owner, tr("The new core could not be written to the Plugins folder. Nothing was changed."), title, MB_OK | MB_ICONWARNING);
     return 0;
   }
-  if (have_lm) SetFileTime(h, NULL, NULL, &lm);       /* (so the next check sees the same date as the server's) */
+  if (st->have_lm) SetFileTime(h, NULL, NULL, &st->lm);       /* (so the next check sees the same date as the server's) */
   CloseHandle(h);
-  if (!cu_valid(tmp, dllbuf, dn))
+  if (!cu_valid(st->tmp, dllbuf, dn))
   {
-    DeleteFileA(tmp);
+    DeleteFileA(st->tmp);
     free(dllbuf);
-    MessageBoxA(owner, tr("The downloaded file is not a usable FinalBurn Neo core for this program. Nothing was changed."), title, MB_OK | MB_ICONWARNING);
+    MessageBoxA(owner, tr("The downloaded file is not a usable core for this program. Nothing was changed."), title, MB_OK | MB_ICONWARNING);
     return 0;
   }
   free(dllbuf);
 
-  if (GetFileAttributesA(dll) != INVALID_FILE_ATTRIBUTES && !MoveFileExA(dll, bak, MOVEFILE_REPLACE_EXISTING))
+  if (GetFileAttributesA(st->dll) != INVALID_FILE_ATTRIBUTES && !MoveFileExA(st->dll, st->bak, MOVEFILE_REPLACE_EXISTING))
   {
-    DeleteFileA(tmp);
+    DeleteFileA(st->tmp);
     MessageBoxA(owner, tr("The old core could not be put aside. Nothing was changed."), title, MB_OK | MB_ICONWARNING);
     return 0;
   }
-  if (!MoveFileExA(tmp, dll, MOVEFILE_REPLACE_EXISTING))
+  if (!MoveFileExA(st->tmp, st->dll, MOVEFILE_REPLACE_EXISTING))
   {
-    MoveFileExA(bak, dll, MOVEFILE_REPLACE_EXISTING);       /* (put the old one back) */
-    DeleteFileA(tmp);
+    MoveFileExA(st->bak, st->dll, MOVEFILE_REPLACE_EXISTING);       /* (put the old one back) */
+    DeleteFileA(st->tmp);
     MessageBoxA(owner, tr("The new core could not be put in place. The old one was kept."), title, MB_OK | MB_ICONWARNING);
     return 0;
   }
-  return 1;                                   /* (updated: the caller asks about restarting) */
+  return 1;
+}
+
+
+/* Help > Check for Core Updates: both cores in one dialog (the FinalBurn Neo core and the Flycast core), one question for the newer ones. 1 when a core was updated. */
+int gui_check_core_update(HWND owner)
+{
+  cu_state st[2];
+  char msg[900], line[200];
+  const char *title = tr("Check for Core Updates");
+  int i, newer = 0, updated = 0;
+
+  if (fb_active()) return 0;                      /* (the menu item is grayed while a game runs: this is only a guard) */
+  for (i = 0; i < 2; i++)
+  {
+    cu_query(owner, &cu_cores[i], &st[i]);
+    if (!st[i].ok)
+    {
+      MessageBoxA(owner, tr("The libretro build server could not be reached. Check your internet connection and try again."), title, MB_OK | MB_ICONWARNING);
+      return 0;
+    }
+    newer += st[i].newer;
+  }
+  msg[0] = '\0';
+  for (i = 0; i < 2; i++)
+  {
+    if (st[i].newer) _snprintf(line, sizeof(line) - 1, tr("%s core: new version %s (current: %s)"), st[i].core->name, st[i].d2, st[i].d1);
+    else _snprintf(line, sizeof(line) - 1, tr("%s core: up to date (%s)"), st[i].core->name, st[i].d1);
+    line[sizeof(line) - 1] = '\0';
+    if (strlen(msg) + strlen(line) + 4 < sizeof(msg)) { strcat(msg, line); strcat(msg, "\n"); }
+  }
+  if (!newer)
+  {
+    MessageBoxA(owner, msg, title, MB_OK | MB_ICONINFORMATION);
+    return 0;
+  }
+  {
+    const char *ask = tr("\nDownload the new core(s) from the libretro build\nserver and put them in the Plugins folder? The old\ncore is kept as .bak.\n\nNote: save states made with the old core may\nnot work with the new version.");
+
+    if (strlen(msg) + strlen(ask) + 1 < sizeof(msg)) strcat(msg, ask);
+  }
+  if (MessageBoxA(owner, msg, title, MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0;
+  for (i = 0; i < 2; i++)
+    if (st[i].newer && cu_install(owner, &st[i])) updated = 1;
+  return updated;
 }
