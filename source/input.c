@@ -1537,6 +1537,7 @@ typedef struct { unsigned bit; int hold, ms, start; } CSTEP;      /* hold: 0 pre
 typedef struct
 {
   int vk; padmask_t padbit;
+  int player;                    /* the player (0-5) whose buttons it presses: "P2:Num7 = B2+B3"; no prefix is Player 1 */
   unsigned game;                 /* every button the combo uses */
   int adv, nsteps, end;          /* adv: Hold or pause used; end: when the time line is over (ms) */
   CSTEP st[12];
@@ -1595,6 +1596,11 @@ static void combos_parse(void)
     for (t = eq; *t; t++) *t = (char)toupper((unsigned char)*t);
     while (*line == ' ') line++;
     { char *e = line + strlen(line); while (e > line && e[-1] == ' ') *--e = '\0'; }
+    if (line[0] == 'P' && line[1] >= '1' && line[1] <= '6' && line[2] == ':')   /* "P2:": the combo presses that player's buttons */
+    {
+      c.player = line[1] - '1';
+      line += 3;
+    }
     if (!strncmp(line, "PAD:", 4))
     {
       for (i = 0; i < 14; i++) if (!strcmp(line + 4, pads[i].n)) { c.padbit = pads[i].m; ok = 1; }
@@ -1602,6 +1608,11 @@ static void combos_parse(void)
     else if (strlen(line) == 1 && isalnum((unsigned char)line[0])) { c.vk = line[0]; ok = 1; }
     else if (line[0] == 'F' && atoi(line + 1) >= 1 && atoi(line + 1) <= 12) { c.vk = VK_F1 + atoi(line + 1) - 1; ok = 1; }
     else if (!strncmp(line, "NUM", 3) && line[3] >= '0' && line[3] <= '9') { c.vk = VK_NUMPAD0 + (line[3] - '0'); ok = 1; }
+    else if (!strcmp(line, "NUM+")) { c.vk = VK_ADD; ok = 1; }
+    else if (!strcmp(line, "NUM-")) { c.vk = VK_SUBTRACT; ok = 1; }
+    else if (!strcmp(line, "NUM*")) { c.vk = VK_MULTIPLY; ok = 1; }
+    else if (!strcmp(line, "NUM/")) { c.vk = VK_DIVIDE; ok = 1; }
+    else if (!strcmp(line, "NUM.")) { c.vk = VK_DECIMAL; ok = 1; }
     else if (!strcmp(line, "SPACE")) { c.vk = VK_SPACE; ok = 1; }
     else if (!strcmp(line, "UP")) { c.vk = VK_UP; ok = 1; }
     else if (!strcmp(line, "DOWN")) { c.vk = VK_DOWN; ok = 1; }
@@ -1707,8 +1718,7 @@ static uint16 read_pad(int slot)
 
   #undef PRESSED
 
-  if (slot == 0)
-  {
+  {                                                            /* every player's own combos ("P2:" in front of the trigger; none is Player 1) */
     int k;
     uint16 own;
 
@@ -1718,7 +1728,10 @@ static uint16 read_pad(int slot)
     for (k = 0; k < n_combos; k++)
     {
       COMBO *c = &combos[k];
-      int down = (c->vk && pad_key_down(c->vk)) ||
+      int down;
+
+      if (c->player != slot) continue;
+      down =(c->vk && pad_key_down(c->vk)) ||
                  (c->padbit && map.device >= 0 && map.device < XPAD_MAX_DEVICES && (buttons & c->padbit));   /* the PAD: names are XInput buttons: no meaning on a DirectInput device */
 
       if (!c->adv)                                                  /* the plain kind: the buttons go down with the trigger */

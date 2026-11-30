@@ -258,6 +258,7 @@
 #define IDC_CB_G12               1651   /* .. + 1: Button 7 and 8 of the combo's actions (the others are IDC_CB_G0 + 0..11) */
 #define IDC_CB_HELP              1653   /* "How it works" */
 #define IDC_CB_HOLDTIME          1649   /* Combos tab: the Hold button (its menu: how long the action just added stays down) */
+#define IDC_CB_PLAYER            1657   /* Combos tab: Player 1 / Player 2, whose buttons the selected combo presses */
 
 #define IDC_BROWSER_LIST         1060
 #define IDC_BROWSER_SEARCH       1065
