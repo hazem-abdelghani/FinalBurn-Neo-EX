@@ -28,19 +28,32 @@
  * Game shortcuts
  ****************************************************************************/
 
-/* The game's name for a file name: the file name without its extension. */
+/* The game's name for a shortcut: its full name from the game list ("Metal Slug 6", clean when Show Clean Names is on), or the file name without
+   its extension when the list does not know the set. Characters a file name cannot have are changed. */
 static void game_label(const char *rom_path, char *out, int out_len)
 {
-  const char *name = strrchr(rom_path, '\\');
-  char *dot;
-  int i;
+  char hw[8];
+  int i, n;
 
-  name = name ? name + 1 : rom_path;
-  lstrcpynA(out, name, out_len);
-  dot = strrchr(out, '.');
-  if (dot) *dot = '\0';
+  browser_game_name_for_path(rom_path, out, out_len, hw, (int)sizeof(hw));
+  if (!out[0])
+  {
+    const char *name = strrchr(rom_path, '\\');
+    char *dot;
+
+    name = name ? name + 1 : rom_path;
+    lstrcpynA(out, name, out_len);
+    dot = strrchr(out, '.');
+    if (dot) *dot = '\0';
+  }
   for (i = 0; out[i]; i++)
-    if (strchr("\\/:*?\"<>|", out[i])) out[i] = '_';   /* not allowed in a file name */
+  {
+    if (out[i] == ':') out[i] = '-';
+    else if (out[i] == '"') out[i] = '\'';
+    else if (strchr("\\/*?<>|", out[i])) out[i] = '_';   /* not allowed in a file name */
+  }
+  for (n = lstrlenA(out); n > 0 && (out[n - 1] == ' ' || out[n - 1] == '.'); n--) out[n - 1] = '\0';      /* (Windows drops them at the end of a name) */
+  if (!out[0]) lstrcpynA(out, "Game", out_len);
 }
 
 /* A shortcut to this game: on the desktop (start_menu = 0) or in the Start menu's Programs folder. */
